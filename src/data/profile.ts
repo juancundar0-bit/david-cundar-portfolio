@@ -10,6 +10,16 @@ export const profile: ProfileData = {
     'Estudio Ingeniería de Sistemas en la Universidad de Nariño. ' +
     'Me apasiona construir soluciones digitales funcionales, eficientes y seguras ' +
     'aplicando buenas prácticas de ingeniería de software y tecnologías modernas.',
+  bio: {
+    paragraph1:
+      'Soy David Cundar, estudiante de Ingeniería de Sistemas en la Universidad de Nariño, apasionado por la ingeniería de software y el diseño de soluciones tecnológicas enfocadas en resolver necesidades operativas reales.',
+    paragraph2:
+      'A lo largo de mi formación académica y proyectos prácticos he explorado el ecosistema web moderno, aplicaciones móviles, bases de datos relacionales y análisis de ciberseguridad, consolidando bases analíticas sólidas en programación estructurada, algoritmia y trabajo colaborativo.',
+    paragraph3:
+      'Me distingo por mi curiosidad técnica, rigor metodológico y compromiso con la mejora continua del código. Concibo cada desafío técnico como una oportunidad para profundizar en la arquitectura de software y adoptar estándares de calidad vigentes en la industria.',
+    paragraph4:
+      'Actualmente busco oportunidades laborales remotas (Junior / Trainee / Proyectos Freelance) en Colombia, España y el mercado internacional, donde pueda integrarme a equipos dinámicos, aportar valor tangible desde el primer día y acelerar mi crecimiento profesional.',
+  },
   location: 'Nariño, Colombia',
   degree: 'Ingeniería de Sistemas',
   university: 'Universidad de Nariño',
@@ -26,8 +36,8 @@ export const profile: ProfileData = {
 /** Navegación principal. Un `destination: null` indica sección pendiente. */
 export const navigation: SectionLink[] = [
   { label: 'Inicio', destination: '#inicio', sprint: 1 },
-  { label: 'Sobre mí', destination: null, sprint: 2 },
-  { label: 'Habilidades', destination: null, sprint: 2 },
+  { label: 'Sobre mí', destination: '#about', sprint: 2 },
+  { label: 'Habilidades', destination: '#skills', sprint: 2 },
   { label: 'Proyectos', destination: null, sprint: 3 },
   { label: 'Experiencia', destination: null, sprint: 4 },
   { label: 'Contacto', destination: null, sprint: 6 },
@@ -36,5 +46,6 @@ export const navigation: SectionLink[] = [
 export const interests: readonly Interest[] = [
   { label: 'Desarrollo Web', code: 'WEB', color: '#ab9bff' },
   { label: 'Aplicaciones Móviles', code: 'MÓVIL', color: '#7ccaff' },
+  { label: 'Bases de Datos', code: 'BD', color: '#6ee7b7' },
   { label: 'Ciberseguridad', code: 'SEGURIDAD', color: '#9cbdff' },
 ]

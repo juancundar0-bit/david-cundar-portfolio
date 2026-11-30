@@ -14,10 +14,10 @@
 
 ---
 
-### ⏳ Sprint 2: Presentación Personal, Educación y Habilidades
-- **HU-02**: Sección "Sobre mí" detallando formación en Ingeniería de Sistemas (6to semestre, Universidad de Nariño).
-- **HU-03**: Matriz de habilidades técnicas categorizadas (Frontend, Backend, Móvil, Ciberseguridad, Bases de datos, Herramientas).
-- **HU-04**: Línea de tiempo académica y formativa.
+### ✅ Sprint 2: Presentación Personal, Educación y Habilidades
+- **HU-02**: Sección "Sobre mí" con Bento Grid editorial detallando trayectoria, valores de ingeniería y objetivos de trabajo remoto en Colombia, España y el mercado internacional.
+- **HU-03**: Sección "Formación académica" estructurada con 8 pilares universitarios y su aplicación práctica en ingeniería de software.
+- **HU-04**: Matriz interactiva de 25 tecnologías organizadas en 6 categorías con filtros reactivos, modales detallados de aplicación técnica y cero porcentajes ficticios.
 
 ---
 

@@ -5,6 +5,9 @@ import { Header } from './components/layout/Header'
 import { ScrollIndicator } from './components/ui/ScrollIndicator'
 import { Hero } from './sections/Hero'
 import { ProfileStrip } from './sections/ProfileStrip'
+import { About } from './sections/About'
+import { Education } from './sections/Education'
+import { Skills } from './sections/Skills'
 
 export default function App() {
   return (
@@ -35,7 +38,12 @@ export default function App() {
 
             <ProfileStrip />
 
-            {/* Secciones futuras — Sprints 2 a 6 */}
+            {/* Sprint 2: Presentación personal, formación y habilidades */}
+            <About />
+            <Education />
+            <Skills />
+
+            {/* Sprints posteriores: Proyectos (3), Experiencia (4), etc. */}
           </main>
 
           <ScrollIndicator />

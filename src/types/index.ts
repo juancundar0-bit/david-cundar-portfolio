@@ -27,6 +27,12 @@ export interface ProfileData {
   readonly fullName: string
   readonly role: string
   readonly introduction: string
+  readonly bio: {
+    readonly paragraph1: string
+    readonly paragraph2: string
+    readonly paragraph3: string
+    readonly paragraph4: string
+  }
   readonly location: string
   readonly degree: string
   readonly university: string
@@ -37,4 +43,52 @@ export interface ProfileData {
   readonly github: string | null
   readonly linkedin: string | null
   readonly email: string | null
+}
+
+/** Pilar formativo académico de la carrera. */
+export interface AcademicPillar {
+  readonly title: string
+  readonly area: string
+  readonly description: string
+  readonly practicalApplication: string
+  readonly iconName: string
+}
+
+/** Información de formación académica. */
+export interface EducationInfo {
+  readonly institution: string
+  readonly program: string
+  readonly status: string
+  readonly currentSemester: string
+  readonly focus: string
+  readonly pillars: readonly AcademicPillar[]
+}
+
+/** Categorías de la matriz de habilidades técnicas. */
+export type SkillCategoryId =
+  | 'all'
+  | 'languages'
+  | 'frontend'
+  | 'mobile'
+  | 'backend'
+  | 'tools'
+  | 'security'
+
+export interface SkillCategory {
+  readonly id: SkillCategoryId
+  readonly label: string
+  readonly count: number
+}
+
+/** Definición de una habilidad técnica. */
+export interface Skill {
+  readonly id: string
+  readonly name: string
+  readonly category: Exclude<SkillCategoryId, 'all'>
+  readonly shortDescription: string
+  readonly purpose: string
+  readonly application: string
+  readonly context: string
+  readonly iconName: string
+  readonly tag?: string
 }

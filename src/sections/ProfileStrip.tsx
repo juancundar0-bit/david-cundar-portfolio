@@ -32,26 +32,24 @@ export function ProfileStrip() {
       aria-label="Datos de perfil"
       className="profile-strip"
     >
-      <dl className="shell facts">
-        {facts.map(({ icon: Icon, label, value, detail }) => (
-          <Reveal key={label} delay={0.05}>
-            <div className="fact">
-              <div className="fact-inner">
-                <dt>
-                  <Icon aria-hidden="true" size={17} />
-                  {label}
-                </dt>
-                <dd>
-                  {value}
-                  {detail && (
-                    <span className="fact-detail"> · {detail}</span>
-                  )}
-                </dd>
-              </div>
+      <Reveal delay={0.05}>
+        <dl className="shell facts">
+          {facts.map(({ icon: Icon, label, value, detail }) => (
+            <div key={label} className="fact">
+              <dt>
+                <Icon aria-hidden="true" size={17} />
+                {label}
+              </dt>
+              <dd>
+                {value}
+                {detail && (
+                  <span className="fact-detail"> · {detail}</span>
+                )}
+              </dd>
             </div>
-          </Reveal>
-        ))}
-      </dl>
+          ))}
+        </dl>
+      </Reveal>
     </section>
   )
 }

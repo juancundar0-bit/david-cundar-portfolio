@@ -42,6 +42,7 @@ export function SocialLinks() {
             </a>
           ) : (
             <span
+              role="link"
               aria-disabled="true"
               title={label + ' — pendiente de publicación'}
             >

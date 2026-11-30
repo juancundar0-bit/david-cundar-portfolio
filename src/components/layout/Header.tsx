@@ -4,15 +4,12 @@ import { navigation, profile } from '../../data/profile'
 import { useScrolled } from '../../hooks/useScrolled'
 import { useActiveSection } from '../../hooks/useActiveSection'
 
-/** Extrae los IDs disponibles de las secciones para el observer. */
-const sectionIds = navigation
-  .filter((item) => item.destination !== null)
-  .map((item) => item.destination!.replace('#', ''))
+const observedSections = ['inicio', 'about', 'education', 'skills'] as const
 
 export function Header() {
   const [open, setOpen] = useState(false)
   const scrolled = useScrolled(12)
-  const activeSection = useActiveSection(sectionIds)
+  const activeSection = useActiveSection(observedSections)
   const toggle = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
 
@@ -90,8 +87,11 @@ export function Header() {
         >
           <ul>
             {navigation.map((item) => {
-              const sectionId = item.destination?.replace('#', '') ?? null
-              const isActive = sectionId === activeSection
+              const targetId = item.destination?.replace('#', '') ?? null
+              // 'about' cubre tanto #about como #education
+              const isActive =
+                targetId === activeSection ||
+                (targetId === 'about' && activeSection === 'education')
 
               return (
                 <li key={item.label}>
@@ -105,6 +105,7 @@ export function Header() {
                     </a>
                   ) : (
                     <span
+                      role="link"
                       aria-disabled="true"
                       title={'Pendiente para el Sprint ' + item.sprint}
                     >

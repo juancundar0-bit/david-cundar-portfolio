@@ -13,8 +13,9 @@ interface Particle {
 
 /**
  * Fondo ambiental con partículas flotantes que se conectan con líneas.
- * Se desactiva con `prefers-reduced-motion`. Ligero en rendimiento:
- * usa canvas 2D con pocas partículas y requestAnimationFrame.
+ * Se desactiva con `prefers-reduced-motion`.
+ * Optimizado para rendimiento: se pausa automáticamente cuando la pestaña está oculta
+ * para no consumir ciclos de CPU innecesarios.
  */
 export function AmbientBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -27,7 +28,8 @@ export function AmbientBackground() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    let animationId: number
+    let animationId: number | null = null
+    let isRunning = true
     const particleCount = 45
     const connectionDistance = 150
     const particles: Particle[] = []
@@ -58,7 +60,7 @@ export function AmbientBackground() {
     }
 
     function animate() {
-      if (!ctx || !canvas) return
+      if (!ctx || !canvas || !isRunning) return
       const w = window.innerWidth
       const h = window.innerHeight
 
@@ -102,15 +104,35 @@ export function AmbientBackground() {
       animationId = requestAnimationFrame(animate)
     }
 
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        isRunning = false
+        if (animationId !== null) {
+          cancelAnimationFrame(animationId)
+          animationId = null
+        }
+      } else {
+        if (!isRunning) {
+          isRunning = true
+          animationId = requestAnimationFrame(animate)
+        }
+      }
+    }
+
     resize()
     initParticles()
-    animate()
+    animationId = requestAnimationFrame(animate)
 
     window.addEventListener('resize', resize, { passive: true })
+    document.addEventListener('visibilitychange', handleVisibilityChange)
 
     return () => {
-      cancelAnimationFrame(animationId)
+      isRunning = false
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId)
+      }
       window.removeEventListener('resize', resize)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
     }
   }, [reduce])
 

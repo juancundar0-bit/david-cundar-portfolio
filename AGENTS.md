@@ -130,7 +130,7 @@ Los datos personales están centralizados en `src/data/profile.ts`.
 | Sprint | Contenido                                 | Estado        |
 |--------|-------------------------------------------|---------------|
 | 1      | Arquitectura, identidad visual y Hero     | ✅ Completado |
-| 2      | Presentación personal, educación, skills  | ⏳ Pendiente  |
+| 2      | Presentación personal, educación, skills  | ✅ Completado |
 | 3      | Portafolio interactivo de proyectos       | ⏳ Pendiente  |
 | 4      | Experiencia profesional y ciberseguridad  | ⏳ Pendiente  |
 | 5      | Animaciones avanzadas y 3D               | ⏳ Pendiente  |

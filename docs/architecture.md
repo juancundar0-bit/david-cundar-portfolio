@@ -29,3 +29,10 @@
 5. **CSS y Tokens de Diseño**:
    - Uso de Tailwind CSS v4 con `@theme` en `src/styles/index.css`.
    - Compatibilidad completa con variables CSS locales para garantizar diseño consistente y escalable.
+
+6. **Estructura Modular de Secciones y Habilidades (Sprint 2)**:
+   - `src/sections/About.tsx`: Bento Grid editorial que articula trayectoria, perfil académico, metas y manifiesto técnico.
+   - `src/sections/Education.tsx`: Representación detallada de la formación en la Universidad de Nariño desglosada en 8 pilares académicos y su traslación a problemas de desarrollo real.
+   - `src/sections/Skills.tsx`: Matriz interactiva de 25 tecnologías categorizadas, con filtrado reactivo animado con Framer Motion (`AnimatePresence` / `layout`), accesible por teclado y con modales descriptivos sin porcentajes inventados.
+   - `src/data/education.ts` y `src/data/skills.ts`: Centralización de datos tipados (`AcademicPillar`, `Skill`, `SkillCategory`), desacoplados de la lógica de renderizado.
+   - Optimización de ciclo de vida en `AmbientBackground` y `OrbitalExplorer` con observadores de visibilidad (`IntersectionObserver` y `visibilitychange`) para garantizar consumo mínimo de CPU.

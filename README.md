@@ -105,7 +105,7 @@ david-cundar-portfolio/
 ## 🗺 Hoja de Ruta (Sprints)
 
 - **Sprint 1**: Arquitectura, identidad visual y Hero animado (✅ Completado)
-- **Sprint 2**: Presentación personal, educación y habilidades (⏳ Pendiente)
+- **Sprint 2**: Presentación personal, educación y habilidades (✅ Completado)
 - **Sprint 3**: Portafolio interactivo de proyectos (⏳ Pendiente)
 - **Sprint 4**: Experiencia profesional y ciberseguridad (⏳ Pendiente)
 - **Sprint 5**: Animaciones avanzadas y 3D (Three.js / R3F) (⏳ Pendiente)
