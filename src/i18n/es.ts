@@ -4,7 +4,7 @@ export const es: TranslationDictionary = {
   meta: {
     title: 'David Cundar — Desarrollador de Software | Ingeniería de Sistemas',
     description:
-      'Portafolio profesional de Juan David Cundar Cundar (David Cundar). Estudiante de Ingeniería de Sistemas en la Universidad de Nariño enfocado en desarrollo web, móvil, bases de datos y ciberseguridad.',
+      'Portafolio profesional de Juan David Cundar Cundar (David Cundar). Estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño. Disponible para proyectos freelance y trabajo remoto.',
   },
   header: {
     skipLink: 'Saltar al contenido',
@@ -30,7 +30,7 @@ export const es: TranslationDictionary = {
     roleMain: 'Desarrollador de Software',
     roleSub: 'Estudiante de Ingeniería de Sistemas',
     introduction:
-      'Estudiante de Ingeniería de Sistemas en la Universidad de Nariño, enfocado en el desarrollo de aplicaciones web, móviles y ciberseguridad. Construyo soluciones digitales funcionales, eficientes y seguras utilizando tecnologías modernas. Actualmente busco oportunidades remotas para aportar mis conocimientos y crecer profesionalmente como desarrollador de software.',
+      'Estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño, enfocado en el desarrollo de aplicaciones web, móviles y ciberseguridad. Construyo soluciones digitales funcionales, eficientes y seguras utilizando tecnologías modernas. Disponible para proyectos freelance y trabajo remoto.',
     interestsLabel: 'Áreas de interés',
     interests: [
       { code: 'WEB', label: 'Desarrollo Web' },
@@ -51,9 +51,9 @@ export const es: TranslationDictionary = {
     ariaLabel: 'Datos de perfil',
     locationLabel: 'Ubicación',
     educationLabel: 'Formación',
-    semester: 'Sexto semestre',
+    semester: 'Séptimo semestre',
     opportunitiesLabel: 'Oportunidades',
-    opportunitiesValue: 'Junior · Trainee · Freelance',
+    opportunitiesValue: 'Freelance · Remoto · Junior',
   },
   about: {
     eyebrow: '01 // IDENTIDAD & TRAYECTORIA',
@@ -64,13 +64,13 @@ export const es: TranslationDictionary = {
     photoPendingSubtitle: 'Pendiente de publicación',
     bio: {
       paragraph1:
-        'Soy David Cundar, estudiante de Ingeniería de Sistemas en la Universidad de Nariño, apasionado por la ingeniería de software y el diseño de soluciones tecnológicas enfocadas en resolver necesidades operativas reales.',
+        'Soy David Cundar, estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño, apasionado por la ingeniería de software y el diseño de soluciones tecnológicas enfocadas en resolver necesidades operativas reales.',
       paragraph2:
         'A lo largo de mi formación académica y proyectos prácticos he explorado el ecosistema web moderno, aplicaciones móviles, bases de datos relacionales y análisis de ciberseguridad, consolidando bases analíticas sólidas en programación estructurada, algoritmia y trabajo colaborativo.',
       paragraph3:
         'Me distingo por mi curiosidad técnica, rigor metodológico y compromiso con la mejora continua del código. Concibo cada desafío técnico como una oportunidad para profundizar en la arquitectura de software y adoptar estándares de calidad vigentes en la industria.',
       paragraph4:
-        'Actualmente busco oportunidades laborales remotas (Junior / Trainee / Proyectos Freelance) en Colombia, España y el mercado internacional, donde pueda integrarme a equipos dinámicos, aportar valor tangible desde el primer día y acelerar mi crecimiento profesional.',
+        'Estoy disponible para proyectos freelance y trabajo remoto en Colombia y el mercado internacional, donde pueda integrarme a equipos dinámicos, aportar valor tangible desde el primer día y acelerar mi crecimiento profesional.',
     },
     focusCardTitle: 'Intereses técnicos',
     focusCardItems: [
@@ -82,7 +82,7 @@ export const es: TranslationDictionary = {
     academicCardTitle: 'Formación en curso',
     academicInstitution: 'Universidad de Nariño',
     academicProgram: 'Ingeniería de Sistemas',
-    academicSemester: 'Sexto semestre · Nariño, Colombia',
+    academicSemester: 'Séptimo semestre · Nariño, Colombia',
     targetCardTitle: 'Objetivo internacional',
     targetCardBody:
       'Disponible para trabajo remoto, cargos Junior, Trainee, prácticas profesionales y colaboraciones internacionales en zona horaria UTC-5.',
@@ -97,7 +97,7 @@ export const es: TranslationDictionary = {
     institutionLabel: 'Institución',
     programValue: 'Ingeniería de Sistemas',
     statusValue: 'En curso',
-    semesterValue: 'Sexto semestre',
+    semesterValue: 'Séptimo semestre',
     focusValue: 'Desarrollo de software, bases de datos y ciberseguridad',
   },
   skills: {
@@ -196,6 +196,8 @@ export const es: TranslationDictionary = {
     githubAcademicDesc: 'Prácticas universitarias y trabajo colaborativo',
     linkedinLabel: 'LinkedIn',
     emailLabel: 'Correo electrónico',
+    whatsappLabel: 'WhatsApp',
+    whatsappDesc: 'Mensaje directo vía WhatsApp',
     pendingLabel: 'Pendiente de confirmación',
     copyEmail: 'Copiar correo',
     emailCopied: 'Correo copiado',
@@ -233,9 +235,9 @@ export const es: TranslationDictionary = {
       submittingLabel: 'Enviando...',
       copyDraftLabel: 'Copiar mensaje estructurado',
       draftCopiedLabel: 'Mensaje copiado al portapapeles',
-      pendingTitle: 'Canal de envío directo en configuración',
+      pendingTitle: 'Compositor de mensaje (sin envío automático)',
       pendingDescription:
-        'Aún no se ha vinculado un correo oficial ni un endpoint de recepción. Puedes validar y copiar tu mensaje estructurado o contactar a través de los perfiles verificados de GitHub.',
+        'Este formulario valida y estructura tu mensaje para copiarlo al portapapeles sin almacenarlo en servidores externos. Puedes enviarlo directamente a davidcundar294@gmail.com o por WhatsApp.',
       successTitle: 'Mensaje enviado correctamente',
       successBody:
         'Gracias por tu mensaje. Responderé lo antes posible en horario UTC-5.',
@@ -259,7 +261,7 @@ export const es: TranslationDictionary = {
     channelsTitle: 'Repositorios y perfiles',
     availabilityTitle: 'Disponibilidad internacional',
     availabilityText:
-      'Disponible para trabajo remoto en Colombia, España, Latinoamérica y equipos internacionales.',
+      'Disponible para trabajo remoto en Colombia, Latinoamérica y equipos internacionales.',
     locationLine: 'Nariño, Colombia · UTC-5',
     copyright: 'Juan David Cundar Cundar (David Cundar).',
     builtWith: 'Construido con React, TypeScript, Tailwind CSS y Three.js.',

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /src/
+
+# Sitemap: https://[DOMINIO]/sitemap.xml
+# Nota: completar URL canónica en Sprint 8 cuando se confirme el dominio de despliegue.

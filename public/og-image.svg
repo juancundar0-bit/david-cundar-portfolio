@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <!-- Deep Space background gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#080b14;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#0d1220;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#101624;stop-opacity:1" />
+    </linearGradient>
+    <!-- Violet glow gradient -->
+    <radialGradient id="glow-violet" cx="20%" cy="40%" r="45%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.18" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0" />
+    </radialGradient>
+    <!-- Electric blue glow -->
+    <radialGradient id="glow-blue" cx="80%" cy="60%" r="40%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.14" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0" />
+    </radialGradient>
+    <!-- Logo gradient -->
+    <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6" />
+      <stop offset="100%" style="stop-color:#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glow-violet)" />
+  <rect width="1200" height="630" fill="url(#glow-blue)" />
+
+  <!-- Decorative grid lines -->
+  <g opacity="0.06" stroke="#3b82f6" stroke-width="1">
+    <line x1="0" y1="105" x2="1200" y2="105" />
+    <line x1="0" y1="210" x2="1200" y2="210" />
+    <line x1="0" y1="420" x2="1200" y2="420" />
+    <line x1="0" y1="525" x2="1200" y2="525" />
+    <line x1="150" y1="0" x2="150" y2="630" />
+    <line x1="600" y1="0" x2="600" y2="630" />
+    <line x1="1050" y1="0" x2="1050" y2="630" />
+  </g>
+
+  <!-- Decorative dots constellation -->
+  <g fill="#3b82f6" opacity="0.4">
+    <circle cx="80" cy="80" r="2.5" />
+    <circle cx="120" cy="140" r="1.5" />
+    <circle cx="200" cy="90" r="2" />
+    <circle cx="1100" cy="80" r="2.5" />
+    <circle cx="1060" cy="150" r="1.5" />
+    <circle cx="1140" cy="180" r="2" />
+    <circle cx="1120" cy="540" r="2.5" />
+    <circle cx="80" cy="560" r="2" />
+    <circle cx="140" cy="510" r="1.5" />
+  </g>
+  <g fill="#8b5cf6" opacity="0.35">
+    <circle cx="60" cy="200" r="1.8" />
+    <circle cx="1150" cy="300" r="2" />
+    <circle cx="40" cy="420" r="1.5" />
+    <circle cx="1170" cy="430" r="1.8" />
+  </g>
+
+  <!-- Left accent bar -->
+  <rect x="80" y="180" width="3" height="270" rx="2" fill="url(#logo-grad)" opacity="0.6" />
+
+  <!-- DC Logo mark -->
+  <g transform="translate(110, 215)">
+    <rect width="88" height="88" rx="16" fill="#101624" stroke="#8b5cf6" stroke-width="1.5" opacity="0.9" />
+    <text
+      x="44"
+      y="58"
+      font-family="'Space Grotesk', 'Segoe UI', sans-serif"
+      font-size="38"
+      font-weight="700"
+      text-anchor="middle"
+      fill="url(#logo-grad)"
+      letter-spacing="-1"
+    >DC</text>
+  </g>
+
+  <!-- Main heading: David Cundar -->
+  <text
+    x="230"
+    y="272"
+    font-family="'Space Grotesk', 'Segoe UI', sans-serif"
+    font-size="72"
+    font-weight="700"
+    fill="#f8fafc"
+    letter-spacing="-2"
+  >David Cundar</text>
+
+  <!-- Role subtitle -->
+  <text
+    x="232"
+    y="316"
+    font-family="'Inter', 'Segoe UI', sans-serif"
+    font-size="24"
+    font-weight="400"
+    fill="#8b5cf6"
+    letter-spacing="0.5"
+  >Desarrollador de Software  ·  Ingeniería de Sistemas</text>
+
+  <!-- Divider line -->
+  <line x1="232" y1="338" x2="880" y2="338" stroke="#3b82f6" stroke-width="1" opacity="0.3" />
+
+  <!-- Description -->
+  <text
+    x="232"
+    y="372"
+    font-family="'Inter', 'Segoe UI', sans-serif"
+    font-size="19"
+    font-weight="400"
+    fill="#94a3b8"
+  >Séptimo semestre · Universidad de Nariño · Nariño, Colombia</text>
+
+  <!-- Tech tags -->
+  <g transform="translate(232, 400)">
+    <!-- React tag -->
+    <rect width="80" height="30" rx="6" fill="#101624" stroke="#3b82f6" stroke-width="1" opacity="0.8" />
+    <text x="40" y="20" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#22d3ee" text-anchor="middle">React</text>
+    <!-- TypeScript tag -->
+    <rect x="90" width="102" height="30" rx="6" fill="#101624" stroke="#3b82f6" stroke-width="1" opacity="0.8" />
+    <text x="141" y="20" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#22d3ee" text-anchor="middle">TypeScript</text>
+    <!-- Python tag -->
+    <rect x="202" width="80" height="30" rx="6" fill="#101624" stroke="#8b5cf6" stroke-width="1" opacity="0.8" />
+    <text x="242" y="20" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#b9a9ff" text-anchor="middle">Python</text>
+    <!-- Cybersecurity tag -->
+    <rect x="292" width="128" height="30" rx="6" fill="#101624" stroke="#8b5cf6" stroke-width="1" opacity="0.8" />
+    <text x="356" y="20" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#b9a9ff" text-anchor="middle">Ciberseguridad</text>
+  </g>
+
+  <!-- GitHub links -->
+  <text
+    x="232"
+    y="472"
+    font-family="'JetBrains Mono', 'Consolas', monospace"
+    font-size="15"
+    fill="#94a3b8"
+    opacity="0.8"
+  >github.com/juancundar0-bit  ·  github.com/ccdavid2004</text>
+
+  <!-- Bottom availability badge -->
+  <g transform="translate(232, 496)">
+    <rect width="260" height="34" rx="17" fill="#8b5cf6" opacity="0.15" stroke="#8b5cf6" stroke-width="1" />
+    <circle cx="20" cy="17" r="5" fill="#22d3ee" opacity="0.9" />
+    <text x="36" y="22" font-family="'Inter', sans-serif" font-size="14" font-weight="500" fill="#f8fafc" opacity="0.9">Disponible · Freelance · Remoto</text>
+  </g>
+
+  <!-- Right decorative element -->
+  <g transform="translate(960, 180)" opacity="0.5">
+    <circle cx="80" cy="80" r="70" fill="none" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="6 4" />
+    <circle cx="80" cy="80" r="45" fill="none" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4 6" />
+    <circle cx="80" cy="80" r="20" fill="#101624" stroke="#8b5cf6" stroke-width="1.5" />
+    <text x="80" y="85" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#b9a9ff" text-anchor="middle">DEV</text>
+  </g>
+</svg>

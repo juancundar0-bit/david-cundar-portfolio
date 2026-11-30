@@ -135,7 +135,7 @@ Los datos personales están centralizados en `src/data/profile.ts`.
 | 4      | Experiencia profesional y ciberseguridad  | ✅ Completado |
 | 5      | Animaciones avanzadas y 3D               | ✅ Completado |
 | 6      | Contacto, CV e internacionalización      | ✅ Completado |
-| 7      | Pruebas, rendimiento, accesibilidad, SEO | ⏳ Pendiente  |
+| 7      | Pruebas, rendimiento, accesibilidad, SEO | ✅ Completado |
 | 8      | Publicación en GitHub y Vercel           | ⏳ Pendiente  |
 
 **No avanzar al siguiente sprint sin autorización del propietario.**

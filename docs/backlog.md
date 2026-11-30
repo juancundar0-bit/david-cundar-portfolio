@@ -40,17 +40,17 @@
 
 ---
 
-### ⏳ Sprint 6: Contacto, Hoja de Vida e Internacionalización
-- **HU-12**: Formulario de contacto funcional o enlaces directos seguros a correo y perfiles profesionales.
-- **HU-13**: Descarga de CV en formato PDF (versión en español y en inglés).
-- **HU-14**: Soporte de internacionalización (i18n) Español / Inglés para reclutadores de España y globales.
+### ✅ Sprint 6: Contacto, Hoja de Vida e Internacionalización
+- **HU-12**: Formulario compositor de mensajes al portapapeles, enlaces directos seguros a correo, WhatsApp y perfiles GitHub.
+- **HU-13**: Centro de descarga de CV en formato PDF (versión en español y en inglés).
+- **HU-14**: Soporte de internacionalización (i18n) Español / Inglés con persistencia.
 
 ---
 
-### ⏳ Sprint 7: Pruebas, Rendimiento, Accesibilidad y SEO
-- **HU-15**: Pruebas automatizadas (unitarias y E2E con Vitest / Playwright).
-- **HU-16**: Auditoría Lighthouse (rendimiento > 90, accesibilidad 100, mejores prácticas > 90, SEO > 90).
-- **HU-17**: Metadatos OpenGraph, Twitter Cards, Sitemap y Schema.org.
+### ✅ Sprint 7: Pruebas, Rendimiento, Accesibilidad y SEO
+- **HU-15**: Pruebas automatizadas unitarias/componentes (Vitest + RTL) y E2E + Axe-core + responsive (Playwright).
+- **HU-16**: Auditoría Lighthouse en escritorio y móvil, optimización de carga diferida Three.js y fallback 2D.
+- **HU-17**: Metadatos SEO, Open Graph (`og-image.svg` 1200×630), Twitter Cards, JSON-LD, `robots.txt`, `sitemap.xml`, `vercel.json` y CV PDF.
 
 ---
 

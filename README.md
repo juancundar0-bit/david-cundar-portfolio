@@ -1,8 +1,8 @@
 # David Cundar — Portafolio Profesional
 
-> Portafolio web personal y profesional de **David Cundar** (Juan David Cundar Cundar), estudiante de Ingeniería de Sistemas en la Universidad de Nariño (Colombia) y desarrollador de software en formación enfocado en Desarrollo Web, Aplicaciones Móviles y Ciberseguridad.
+> Portafolio web personal y profesional de **David Cundar** (Juan David Cundar Cundar), estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño (Colombia), enfocado en Desarrollo Web, Aplicaciones Móviles y Ciberseguridad.
 
-Diseñado con un enfoque moderno, minimalista y de alta ingeniería, con el objetivo de captar oportunidades profesionales remotas en empresas nacionales e internacionales (España, Latinoamérica y mercados globales).
+Diseñado con un enfoque moderno, minimalista y de alta ingeniería, orientado a proyectos freelance y trabajo remoto en Latinoamérica y equipos internacionales.
 
 ---
 
@@ -83,6 +83,10 @@ david-cundar-portfolio/
    # Análisis de código con ESLint
    npm run lint
 
+   # Pruebas unitarias (Vitest) y E2E (Playwright + Axe-core)
+   npm run test
+   npm run test:e2e
+
    # Compilación para producción
    npm run build
 
@@ -110,7 +114,7 @@ david-cundar-portfolio/
 - **Sprint 4**: Experiencia, trayectoria profesional y ciberseguridad (✅ Completado)
 - **Sprint 5**: Experiencia visual premium, animaciones avanzadas y 3D (Three.js / R3F) (✅ Completado)
 - **Sprint 6**: Contacto, CV e internacionalización (✅ Completado)
-- **Sprint 7**: Pruebas, rendimiento, accesibilidad y SEO (⏳ Pendiente)
+- **Sprint 7**: Pruebas, rendimiento, accesibilidad y SEO (✅ Completado)
 - **Sprint 8**: Publicación en producción (GitHub / Vercel) (⏳ Pendiente)
 
 ---

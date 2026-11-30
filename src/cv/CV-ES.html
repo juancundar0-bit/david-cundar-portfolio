@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV — Juan David Cundar Cundar (David Cundar)</title>
+    <style>
+      @page {
+        size: letter;
+        margin: 12mm 14mm;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        font-size: 9.5pt;
+        line-height: 1.42;
+        color: #111827;
+        background: #ffffff;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 18px 22px;
+      }
+      header {
+        border-bottom: 2px solid #1e293b;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 18pt;
+        font-weight: 700;
+        color: #0f172a;
+        letter-spacing: -0.3px;
+      }
+      .subtitle {
+        font-size: 10.5pt;
+        font-weight: 600;
+        color: #3b82f6;
+        margin-top: 2px;
+      }
+      .contact-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        margin-top: 6px;
+        font-size: 8.8pt;
+        color: #334155;
+      }
+      .contact-line a {
+        color: #1e40af;
+        text-decoration: none;
+      }
+      section {
+        margin-bottom: 11px;
+      }
+      h2 {
+        font-size: 10pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #0f172a;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 2px;
+        margin-bottom: 6px;
+      }
+      p {
+        color: #1f2937;
+      }
+      .item {
+        margin-bottom: 7px;
+      }
+      .item-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .item-title {
+        font-weight: 700;
+        font-size: 9.5pt;
+        color: #0f172a;
+      }
+      .item-meta {
+        font-size: 8.5pt;
+        color: #475569;
+        white-space: nowrap;
+      }
+      .item-sub {
+        font-size: 8.7pt;
+        color: #334155;
+        font-style: italic;
+        margin-bottom: 2px;
+      }
+      ul {
+        margin-left: 16px;
+        margin-top: 2px;
+      }
+      li {
+        margin-bottom: 2px;
+        color: #1f2937;
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+      .skill-row {
+        font-size: 9pt;
+      }
+      .skill-row strong {
+        color: #0f172a;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .draft-note {
+        margin-top: 10px;
+        padding-top: 6px;
+        border-top: 1px dashed #cbd5e1;
+        font-size: 7.8pt;
+        color: #64748b;
+        text-align: center;
+      }
+      @media print {
+        body {
+          padding: 0;
+        }
+        .draft-note {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Juan David Cundar Cundar (David Cundar)</h1>
+      <div class="subtitle">
+        Desarrollador de Software · Estudiante de Ingeniería de Sistemas (7.º semestre)
+      </div>
+      <div class="contact-line">
+        <span>Nariño, Colombia (UTC-5)</span>
+        <span>·</span>
+        <a href="mailto:davidcundar294@gmail.com">davidcundar294@gmail.com</a>
+        <span>·</span>
+        <a href="https://wa.me/573187829660">+57 318 782 9660</a>
+        <span>·</span>
+        <a href="https://github.com/juancundar0-bit">github.com/juancundar0-bit</a>
+        <span>·</span>
+        <a href="https://github.com/ccdavid2004">github.com/ccdavid2004</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Perfil Profesional</h2>
+      <p>
+        Estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño,
+        enfocado en el desarrollo de aplicaciones web, móviles, bases de datos y fundamentos de
+        ciberseguridad. Experiencia práctica construyendo proyectos funcionales con React,
+        TypeScript, React Native, Python, Java, MySQL y Supabase. Disponible para proyectos
+        freelance, trabajo remoto, prácticas profesionales y posiciones Junior o Trainee.
+      </p>
+    </section>
+
+    <section>
+      <h2>Habilidades Técnicas</h2>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <strong>Lenguajes:</strong> TypeScript, JavaScript, Python, Java, SQL, HTML5, CSS3
+        </div>
+        <div class="skill-row">
+          <strong>Frontend y Móvil:</strong> React, Tailwind CSS, Vite, React Native, Expo
+        </div>
+        <div class="skill-row">
+          <strong>Backend y Bases de Datos:</strong> Node.js, Supabase, MySQL, PostgreSQL (modelado relacional)
+        </div>
+        <div class="skill-row">
+          <strong>Herramientas y Seguridad:</strong> Git, GitHub, Linux, VS Code, análisis web OWASP, pruebas en entornos controlados (Nmap, Burp Suite, Wireshark)
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Proyectos Destacados</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">ICFES Prep — Aplicación Móvil Educativa</span>
+          <span class="item-meta">github.com/ccdavid2004/icfes-</span>
+        </div>
+        <div class="item-sub">React Native · Expo · JavaScript · Supabase · AsyncStorage</div>
+        <ul>
+          <li>Desarrollo de aplicación móvil multiplataforma orientada a la preparación de pruebas Saber 11.</li>
+          <li>Implementación de autenticación (registro, inicio de sesión, recuperación) con Supabase y persistencia local offline con AsyncStorage.</li>
+          <li>Motor de simulacros completos, práctica por áreas, seguimiento de rachas y escala de puntuación 0–500.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Plataforma Administrativa y Operativa para Centro de Estética</span>
+          <span class="item-meta">Repositorio académico / privado</span>
+        </div>
+        <div class="item-sub">React · JavaScript / TypeScript · Node.js · Base de datos relacional</div>
+        <ul>
+          <li>Sistema web para gestión de citas, historial de clientes, servicios e inventario operativo.</li>
+          <li>Diseño de arquitectura modular orientada a flujos reales de atención y control administrativo.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Portafolio Web Profesional — David Cundar</span>
+          <span class="item-meta">React 19 · TypeScript · Tailwind CSS · Three.js</span>
+        </div>
+        <ul>
+          <li>Aplicación SPA bilingüe (ES/EN) con diseño accesible WCAG AA, carga diferida 3D/WebGL, fallback Canvas 2D y pruebas automatizadas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Formación Académica</h2>
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Ingeniería de Sistemas — Séptimo semestre (En curso)</span>
+          <span class="item-meta">Universidad de Nariño · Nariño, Colombia</span>
+        </div>
+        <p>
+          Énfasis en algoritmia y estructuras de datos, ingeniería de software, bases de datos
+          relacionales, redes de computadores, sistemas operativos y seguridad informática.
+        </p>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section>
+        <h2>Experiencia Complementaria</h2>
+        <div class="item">
+          <div class="item-title">Trabajo operativo no tecnológico</div>
+          <p>
+            Experiencia previa en entornos presenciales de atención y operación, desarrollando
+            responsabilidad, puntualidad, comunicación efectiva y orientación al cliente.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Idiomas y Disponibilidad</h2>
+        <ul>
+          <li><strong>Español:</strong> Nativo</li>
+          <li><strong>Inglés:</strong> Básico (A1-A2, autoevaluado)</li>
+          <li><strong>Modalidad:</strong> Remoto · Freelance · Junior / Trainee</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="draft-note">
+      Borrador final para revisión del propietario antes de publicación oficial.
+    </div>
+  </body>
+</html>

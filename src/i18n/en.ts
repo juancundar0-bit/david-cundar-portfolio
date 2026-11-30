@@ -4,7 +4,7 @@ export const en: TranslationDictionary = {
   meta: {
     title: 'David Cundar — Software Developer | Systems Engineering Student',
     description:
-      'Professional portfolio of Juan David Cundar Cundar (David Cundar). Systems Engineering student at Universidad de Nariño focused on web, mobile, databases, and cybersecurity.',
+      'Professional portfolio of Juan David Cundar Cundar (David Cundar). Seventh-semester Systems Engineering student at Universidad de Nariño. Available for freelance projects and remote work.',
   },
   header: {
     skipLink: 'Skip to main content',
@@ -28,9 +28,9 @@ export const en: TranslationDictionary = {
     eyebrow: 'Personal portfolio',
     greeting: "Hi, I'm",
     roleMain: 'Software Developer',
-    roleSub: 'Systems Engineering Student',
+    roleSub: 'Seventh-semester Systems Engineering Student',
     introduction:
-      'Systems Engineering student at Universidad de Nariño, focused on web applications, mobile development, and cybersecurity. I build functional, efficient, and secure digital solutions using modern technologies. Currently seeking remote opportunities to contribute my skills and grow professionally as a software developer.',
+      'Seventh-semester Systems Engineering student at Universidad de Nariño, focused on web applications, mobile development, and cybersecurity. I build functional, efficient, and secure digital solutions using modern technologies. Available for freelance projects and remote work.',
     interestsLabel: 'Areas of interest',
     interests: [
       { code: 'WEB', label: 'Web Development' },
@@ -51,9 +51,9 @@ export const en: TranslationDictionary = {
     ariaLabel: 'Profile summary',
     locationLabel: 'Location',
     educationLabel: 'Education',
-    semester: 'Sixth semester',
+    semester: 'Seventh semester',
     opportunitiesLabel: 'Opportunities',
-    opportunitiesValue: 'Junior · Trainee · Freelance',
+    opportunitiesValue: 'Freelance · Remote · Junior',
   },
   about: {
     eyebrow: '01 // IDENTITY & BACKGROUND',
@@ -64,13 +64,13 @@ export const en: TranslationDictionary = {
     photoPendingSubtitle: 'Pending publication',
     bio: {
       paragraph1:
-        'I am David Cundar, a Systems Engineering student at Universidad de Nariño, passionate about software engineering and designing technological solutions aimed at solving real operational needs.',
+        'I am David Cundar, a seventh-semester Systems Engineering student at Universidad de Nariño, passionate about software engineering and designing technological solutions aimed at solving real operational needs.',
       paragraph2:
         'Throughout my academic training and hands-on projects, I have explored the modern web ecosystem, mobile applications, relational databases, and cybersecurity analysis, building strong analytical foundations in structured programming, algorithms, and teamwork.',
       paragraph3:
         'I stand out for my technical curiosity, methodological rigor, and commitment to continuous code improvement. I view every technical challenge as an opportunity to deepen my understanding of software architecture and adopt current industry quality standards.',
       paragraph4:
-        'I am currently seeking remote opportunities (Junior / Trainee / Freelance projects) across Colombia, Spain, and international markets, where I can join dynamic teams, deliver tangible value from day one, and accelerate my professional growth.',
+        'I am available for freelance projects and remote work in Colombia and international markets, where I can join dynamic teams, deliver tangible value from day one, and accelerate my professional growth.',
     },
     focusCardTitle: 'Technical interests',
     focusCardItems: [
@@ -82,7 +82,7 @@ export const en: TranslationDictionary = {
     academicCardTitle: 'Academic progress',
     academicInstitution: 'Universidad de Nariño',
     academicProgram: 'Systems Engineering',
-    academicSemester: 'Sixth semester · Nariño, Colombia',
+    academicSemester: 'Seventh semester · Nariño, Colombia',
     targetCardTitle: 'International goal',
     targetCardBody:
       'Available for remote work, Junior/Trainee positions, internships, and international collaborations in the UTC-5 time zone.',
@@ -97,7 +97,7 @@ export const en: TranslationDictionary = {
     institutionLabel: 'Institution',
     programValue: 'Systems Engineering',
     statusValue: 'In progress',
-    semesterValue: 'Sixth semester',
+    semesterValue: 'Seventh semester',
     focusValue: 'Software development, databases, and cybersecurity',
   },
   skills: {
@@ -196,6 +196,8 @@ export const en: TranslationDictionary = {
     githubAcademicDesc: 'University coursework and collaborative projects',
     linkedinLabel: 'LinkedIn',
     emailLabel: 'Email',
+    whatsappLabel: 'WhatsApp',
+    whatsappDesc: 'Direct message via WhatsApp',
     pendingLabel: 'Pending confirmation',
     copyEmail: 'Copy email',
     emailCopied: 'Email copied',
@@ -233,9 +235,9 @@ export const en: TranslationDictionary = {
       submittingLabel: 'Sending...',
       copyDraftLabel: 'Copy structured message',
       draftCopiedLabel: 'Message copied to clipboard',
-      pendingTitle: 'Direct submission channel in setup',
+      pendingTitle: 'Message composer (no automatic submission)',
       pendingDescription:
-        'An official email or delivery endpoint has not been linked yet. You can validate and copy your structured message or reach out via the verified GitHub profiles.',
+        'This form validates and formats your message so you can copy it to your clipboard without sending data to third-party servers. You can send it directly to davidcundar294@gmail.com or via WhatsApp.',
       successTitle: 'Message sent successfully',
       successBody:
         'Thank you for reaching out. I will respond as soon as possible during UTC-5 hours.',
@@ -259,7 +261,7 @@ export const en: TranslationDictionary = {
     channelsTitle: 'Repositories & profiles',
     availabilityTitle: 'International availability',
     availabilityText:
-      'Available for remote work in Colombia, Spain, Latin America, and international teams.',
+      'Available for remote work in Colombia, Latin America, and international teams.',
     locationLine: 'Nariño, Colombia · UTC-5',
     copyright: 'Juan David Cundar Cundar (David Cundar).',
     builtWith: 'Built with React, TypeScript, Tailwind CSS, and Three.js.',

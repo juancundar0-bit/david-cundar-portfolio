@@ -7,6 +7,7 @@ import {
   Globe2,
   Mail,
   MapPin,
+  MessageCircle,
 } from 'lucide-react'
 import { Reveal } from '../components/animations/Reveal'
 import { ContactForm } from '../components/contact/ContactForm'
@@ -37,7 +38,12 @@ const contactConfig: ContactEndpointConfig = {
 }
 
 export function Contact() {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
+
+  const whatsappUrl =
+    language === 'en'
+      ? 'https://wa.me/573187829660?text=Hi%20David%2C%20I%20visited%20your%20professional%20portfolio%20and%20would%20like%20to%20discuss%20a%20job%20opportunity%20or%20software%20development%20project%20with%20you.'
+      : 'https://wa.me/573187829660?text=Hola%2C%20David.%20He%20visitado%20tu%20portafolio%20profesional%20y%20me%20gustar%C3%ADa%20conversar%20contigo%20sobre%20una%20oportunidad%20laboral%20o%20proyecto%20de%20desarrollo%20de%20software.'
   const [emailCopied, setEmailCopied] = useState(false)
 
   async function handleCopyEmail() {
@@ -167,8 +173,8 @@ export function Contact() {
                   </li>
                 )}
 
-                <li>
-                  {profile.linkedin ? (
+                {profile.linkedin && (
+                  <li>
                     <a
                       href={profile.linkedin}
                       target="_blank"
@@ -184,23 +190,8 @@ export function Contact() {
                       </span>
                       <ArrowUpRight size={16} className="channel-arrow" aria-hidden="true" />
                     </a>
-                  ) : (
-                    <div
-                      className="contact-channel-link is-pending"
-                      role="link"
-                      aria-disabled="true"
-                      title={`${t.contact.linkedinLabel} — ${t.contact.pendingLabel}`}
-                    >
-                      <span className="channel-icon">
-                        <LinkedInMark />
-                      </span>
-                      <span className="channel-copy">
-                        <strong>{t.contact.linkedinLabel}</strong>
-                        <small>{t.contact.pendingLabel}</small>
-                      </span>
-                    </div>
-                  )}
-                </li>
+                  </li>
+                )}
 
                 <li>
                   {profile.email ? (
@@ -244,6 +235,26 @@ export function Contact() {
                     </div>
                   )}
                 </li>
+
+                {profile.whatsapp && (
+                  <li>
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-channel-link"
+                    >
+                      <span className="channel-icon">
+                        <MessageCircle size={18} aria-hidden="true" />
+                      </span>
+                      <span className="channel-copy">
+                        <strong>{t.contact.whatsappLabel}</strong>
+                        <small>{t.contact.whatsappDesc}</small>
+                      </span>
+                      <ArrowUpRight size={16} className="channel-arrow" aria-hidden="true" />
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
           </Reveal>

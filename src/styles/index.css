@@ -3123,11 +3123,13 @@ a.resource-action.secondary:hover {
 
 @media (max-width: 640px) {
   .constellation-canvas {
-    min-height: 360px;
+    min-height: 440px;
   }
   .constellation-node {
-    font-size: 9.5px;
-    padding: 4px 7px;
+    min-height: 26px;
+    min-width: 26px;
+    font-size: 10px;
+    padding: 5px 9px;
   }
 }
 

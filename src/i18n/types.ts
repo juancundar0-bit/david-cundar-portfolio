@@ -174,6 +174,8 @@ export interface TranslationDictionary {
     readonly githubAcademicDesc: string
     readonly linkedinLabel: string
     readonly emailLabel: string
+    readonly whatsappLabel: string
+    readonly whatsappDesc: string
     readonly pendingLabel: string
     readonly copyEmail: string
     readonly emailCopied: string

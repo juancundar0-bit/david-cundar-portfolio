@@ -1,16 +1,21 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { ArrowUpRight, FolderGit2, GitBranch, SearchX } from 'lucide-react'
 import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { Reveal } from '../components/animations/Reveal'
 import { TiltCard } from '../components/animations/TiltCard'
 import { FeaturedProject } from '../components/projects/FeaturedProject'
 import { ProjectCard } from '../components/projects/ProjectCard'
-import { ProjectDetails } from '../components/projects/ProjectDetails'
 import { ProjectFilter } from '../components/projects/ProjectFilter'
 import { profile } from '../data/profile'
 import { projectsData } from '../data/projects'
 import { useTranslation } from '../i18n'
 import type { Project, ProjectCategoryId } from '../types'
+
+const LazyProjectDetails = lazy(() =>
+  import('../components/projects/ProjectDetails').then((mod) => ({
+    default: mod.ProjectDetails,
+  })),
+)
 
 interface ProjectsProps {
   onNavigateToSkill?: (skillId: string) => void
@@ -194,15 +199,19 @@ export function Projects({
         </div>
       </Reveal>
 
-      {/* Modal accesible de estudio de caso */}
-      <ProjectDetails
-        project={activeModalProject}
-        onClose={() => {
-          setSelectedProject(null)
-          onClearExternalProject?.()
-        }}
-        onSelectSkill={onNavigateToSkill}
-      />
+      {/* Modal accesible de estudio de caso (carga diferida bajo demanda) */}
+      {activeModalProject && (
+        <Suspense fallback={null}>
+          <LazyProjectDetails
+            project={activeModalProject}
+            onClose={() => {
+              setSelectedProject(null)
+              onClearExternalProject?.()
+            }}
+            onSelectSkill={onNavigateToSkill}
+          />
+        </Suspense>
+      )}
     </section>
   )
 }

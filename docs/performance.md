@@ -51,3 +51,14 @@
   - En entornos headless con renderizado por software (SwiftShader), la inicialización del primer frame WebGL es más lenta que en GPU dedicada; el fallback 2D cubre ese instante inicial.
   - No se pudo generar grabación `.webm` automática porque el entorno local no tiene instalado el binario `ffmpeg` de Playwright.
   - Los objetivos orientativos de LCP (`<= 2.5s`) e INP (`<= 200ms`) deben validarse posteriormente con Lighthouse sobre despliegue real (Sprint 7/8).
+
+---
+
+## 5. Resultados Sprint 7 (Lighthouse, Code Splitting y Móvil)
+
+- **Chunk inicial (`index.js`):** `509.89 kB` (`159.24 kB` gzip) — por debajo del presupuesto de `170 kB` gzip.
+- **Nuevo chunk diferido (`ProjectDetails.js`):** `8.57 kB` (`2.32 kB` gzip) cargado bajo demanda al abrir un estudio de caso.
+- **Optimización Three.js:** En pantallas móviles (`< 768px`) se prioriza automáticamente el fallback Canvas 2D ligero; en escritorio (`>= 768px`) la escena 3D se difiere `1.8s` + `requestIdleCallback`.
+- **Resultados Lighthouse en laboratorio (`docs/audits/lighthouse/`):**
+  - Desktop: `Performance 66` (`FCP 0.3s`, `LCP 1.1s`, `CLS 0.051`, `TBT 1,070ms`), `Accessibility 100`, `Best Practices 100`, `SEO 100`.
+  - Móvil: `Performance 54` (`FCP 1.8s`, `LCP 4.4s`, `CLS 0`, `TBT 2,590ms`), `Accessibility 97`, `Best Practices 100`, `SEO 100`.

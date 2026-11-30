@@ -1,8 +1,9 @@
 import { Mail } from 'lucide-react'
 import { profile } from '../../data/profile'
+import { useTranslation } from '../../i18n'
 
-function BrandIcon({ brand }: { brand: string }) {
-  if (brand === 'Correo') return <Mail aria-hidden="true" size={17} />
+function BrandIcon({ brand }: { brand: 'GitHub' | 'LinkedIn' | 'Email' }) {
+  if (brand === 'Email') return <Mail aria-hidden="true" size={17} />
 
   return (
     <svg
@@ -22,35 +23,55 @@ function BrandIcon({ brand }: { brand: string }) {
 }
 
 export function SocialLinks() {
+  const { language } = useTranslation()
+  const emailLabel = language === 'en' ? 'Email' : 'Correo'
+
   const items = [
-    { label: 'GitHub', href: profile.github },
-    { label: 'LinkedIn', href: profile.linkedin },
-    {
-      label: 'Correo',
-      href: profile.email ? 'mailto:' + profile.email : null,
-    },
-  ]
+    profile.github
+      ? {
+          key: 'github',
+          brand: 'GitHub' as const,
+          label: 'GitHub',
+          href: profile.github,
+          external: true,
+        }
+      : null,
+    profile.linkedin
+      ? {
+          key: 'linkedin',
+          brand: 'LinkedIn' as const,
+          label: 'LinkedIn',
+          href: profile.linkedin,
+          external: true,
+        }
+      : null,
+    profile.email
+      ? {
+          key: 'email',
+          brand: 'Email' as const,
+          label: emailLabel,
+          href: `mailto:${profile.email}`,
+          external: false,
+        }
+      : null,
+  ].filter((item): item is NonNullable<typeof item> => item !== null)
 
   return (
-    <ul className="socials" aria-label="Perfiles y correo">
-      {items.map(({ label, href }) => (
-        <li key={label}>
-          {href ? (
-            <a href={href} target="_blank" rel="noopener noreferrer">
-              <BrandIcon brand={label} />
-              {label}
-            </a>
-          ) : (
-            <span
-              role="link"
-              aria-disabled="true"
-              title={label + ' — pendiente de publicación'}
-            >
-              <BrandIcon brand={label} />
-              {label}
-              <span className="sr-only"> pendiente de publicación</span>
-            </span>
-          )}
+    <ul
+      className="socials"
+      aria-label={language === 'en' ? 'Profiles and email' : 'Perfiles y correo'}
+    >
+      {items.map(({ key, brand, label, href, external }) => (
+        <li key={key}>
+          <a
+            href={href}
+            {...(external
+              ? { target: '_blank', rel: 'noopener noreferrer' }
+              : {})}
+          >
+            <BrandIcon brand={brand} />
+            {label}
+          </a>
         </li>
       ))}
     </ul>

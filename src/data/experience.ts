@@ -10,7 +10,7 @@ export const experienceItems: readonly ExperienceItem[] = [
     id: 'exp-udeN',
     category: 'education',
     categoryLabel: 'Formación universitaria',
-    title: 'Ingeniería de Sistemas — Sexto Semestre',
+    title: 'Ingeniería de Sistemas — Séptimo Semestre',
     context: 'Universidad de Nariño · Nariño, Colombia',
     summary:
       'Formación académica integral en fundamentos de ciencias de la computación, algoritmia, ingeniería de software, bases de datos relacionales, redes, sistemas operativos y seguridad informática.',

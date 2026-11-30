@@ -28,8 +28,12 @@ function resolveNavKey(destination: string | null): NavKey {
 }
 
 export function Footer() {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
   const currentYear = new Date().getFullYear()
+  const whatsappUrl =
+    language === 'en'
+      ? 'https://wa.me/573187829660?text=Hi%20David%2C%20I%20visited%20your%20professional%20portfolio%20and%20would%20like%20to%20discuss%20a%20job%20opportunity%20or%20software%20development%20project%20with%20you.'
+      : 'https://wa.me/573187829660?text=Hola%2C%20David.%20He%20visitado%20tu%20portafolio%20profesional%20y%20me%20gustar%C3%ADa%20conversar%20contigo%20sobre%20una%20oportunidad%20laboral%20o%20proyecto%20de%20desarrollo%20de%20software.'
 
   return (
     <footer className="site-footer">
@@ -110,6 +114,19 @@ export function Footer() {
               {profile.email && (
                 <li>
                   <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                </li>
+              )}
+              {profile.whatsapp && (
+                <li>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-external-link"
+                  >
+                    {t.contact.whatsappLabel}
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
                 </li>
               )}
             </ul>

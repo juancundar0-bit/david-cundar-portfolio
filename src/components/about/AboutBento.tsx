@@ -127,7 +127,7 @@ export function AboutBento() {
           <span className="bento-chip">
             {isEn ? 'International Freelance' : 'Freelance Internacional'}
           </span>
-          <span className="bento-chip">{isEn ? 'Spain & LatAm' : 'España & LatAm'}</span>
+          <span className="bento-chip">{isEn ? 'Remote & LatAm' : 'Remoto & LatAm'}</span>
         </div>
       </Reveal>
 
@@ -147,8 +147,8 @@ export function AboutBento() {
           </span>
           <p className="location-desc">
             {isEn
-              ? 'Time zone aligned with teams across the Americas and adaptable for collaboration with companies in Spain and Europe.'
-              : 'Disponibilidad horaria sincronizada para equipos de América y adaptable para jornadas de trabajo con empresas de España y Europa.'}
+              ? 'Time zone aligned with teams across the Americas and adaptable for collaboration with international teams.'
+              : 'Disponibilidad horaria sincronizada para equipos de América y adaptable para colaborar con equipos internacionales.'}
           </p>
         </div>
       </Reveal>

@@ -62,13 +62,36 @@ export function OrbitalExplorer() {
     threeReadyToMount && webglSupported && !reduce && !contextLost
   const effectivePaused = paused || Boolean(reduce) || !isVisible || !pageVisible
 
-  // Diferir la carga de Three.js hasta después del primer pintado del Hero
+  // Diferir la carga de Three.js hasta tiempo ocioso tras el contenido principal;
+  // en pantallas móviles (< 768px) priorizar el fallback ligero Canvas 2D.
   useEffect(() => {
     if (!webglSupported || reduce) return
+    if (window.innerWidth < 768) return
+
+    let cancelled = false
+    const mount3D = () => {
+      if (!cancelled) setThreeReadyToMount(true)
+    }
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+
+    let idleId: number | undefined
     const timer = window.setTimeout(() => {
-      setThreeReadyToMount(true)
-    }, 90)
-    return () => window.clearTimeout(timer)
+      if (typeof win.requestIdleCallback === 'function') {
+        idleId = win.requestIdleCallback(mount3D, { timeout: 1500 })
+      } else {
+        mount3D()
+      }
+    }, 1800)
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+      if (idleId !== undefined) win.cancelIdleCallback?.(idleId)
+    }
   }, [webglSupported, reduce])
 
   const fallbackElement = <SceneFallback2D view={view.id} isVisible={isVisible} />

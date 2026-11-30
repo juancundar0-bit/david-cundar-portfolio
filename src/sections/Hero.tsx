@@ -17,9 +17,10 @@ import { useTranslation } from '../i18n'
 const interestIcons = [CodeXml, Smartphone, ShieldCheck] as const
 
 export function Hero() {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
   const projectsLink =
     navigation.find((item) => item.destination === '#projects')?.destination ?? null
+  const activeCv = language === 'en' ? (profile.cvEn ?? profile.cv) : profile.cv
 
   return (
     <section className="hero shell" aria-labelledby="hero-name">
@@ -82,13 +83,13 @@ export function Hero() {
             <ResourceAction
               download
               label={t.hero.downloadCv}
-              href={profile.cv}
+              href={activeCv}
               icon={ArrowDownToLine}
             />
           </div>
-          {(!projectsLink || !profile.cv) && (
+          {(!projectsLink || !activeCv) && (
             <p id="resource-status" className="resource-status">
-              {!projectsLink && !profile.cv
+              {!projectsLink && !activeCv
                 ? t.hero.resourceStatusBoth
                 : !projectsLink
                   ? t.hero.resourceStatusProjects

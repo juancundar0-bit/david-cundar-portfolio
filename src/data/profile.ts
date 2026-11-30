@@ -7,40 +7,45 @@ export const profile: ProfileData = {
   fullName: 'Juan David Cundar Cundar',
   role: 'Desarrollador de Software | Estudiante de Ingeniería de Sistemas',
   introduction:
-    'Estudiante de Ingeniería de Sistemas en la Universidad de Nariño, enfocado en el desarrollo de aplicaciones web, móviles y ciberseguridad. ' +
-    'Construyo soluciones digitales funcionales, eficientes y seguras utilizando tecnologías modernas. Actualmente busco oportunidades remotas para aportar mis conocimientos y crecer profesionalmente como desarrollador de software.',
+    'Estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño, enfocado en el desarrollo de aplicaciones web, móviles y ciberseguridad. ' +
+    'Construyo soluciones digitales funcionales, eficientes y seguras utilizando tecnologías modernas. Disponible para proyectos freelance y trabajo remoto.',
   bio: {
     paragraph1:
-      'Soy David Cundar, estudiante de Ingeniería de Sistemas en la Universidad de Nariño, apasionado por la ingeniería de software y el diseño de soluciones tecnológicas enfocadas en resolver necesidades operativas reales.',
+      'Soy David Cundar, estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño, apasionado por la ingeniería de software y el diseño de soluciones tecnológicas enfocadas en resolver necesidades operativas reales.',
     paragraph2:
       'A lo largo de mi formación académica y proyectos prácticos he explorado el ecosistema web moderno, aplicaciones móviles, bases de datos relacionales y análisis de ciberseguridad, consolidando bases analíticas sólidas en programación estructurada, algoritmia y trabajo colaborativo.',
     paragraph3:
       'Me distingo por mi curiosidad técnica, rigor metodológico y compromiso con la mejora continua del código. Concibo cada desafío técnico como una oportunidad para profundizar en la arquitectura de software y adoptar estándares de calidad vigentes en la industria.',
     paragraph4:
-      'Actualmente busco oportunidades laborales remotas (Junior / Trainee / Proyectos Freelance) en Colombia, España y el mercado internacional, donde pueda integrarme a equipos dinámicos, aportar valor tangible desde el primer día y acelerar mi crecimiento profesional.',
+      'Estoy disponible para proyectos freelance y trabajo remoto en Colombia y el mercado internacional, donde pueda integrarme a equipos dinámicos, aportar valor tangible desde el primer día y acelerar mi crecimiento profesional.',
   },
   location: 'Nariño, Colombia',
   timezone: 'UTC-5 (America/Bogota)',
   degree: 'Ingeniería de Sistemas',
   university: 'Universidad de Nariño',
-  semester: 'Sexto semestre',
-  opportunities: 'Junior · Trainee · Freelance',
+  semester: 'Séptimo semestre',
+  opportunities: 'Freelance · Remoto · Junior',
   targetModalities: [
     'Trabajo remoto',
+    'Proyectos Freelance',
     'Cargos Junior',
     'Cargos Trainee',
     'Prácticas profesionales',
-    'Proyectos Freelance',
     'Colaboraciones internacionales',
+  ],
+  languages: [
+    { name: 'Español', nameEn: 'Spanish', level: 'Nativo', levelEn: 'Native' },
+    { name: 'Inglés', nameEn: 'English', level: 'Básico (A1-A2)', levelEn: 'Basic (A1-A2)' },
   ],
   // Activar únicamente con materiales y destinos confirmados por David.
   photo: null,
-  cv: null,
-  cvEn: null,
+  cv: '/documents/David-Cundar-CV-ES.pdf',
+  cvEn: '/documents/David-Cundar-CV-EN.pdf',
   github: 'https://github.com/juancundar0-bit',
   secondaryGithub: 'https://github.com/ccdavid2004',
   linkedin: null,
-  email: null,
+  email: 'davidcundar294@gmail.com',
+  whatsapp: '+573187829660',
 }
 
 /** Navegación principal. Un `destination: null` indica sección pendiente. */

@@ -40,6 +40,12 @@ export interface ProfileData {
   readonly semester: string
   readonly opportunities: string
   readonly targetModalities: readonly string[]
+  readonly languages: readonly {
+    readonly name: string
+    readonly nameEn: string
+    readonly level: string
+    readonly levelEn: string
+  }[]
   readonly photo: ProfilePhoto | null
   readonly cv: string | null
   readonly cvEn: string | null
@@ -47,6 +53,7 @@ export interface ProfileData {
   readonly secondaryGithub: string | null
   readonly linkedin: string | null
   readonly email: string | null
+  readonly whatsapp: string | null
 }
 
 /** Motivos estructurados del formulario de contacto. */

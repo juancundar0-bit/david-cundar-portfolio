@@ -4,7 +4,7 @@ export const educationData: EducationInfo = {
   institution: 'Universidad de Nariño',
   program: 'Ingeniería de Sistemas',
   status: 'En formación universitaria',
-  currentSemester: 'Sexto semestre',
+  currentSemester: 'Séptimo semestre',
   focus:
     'Formación rigurosa en ciencias de la computación, ingeniería de software, arquitectura de sistemas y seguridad informática.',
   pillars: [
