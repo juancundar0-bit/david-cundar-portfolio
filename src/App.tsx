@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowDown } from 'lucide-react'
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { AmbientBackground } from './components/animations/AmbientBackground'
@@ -8,8 +9,17 @@ import { ProfileStrip } from './sections/ProfileStrip'
 import { About } from './sections/About'
 import { Education } from './sections/Education'
 import { Skills } from './sections/Skills'
+import { Projects } from './sections/Projects'
 
 export default function App() {
+  const [externalSkillId, setExternalSkillId] = useState<string | null>(null)
+
+  function handleNavigateToSkill(skillId: string) {
+    const skillsSection = document.getElementById('skills')
+    skillsSection?.scrollIntoView({ behavior: 'smooth' })
+    setExternalSkillId(skillId)
+  }
+
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
@@ -38,12 +48,13 @@ export default function App() {
 
             <ProfileStrip />
 
-            {/* Sprint 2: Presentación personal, formación y habilidades */}
             <About />
             <Education />
-            <Skills />
-
-            {/* Sprints posteriores: Proyectos (3), Experiencia (4), etc. */}
+            <Skills
+              selectedSkillId={externalSkillId}
+              onClearExternalSkill={() => setExternalSkillId(null)}
+            />
+            <Projects onNavigateToSkill={handleNavigateToSkill} />
           </main>
 
           <ScrollIndicator />

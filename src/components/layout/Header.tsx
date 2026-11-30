@@ -4,7 +4,13 @@ import { navigation, profile } from '../../data/profile'
 import { useScrolled } from '../../hooks/useScrolled'
 import { useActiveSection } from '../../hooks/useActiveSection'
 
-const observedSections = ['inicio', 'about', 'education', 'skills'] as const
+const observedSections = [
+  'inicio',
+  'about',
+  'education',
+  'skills',
+  'projects',
+] as const
 
 export function Header() {
   const [open, setOpen] = useState(false)

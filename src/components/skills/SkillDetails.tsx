@@ -74,9 +74,15 @@ interface SkillDetailsProps {
 export function SkillDetails({ skill, onClose }: SkillDetailsProps) {
   const modalRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (!skill) return
+
+    openerRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose()
@@ -85,7 +91,10 @@ export function SkillDetails({ skill, onClose }: SkillDetailsProps) {
     document.addEventListener('keydown', handleKeyDown)
     closeButtonRef.current?.focus()
 
-    return () => document.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      openerRef.current?.focus()
+    }
   }, [skill, onClose])
 
   if (!skill) return null

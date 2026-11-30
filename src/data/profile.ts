@@ -7,9 +7,8 @@ export const profile: ProfileData = {
   fullName: 'Juan David Cundar Cundar',
   role: 'Desarrollador de Software | Estudiante de Ingeniería de Sistemas',
   introduction:
-    'Estudiante de Ingeniería de Sistemas en la Universidad de Nariño enfocado en desarrollo de software y ciberseguridad. ' +
-    'Especializado en construir aplicaciones web y móviles funcionales, eficientes y seguras con buenas prácticas de ingeniería, ' +
-    'preparado para integrarse y aportar valor técnico en equipos remotos de Colombia, España y el mercado internacional.',
+    'Estudiante de Ingeniería de Sistemas en la Universidad de Nariño, enfocado en el desarrollo de aplicaciones web, móviles y ciberseguridad. ' +
+    'Construyo soluciones digitales funcionales, eficientes y seguras utilizando tecnologías modernas. Actualmente busco oportunidades remotas para aportar mis conocimientos y crecer profesionalmente como desarrollador de software.',
   bio: {
     paragraph1:
       'Soy David Cundar, estudiante de Ingeniería de Sistemas en la Universidad de Nariño, apasionado por la ingeniería de software y el diseño de soluciones tecnológicas enfocadas en resolver necesidades operativas reales.',
@@ -28,7 +27,8 @@ export const profile: ProfileData = {
   // Activar únicamente con materiales y destinos confirmados por David.
   photo: null,
   cv: null,
-  github: null,
+  github: 'https://github.com/juancundar0-bit',
+  secondaryGithub: 'https://github.com/ccdavid2004',
   linkedin: null,
   email: null,
 }
@@ -38,7 +38,7 @@ export const navigation: SectionLink[] = [
   { label: 'Inicio', destination: '#inicio', sprint: 1 },
   { label: 'Sobre mí', destination: '#about', sprint: 2 },
   { label: 'Habilidades', destination: '#skills', sprint: 2 },
-  { label: 'Proyectos', destination: null, sprint: 3 },
+  { label: 'Proyectos', destination: '#projects', sprint: 3 },
   { label: 'Experiencia', destination: null, sprint: 4 },
   { label: 'Contacto', destination: null, sprint: 6 },
 ]

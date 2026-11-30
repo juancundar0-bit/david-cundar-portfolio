@@ -36,3 +36,8 @@
    - `src/sections/Skills.tsx`: Matriz interactiva de 25 tecnologías categorizadas, con filtrado reactivo animado con Framer Motion (`AnimatePresence` / `layout`), accesible por teclado y con modales descriptivos sin porcentajes inventados.
    - `src/data/education.ts` y `src/data/skills.ts`: Centralización de datos tipados (`AcademicPillar`, `Skill`, `SkillCategory`), desacoplados de la lógica de renderizado.
    - Optimización de ciclo de vida en `AmbientBackground` y `OrbitalExplorer` con observadores de visibilidad (`IntersectionObserver` y `visibilitychange`) para garantizar consumo mínimo de CPU.
+
+7. **Portafolio Interactivo de Proyectos y Estudios de Caso (Sprint 3)**:
+   - `src/sections/Projects.tsx`: Sección `#projects` con proyecto destacado (`FeaturedProject.tsx`), galería filtrable (`ProjectCard.tsx`, `ProjectFilter.tsx`), modal accesible de estudio de caso (`ProjectDetails.tsx`), arquitectura por capas (`ProjectArchitecture.tsx`) y galería/composición conceptual (`ProjectGallery.tsx`).
+   - `src/data/projects.ts`: Catálogo centralizado con tipos estrictos (`Project`, `ProjectCategory`, `ProjectCaseStudy`, `ProjectArchitecture`, `ProjectEvidence`) basado en auditoría de repositorios reales.
+   - Gestión de foco accesible en modales (`SkillDetails` y `ProjectDetails`): restauración automática del foco al elemento activador al cerrar.

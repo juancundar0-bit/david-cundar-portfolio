@@ -41,6 +41,7 @@ export interface ProfileData {
   readonly photo: ProfilePhoto | null
   readonly cv: string | null
   readonly github: string | null
+  readonly secondaryGithub: string | null
   readonly linkedin: string | null
   readonly email: string | null
 }
@@ -91,4 +92,112 @@ export interface Skill {
   readonly context: string
   readonly iconName: string
   readonly tag?: string
+}
+
+/** Categorías interactivas del portafolio de proyectos. */
+export type ProjectCategoryId =
+  | 'all'
+  | 'web'
+  | 'mobile'
+  | 'database'
+  | 'security'
+  | 'collaborative'
+
+export interface ProjectCategory {
+  readonly id: ProjectCategoryId
+  readonly label: string
+  readonly count: number
+}
+
+/** Estado verificable del proyecto. */
+export type ProjectStatus =
+  | 'completed'
+  | 'in-progress'
+  | 'academic'
+  | 'documented'
+
+/** Modalidad de desarrollo del proyecto. */
+export type ProjectScope = 'individual' | 'collaborative'
+
+export interface ProjectTechnology {
+  readonly name: string
+  readonly role: string
+  readonly skillId?: string
+}
+
+export interface ProjectRepository {
+  readonly url: string | null
+  readonly label: string
+  readonly branch?: string
+  readonly account: 'personal' | 'academic' | 'private'
+  readonly note?: string
+}
+
+export interface ProjectDemo {
+  readonly url: string | null
+  readonly label: string
+}
+
+export interface ProjectContribution {
+  readonly scope: ProjectScope
+  readonly teamNote?: string
+  readonly personalRole: string
+  readonly items: readonly string[]
+}
+
+export interface ProjectEvidence {
+  readonly verifiedSource: boolean
+  readonly sourceSummary: string
+  readonly screenshots: readonly {
+    readonly src: string
+    readonly alt: string
+    readonly caption: string
+  }[]
+  readonly conceptualNote: string
+}
+
+export interface ProjectArchitectureLayer {
+  readonly layer: string
+  readonly detail: string
+  readonly modules: readonly string[]
+}
+
+export interface ProjectArchitecture {
+  readonly verifiedFromCode: boolean
+  readonly summary: string
+  readonly layers: readonly ProjectArchitectureLayer[]
+}
+
+export interface ProjectCaseStudy {
+  readonly problem: string
+  readonly objective: string
+  readonly solution: string
+  readonly architecture: ProjectArchitecture
+  readonly implementedFeatures: readonly string[]
+  readonly pendingOrUnverified?: readonly string[]
+  readonly technicalChallenges: readonly {
+    readonly challenge: string
+    readonly resolution: string
+  }[]
+  readonly learnings: readonly string[]
+}
+
+export interface Project {
+  readonly id: string
+  readonly number: string
+  readonly title: string
+  readonly subtitle: string
+  readonly classification: string
+  readonly categories: readonly Exclude<ProjectCategoryId, 'all'>[]
+  readonly featured?: boolean
+  readonly status: ProjectStatus
+  readonly statusLabel: string
+  readonly summary: string
+  readonly technologies: readonly ProjectTechnology[]
+  readonly repository: ProjectRepository
+  readonly demo: ProjectDemo
+  readonly contribution: ProjectContribution
+  readonly evidence: ProjectEvidence
+  readonly caseStudy: ProjectCaseStudy
+  readonly accentColor: string
 }

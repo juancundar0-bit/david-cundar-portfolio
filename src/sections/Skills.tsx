@@ -7,10 +7,24 @@ import { SkillFilter } from '../components/skills/SkillFilter'
 import { skillsData } from '../data/skills'
 import type { Skill, SkillCategoryId } from '../types'
 
-export function Skills() {
+interface SkillsProps {
+  selectedSkillId?: string | null
+  onClearExternalSkill?: () => void
+}
+
+export function Skills({
+  selectedSkillId = null,
+  onClearExternalSkill,
+}: SkillsProps) {
   const [activeCategory, setActiveCategory] = useState<SkillCategoryId>('all')
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null)
   const reduce = useReducedMotion()
+
+  const activeModalSkill =
+    selectedSkill ??
+    (selectedSkillId
+      ? (skillsData.find((s) => s.id === selectedSkillId) ?? null)
+      : null)
 
   const filteredSkills =
     activeCategory === 'all'
@@ -83,8 +97,11 @@ export function Skills() {
 
       {/* Modal / Drawer de Detalles de la Tecnología */}
       <SkillDetails
-        skill={selectedSkill}
-        onClose={() => setSelectedSkill(null)}
+        skill={activeModalSkill}
+        onClose={() => {
+          setSelectedSkill(null)
+          onClearExternalSkill?.()
+        }}
       />
     </section>
   )

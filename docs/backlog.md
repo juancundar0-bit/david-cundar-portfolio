@@ -21,10 +21,10 @@
 
 ---
 
-### ⏳ Sprint 3: Portafolio Interactivo de Proyectos
-- **HU-05**: Galería de proyectos con filtrado por categoría (Web, Móvil, Seguridad).
-- **HU-06**: Modal o vista detallada con stack tecnológico, problemática resuelta, arquitectura y enlace a repositorio/demo.
-- **HU-07**: Tarjetas interactivas con capturas reales y estados de carga optimizados.
+### ✅ Sprint 3: Portafolio Interactivo de Proyectos y Estudios de Caso
+- **HU-05**: Galería editorial y proyecto destacado con filtrado multicategoría (Web, Móvil, Bases de Datos, Ciberseguridad, Colaborativos) y navegación por teclado.
+- **HU-06**: Modal accesible de estudio de caso con problema, objetivo, solución, arquitectura por capas, contribución personal y enlace directo a habilidades.
+- **HU-07**: Auditoría real de repositorios GitHub (`juancundar0-bit` y `ccdavid2004`) y composiciones conceptuales etiquetadas cuando faltan capturas.
 
 ---
 
