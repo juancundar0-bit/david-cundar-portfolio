@@ -107,7 +107,7 @@ export function Header() {
                     <span
                       role="link"
                       aria-disabled="true"
-                      title={'Pendiente para el Sprint ' + item.sprint}
+                      title={`${item.label} — Próximamente disponible`}
                     >
                       {item.label}
                       <small>Próximamente</small>

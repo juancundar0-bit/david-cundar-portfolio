@@ -5,11 +5,11 @@ export const profile: ProfileData = {
   givenName: 'David',
   surname: 'Cundar',
   fullName: 'Juan David Cundar Cundar',
-  role: 'Desarrollador de Software en Formación',
+  role: 'Desarrollador de Software | Estudiante de Ingeniería de Sistemas',
   introduction:
-    'Estudio Ingeniería de Sistemas en la Universidad de Nariño. ' +
-    'Me apasiona construir soluciones digitales funcionales, eficientes y seguras ' +
-    'aplicando buenas prácticas de ingeniería de software y tecnologías modernas.',
+    'Estudiante de Ingeniería de Sistemas en la Universidad de Nariño enfocado en desarrollo de software y ciberseguridad. ' +
+    'Especializado en construir aplicaciones web y móviles funcionales, eficientes y seguras con buenas prácticas de ingeniería, ' +
+    'preparado para integrarse y aportar valor técnico en equipos remotos de Colombia, España y el mercado internacional.',
   bio: {
     paragraph1:
       'Soy David Cundar, estudiante de Ingeniería de Sistemas en la Universidad de Nariño, apasionado por la ingeniería de software y el diseño de soluciones tecnológicas enfocadas en resolver necesidades operativas reales.',

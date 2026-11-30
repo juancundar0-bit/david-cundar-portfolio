@@ -1,4 +1,5 @@
 import {
+  Camera,
   Compass,
   GraduationCap,
   MapPin,
@@ -30,9 +31,16 @@ export function AboutBento() {
         </div>
       </Reveal>
 
-      {/* 2. Tarjeta de identidad / Avatar tipográfico */}
+      {/* 2. Tarjeta de identidad / Fotografía profesional */}
       <Reveal className="bento-card bento-identity" delay={0.1}>
-        <div className="identity-monogram-container">
+        <div className="bento-card-header">
+          <span className="bento-tag">
+            <Camera size={13} aria-hidden="true" />
+            Fotografía Profesional
+          </span>
+          <span className="bento-serial">PERFIL</span>
+        </div>
+        <div className="identity-photo-frame">
           {profile.photo ? (
             <img
               src={profile.photo.src}
@@ -40,10 +48,11 @@ export function AboutBento() {
               className="identity-real-photo"
             />
           ) : (
-            <div className="identity-monogram" aria-label="Monograma de marca David Cundar">
+            <div className="identity-monogram" aria-label="Espacio para fotografía profesional — Monograma David Cundar">
               <span className="monogram-text">DC</span>
               <div className="monogram-glow" aria-hidden="true" />
               <div className="monogram-scanline" aria-hidden="true" />
+              <span className="photo-placeholder-hint">Fotografía en preparación</span>
             </div>
           )}
         </div>

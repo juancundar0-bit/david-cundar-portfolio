@@ -43,7 +43,11 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.18}>
-          <p className="role">{profile.role}</p>
+          <p className="role">
+            <span className="role-main">Desarrollador de Software</span>
+            <span className="role-divider" aria-hidden="true"> | </span>
+            <span className="role-sub">Estudiante de Ingeniería de Sistemas</span>
+          </p>
           <p className="intro">{profile.introduction}</p>
         </Reveal>
 
@@ -79,10 +83,10 @@ export function Hero() {
           {(!projectsLink || !profile.cv) && (
             <p id="resource-status" className="resource-status">
               {!projectsLink && !profile.cv
-                ? 'Proyectos y CV en preparación — Sprints 3 y 6'
+                ? 'Proyectos y CV en preparación'
                 : !projectsLink
-                  ? 'Proyectos en preparación — Sprint 3'
-                  : 'CV en preparación — Sprint 6'}
+                  ? 'Proyectos en preparación'
+                  : 'CV en preparación'}
             </p>
           )}
         </Reveal>
@@ -93,15 +97,7 @@ export function Hero() {
       </div>
 
       <Reveal delay={0.14} className="hero-visual" direction="right">
-        {profile.photo ? (
-          <img
-            className="portrait"
-            src={profile.photo.src}
-            alt={profile.photo.alt}
-          />
-        ) : (
-          <OrbitalExplorer />
-        )}
+        <OrbitalExplorer />
       </Reveal>
     </section>
   )

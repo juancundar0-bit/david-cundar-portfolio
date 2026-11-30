@@ -197,10 +197,13 @@ h1 span {
 }
 h1 b { color: #9d9afa; font-weight: inherit; }
 .role {
-  max-width: 19em; margin-top: 18px;
-  font: 500 clamp(22px, 2.12vw, 36px)/1.23 var(--font-display);
-  letter-spacing: -.052em; text-wrap: balance;
+  max-width: 25em; margin-top: 18px;
+  font: 500 clamp(20px, 1.95vw, 32px)/1.32 var(--font-display);
+  letter-spacing: -.045em; text-wrap: balance;
 }
+.role-main { color: #f8fafc; font-weight: 560; }
+.role-divider { color: #8b5cf6; margin-inline: 4px; font-weight: 400; opacity: 0.85; }
+.role-sub { color: #c0c7e2; font-weight: 480; font-size: 0.94em; }
 .intro {
   max-width: 48ch; margin-top: 15px;
   font-size: clamp(14px, 1.05vw, 17px); line-height: 1.72;
@@ -489,15 +492,15 @@ a.resource-action.secondary:hover {
 .bento-location { grid-column: span 4; }
 .bento-code { grid-column: span 12; }
 
-/* Monogram Card */
-.identity-monogram-container {
+/* Photo / Identity Card */
+.identity-photo-frame {
   display: flex; justify-content: center; align-items: center;
-  padding-block: 20px 24px;
+  padding-block: 16px 20px;
 }
 .identity-monogram {
-  width: 110px; height: 110px; border-radius: 22px;
+  width: 120px; height: 120px; border-radius: 24px;
   background: #14182e; border: 1.5px solid #4a4575;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
   position: relative; overflow: hidden;
   box-shadow: 0 0 30px #7c5cff20, inset 0 1px 0 #ffffff1a;
 }
@@ -507,14 +510,21 @@ a.resource-action.secondary:hover {
   background: linear-gradient(135deg, #c4abff 0%, #70baff 100%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
+  margin-top: -4px;
+}
+.photo-placeholder-hint {
+  font: 600 7.5px/1 var(--font-mono);
+  color: #a5b4fc; text-transform: uppercase; letter-spacing: .08em;
+  margin-top: 6px; text-align: center;
 }
 .monogram-glow {
   position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle at 50% 50%, #8b5cf62a 0%, transparent 70%);
 }
 .identity-real-photo {
-  width: 110px; height: 110px; border-radius: 22px;
-  object-fit: cover; border: 2px solid #3d3b66;
+  width: 120px; height: 120px; border-radius: 24px;
+  object-fit: cover; border: 2px solid #5b4fe8;
+  box-shadow: 0 10px 30px #5b4fe833;
 }
 .identity-info { text-align: center; }
 .identity-name {
@@ -963,7 +973,9 @@ a.resource-action.secondary:hover {
   .eyebrow { font-size: 9px; }
   .greeting { font-size: 23px; margin-top: 24px; }
   h1 { font-size: clamp(44px, 12vw, 65px); letter-spacing: -.073em; }
-  .role { max-width: 15em; font-size: 23px; margin-top: 14px; }
+  .role { max-width: 100%; font-size: 20px; line-height: 1.35; margin-top: 14px; }
+  .role-divider { display: none; }
+  .role-sub { display: block; font-size: 0.88em; margin-top: 3px; }
   .intro { font-size: 14px; line-height: 1.7; margin-top: 12px; }
   .specialties { gap: 6px; margin-top: 17px; }
   .specialties li { font-size: 10px; padding: 5px 7px; gap: 5px; }
