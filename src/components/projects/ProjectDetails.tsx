@@ -273,21 +273,6 @@ export function ProjectDetails({
                   </ul>
                 </div>
               </div>
-
-              {/* Información pendiente de verificación (transparencia) */}
-              {project.caseStudy.pendingOrUnverified &&
-                project.caseStudy.pendingOrUnverified.length > 0 && (
-                  <div className="case-pending-box">
-                    <h4 className="case-heading">
-                      Información pendiente de verificación pública
-                    </h4>
-                    <ul className="case-list">
-                      {project.caseStudy.pendingOrUnverified.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
             </div>
 
             {/* Footer con enlaces reales */}

@@ -114,19 +114,20 @@ export const projectsData: readonly Project[] = [
     id: 'aplicacion-web-estetica',
     number: '02',
     title: 'Plataforma Administrativa — Centro de Estética',
-    subtitle: 'Sistema web de gestión operativa, agenda y reportes',
-    classification: 'Desarrollo web',
+    subtitle: 'Sistema web de gestión operativa, agenda, caja y facturación',
+    classification: 'Desarrollo web · Solución empresarial',
     categories: ['web', 'database'],
+    secondaryFeatured: true,
     status: 'completed',
     statusLabel: 'Repositorio público verificado',
     summary:
-      'Aplicación web administrativa desarrollada con React 19, Vite, Tailwind CSS y Supabase para la gestión integral de agenda, citas, trabajadores, visualización de métricas y exportación de documentos.',
+      'Aplicación web administrativa desarrollada con React 19, Vite, Tailwind CSS y Supabase, estructurada por módulos de dominio para gestionar agenda, clientes, servicios, caja, facturación, trabajadores y reportes.',
     technologies: [
       { name: 'React 19', role: 'Interfaz SPA modular con Router v7', skillId: 'react' },
       { name: 'Vite 8', role: 'Empaquetado y entorno de desarrollo rápido', skillId: 'vite' },
       { name: 'Tailwind CSS 4', role: 'Estilizado utilitario y diseño responsivo', skillId: 'tailwind' },
-      { name: 'Supabase', role: 'Base de datos y backend como servicio', skillId: 'supabase' },
-      { name: 'JavaScript', role: 'Lógica de negocio y componentes', skillId: 'javascript' },
+      { name: 'Supabase', role: 'Autenticación, base de datos y servicios', skillId: 'supabase' },
+      { name: 'JavaScript', role: 'Lógica modular por dominios', skillId: 'javascript' },
       { name: 'FullCalendar & Recharts', role: 'Agenda interactiva y gráficos analíticos' },
     ],
     repository: {
@@ -134,7 +135,7 @@ export const projectsData: readonly Project[] = [
       label: 'juancundar0-bit/aplicacion-web-estetica',
       branch: 'main',
       account: 'personal',
-      note: 'Incluye rama feature/modulo-trabajadores y documentación interna en el repositorio.',
+      note: 'Incluye rama feature/modulo-trabajadores y arquitectura modular en src/modulos/.',
     },
     demo: {
       url: null,
@@ -142,56 +143,56 @@ export const projectsData: readonly Project[] = [
     },
     contribution: {
       scope: 'individual',
-      personalRole: 'Desarrollo web frontend e integración con Supabase',
+      personalRole: 'Desarrollo web frontend e integración modular con Supabase',
       items: [
-        'Construcción de la aplicación SPA con React 19, React Router y Tailwind CSS v4.',
-        'Integración de calendario interactivo con FullCalendar y visualización de datos con Recharts.',
-        'Implementación de exportación de reportes mediante jsPDF, XLSX e impresión directa.',
-        'Desarrollo incremental por sprints documentado en el repositorio (incluyendo módulo de trabajadores).',
+        'Organización por módulos funcionales: autenticación, dashboard, agendamiento, clientes, caja, facturación, trabajadores y configuración.',
+        'Integración de calendario interactivo con FullCalendar, buscador de clientes y métricas con Recharts.',
+        'Implementación de utilidades para comprobantes y exportación (jsPDF, XLSX, html2canvas y react-to-print).',
+        'Control de acceso en rutas mediante RutaProtegida, RutaPublica y ContextoAutenticacion.',
       ],
     },
     evidence: {
       verifiedSource: true,
       sourceSummary:
-        'Código y dependencias verificados en juancundar0-bit/aplicacion-web-estetica (package.json, ramas main y feature/modulo-trabajadores).',
+        'Código y estructura modular verificados en juancundar0-bit/aplicacion-web-estetica (src/modulos/ y package.json).',
       screenshots: [],
       conceptualNote:
-        'Representación conceptual de interfaz administrativa web basada en el stack verificado del repositorio.',
+        'Representación conceptual de plataforma administrativa web basada en los módulos verificados del repositorio.',
     },
     caseStudy: {
       problem:
-        'La gestión manual de citas, agenda diaria, personal y reportes administrativos en un centro de estética genera desorden operativo y dificulta el seguimiento de la información.',
+        'La gestión manual de citas, caja diaria, clientes, personal y comprobantes en un centro de estética genera desorden operativo y dificulta el seguimiento administrativo.',
       objective:
-        'Desarrollar una aplicación web centralizada que permita administrar citas en calendario, gestionar trabajadores, visualizar indicadores y exportar registros en formatos estándar.',
+        'Desarrollar una aplicación web modular que centralice agendamiento, control de caja, facturación, historial de clientes y gestión de trabajadores.',
       solution:
-        'Se construyó una SPA con React 19, Vite 8 y Tailwind CSS 4 respaldada por Supabase, integrando FullCalendar para la programación visual, Recharts para analítica y librerías de exportación (jsPDF, XLSX).',
+        'Se construyó una SPA con React 19, Vite 8 y Tailwind CSS 4 respaldada por Supabase, organizada en 8 módulos de dominio bajo src/modulos/ con rutas protegidas, calendario FullCalendar y exportación documental.',
       architecture: {
         verifiedFromCode: true,
         summary:
-          'Arquitectura frontend moderna verificada en `package.json` y estructura de repositorio Vite + React.',
+          'Arquitectura modular por dominios verificada en `src/modulos/`, `src/supabase/` y `src/rutas/`.',
         layers: [
           {
-            layer: 'Presentación y Rutas',
-            detail: 'React 19, React Router 7, Tailwind CSS 4 y notificaciones toast',
-            modules: ['src/', 'index.html', 'vite.config.js'],
+            layer: 'Seguridad y Rutas',
+            detail: 'Contexto de autenticación, rutas protegidas y manejo de errores',
+            modules: ['ContextoAutenticacion.jsx', 'RutaProtegida.jsx', 'ErrorBoundary.jsx'],
           },
           {
-            layer: 'Visualización y Agenda',
-            detail: 'Calendario interactivo multi-vista y gráficas estadísticas',
-            modules: ['@fullcalendar/react', 'react-big-calendar', 'recharts'],
+            layer: 'Módulos Operativos',
+            detail: 'Agenda, clientes, caja, facturación, trabajadores y dashboard',
+            modules: ['modulos/agendamiento', 'modulos/caja', 'modulos/facturacion', 'modulos/trabajadores'],
           },
           {
             layer: 'Datos y Exportación',
-            detail: 'Conexión a Supabase y generación de PDF / Excel / Impresión',
-            modules: ['@supabase/supabase-js', 'jspdf', 'xlsx', 'react-to-print'],
+            detail: 'Servicios Supabase y generación de PDF / Excel / PNG',
+            modules: ['supabase/cliente.js', 'excelServicio.js', 'generadorRecibo.js'],
           },
         ],
       },
       implementedFeatures: [
-        'Enrutamiento web multi-vista con React Router DOM v7.',
-        'Agenda y programación visual mediante FullCalendar (día, semana, mes, lista).',
-        'Visualización de datos con Recharts y exportación a PDF/Excel.',
-        'Estructura de módulo de trabajadores en rama feature/modulo-trabajadores.',
+        'Módulos de autenticación, recuperación de contraseña y protección de rutas.',
+        'Agendamiento con CalendarioPrincipal, ModalCita y gestión de servicios.',
+        'Módulo de caja (VistaAbrirCaja, VistaCajaAbierta, ModalCobrarCita) y facturación (ComprobanteProfesional).',
+        'Gestión de clientes con exportación Excel (`excelServicio.js`) y módulo de trabajadores.',
       ],
       technicalChallenges: [
         {

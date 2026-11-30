@@ -33,7 +33,9 @@
   - `@supabase/supabase-js` (`^2.110.7`)
   - `@fullcalendar/react` (`^6.1.21`), `react-big-calendar`, `recharts` (`^3.9.2`)
   - `jspdf` (`^4.2.1`), `xlsx` (`^0.18.5`), `react-to-print`
-- **Contribuciones verificadas:** Commits de Juan David Cundar Cundar incluyendo avance por sprints y estructura del módulo de trabajadores.
+- **Módulos verificados en `src/modulos/` (Sprint 4):**
+  - `autenticacion`, `dashboard`, `agendamiento`, `clientes`, `caja`, `facturacion`, `trabajadores`, `configuracion`, además de `RutaProtegida.jsx` y `ContextoAutenticacion.jsx`.
+- **Contribuciones verificadas:** Commits de Juan David Cundar Cundar incluyendo avance por sprints y estructura del módulo de trabajadores. No se reportan clientes reales ni uso comercial en producción.
 - **Capturas disponibles:** Ninguna integrada aún en `public/projects/`.
 - **Demo pública:** No confirmada.
 

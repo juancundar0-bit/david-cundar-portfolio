@@ -132,7 +132,7 @@ Los datos personales están centralizados en `src/data/profile.ts`.
 | 1      | Arquitectura, identidad visual y Hero     | ✅ Completado |
 | 2      | Presentación personal, educación, skills  | ✅ Completado |
 | 3      | Portafolio interactivo de proyectos       | ✅ Completado |
-| 4      | Experiencia profesional y ciberseguridad  | ⏳ Pendiente  |
+| 4      | Experiencia profesional y ciberseguridad  | ✅ Completado |
 | 5      | Animaciones avanzadas y 3D               | ⏳ Pendiente  |
 | 6      | Contacto, CV e internacionalización      | ⏳ Pendiente  |
 | 7      | Pruebas, rendimiento, accesibilidad, SEO | ⏳ Pendiente  |

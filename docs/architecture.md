@@ -41,3 +41,7 @@
    - `src/sections/Projects.tsx`: Sección `#projects` con proyecto destacado (`FeaturedProject.tsx`), galería filtrable (`ProjectCard.tsx`, `ProjectFilter.tsx`), modal accesible de estudio de caso (`ProjectDetails.tsx`), arquitectura por capas (`ProjectArchitecture.tsx`) y galería/composición conceptual (`ProjectGallery.tsx`).
    - `src/data/projects.ts`: Catálogo centralizado con tipos estrictos (`Project`, `ProjectCategory`, `ProjectCaseStudy`, `ProjectArchitecture`, `ProjectEvidence`) basado en auditoría de repositorios reales.
    - Gestión de foco accesible en modales (`SkillDetails` y `ProjectDetails`): restauración automática del foco al elemento activador al cerrar.
+
+8. **Experiencia, Trayectoria y Ciberseguridad (Sprint 4)**:
+   - `src/sections/Experience.tsx` y `src/components/experience/`: Línea de tiempo interactiva filtrable (`ExperienceTimeline.tsx`, `ExperienceCard.tsx`), separación explícita de experiencia laboral no tecnológica (*Estilo Alfa*) y roles objetivo remotos en `src/data/experience.ts`.
+   - `src/sections/Cybersecurity.tsx` y `src/components/cybersecurity/`: 4 dominios interactivos con inspector de herramientas (`SecurityDomainCard.tsx`), diagrama educativo de 7 etapas (`SecurityWorkflow.tsx`) y visualización Canvas de capas defensivas (`SecurityVisualization.tsx`) con pausa automática fuera del viewport.

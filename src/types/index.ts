@@ -190,6 +190,7 @@ export interface Project {
   readonly classification: string
   readonly categories: readonly Exclude<ProjectCategoryId, 'all'>[]
   readonly featured?: boolean
+  readonly secondaryFeatured?: boolean
   readonly status: ProjectStatus
   readonly statusLabel: string
   readonly summary: string
@@ -200,4 +201,84 @@ export interface Project {
   readonly evidence: ProjectEvidence
   readonly caseStudy: ProjectCaseStudy
   readonly accentColor: string
+}
+
+/** Categorías de trayectoria y experiencia (Sprint 4). */
+export type ExperienceCategoryId =
+  | 'all'
+  | 'education'
+  | 'development'
+  | 'collaborative'
+  | 'labs'
+  | 'learning'
+
+export interface ExperienceCategory {
+  readonly id: ExperienceCategoryId
+  readonly label: string
+  readonly count: number
+}
+
+export interface ExperienceItem {
+  readonly id: string
+  readonly category: Exclude<ExperienceCategoryId, 'all'>
+  readonly categoryLabel: string
+  readonly title: string
+  readonly context: string
+  readonly summary: string
+  readonly highlights: readonly string[]
+  readonly technologies: readonly string[]
+  readonly repositoryUrl?: string
+  readonly projectId?: string
+  readonly iconName: string
+}
+
+export interface TransferableWorkExperience {
+  readonly role: string
+  readonly workplace: string
+  readonly disclaimer: string
+  readonly summary: string
+  readonly transferableSkills: readonly string[]
+  readonly techConnection: string
+}
+
+export interface TargetRole {
+  readonly title: string
+  readonly focus: string
+}
+
+/** Dominios y metodología de ciberseguridad (Sprint 4). */
+export type SecurityDomainId =
+  | 'web-security'
+  | 'ethical-hacking'
+  | 'secure-dev'
+  | 'tools'
+
+export interface SecurityToolInfo {
+  readonly id: string
+  readonly name: string
+  readonly category: string
+  readonly purpose: string
+  readonly context: string
+  readonly skillId?: string
+}
+
+export interface SecurityDomain {
+  readonly id: SecurityDomainId
+  readonly title: string
+  readonly subtitle: string
+  readonly badge: string
+  readonly description: string
+  readonly points: readonly string[]
+  readonly relatedSkillIds: readonly string[]
+  readonly iconName: string
+}
+
+export interface AuditStage {
+  readonly stepNumber: string
+  readonly id: string
+  readonly title: string
+  readonly shortLabel: string
+  readonly description: string
+  readonly deliverables: readonly string[]
+  readonly iconName: string
 }

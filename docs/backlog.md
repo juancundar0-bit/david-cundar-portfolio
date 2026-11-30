@@ -28,9 +28,9 @@
 
 ---
 
-### ⏳ Sprint 4: Experiencia Profesional y Ciberseguridad
-- **HU-08**: Sección de trayectoria y proyectos prácticos.
-- **HU-09**: Sección dedicada a Ciberseguridad, Pentesting y Hacking Ético (laboratorios, retos CTF, metodologías de seguridad).
+### ✅ Sprint 4: Experiencia, Trayectoria y Ciberseguridad
+- **HU-08**: Sección de experiencia y trayectoria (`#experience`) con línea de tiempo filtrable, diferenciación entre formación/desarrollo/colaboración/laboratorios, tarjeta de habilidades transferibles (*Estilo Alfa*) y roles objetivo remotos.
+- **HU-09**: Sección especializada de ciberseguridad (`#cybersecurity`) con 4 bloques interactivos, inspector de herramientas, diagrama conceptual de 7 etapas y visualización Canvas defensiva.
 
 ---
 

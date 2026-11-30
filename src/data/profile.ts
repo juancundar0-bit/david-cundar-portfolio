@@ -39,7 +39,8 @@ export const navigation: SectionLink[] = [
   { label: 'Sobre mí', destination: '#about', sprint: 2 },
   { label: 'Habilidades', destination: '#skills', sprint: 2 },
   { label: 'Proyectos', destination: '#projects', sprint: 3 },
-  { label: 'Experiencia', destination: null, sprint: 4 },
+  { label: 'Experiencia', destination: '#experience', sprint: 4 },
+  { label: 'Ciberseguridad', destination: '#cybersecurity', sprint: 4 },
   { label: 'Contacto', destination: null, sprint: 6 },
 ]
 

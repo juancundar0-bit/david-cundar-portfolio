@@ -103,7 +103,7 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
         ) : (
           <span className="project-repo-pending">
             <Lock size={12} aria-hidden="true" />
-            Repo privado / pendiente
+            Repositorio académico
           </span>
         )}
       </div>

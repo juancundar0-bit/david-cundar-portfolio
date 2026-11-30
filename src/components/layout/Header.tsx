@@ -10,6 +10,8 @@ const observedSections = [
   'education',
   'skills',
   'projects',
+  'experience',
+  'cybersecurity',
 ] as const
 
 export function Header() {

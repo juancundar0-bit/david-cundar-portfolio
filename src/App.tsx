@@ -10,14 +10,23 @@ import { About } from './sections/About'
 import { Education } from './sections/Education'
 import { Skills } from './sections/Skills'
 import { Projects } from './sections/Projects'
+import { Experience } from './sections/Experience'
+import { Cybersecurity } from './sections/Cybersecurity'
 
 export default function App() {
   const [externalSkillId, setExternalSkillId] = useState<string | null>(null)
+  const [externalProjectId, setExternalProjectId] = useState<string | null>(null)
 
   function handleNavigateToSkill(skillId: string) {
     const skillsSection = document.getElementById('skills')
     skillsSection?.scrollIntoView({ behavior: 'smooth' })
     setExternalSkillId(skillId)
+  }
+
+  function handleInspectProject(projectId: string) {
+    const projectsSection = document.getElementById('projects')
+    projectsSection?.scrollIntoView({ behavior: 'smooth' })
+    setExternalProjectId(projectId)
   }
 
   return (
@@ -54,7 +63,18 @@ export default function App() {
               selectedSkillId={externalSkillId}
               onClearExternalSkill={() => setExternalSkillId(null)}
             />
-            <Projects onNavigateToSkill={handleNavigateToSkill} />
+            <Projects
+              onNavigateToSkill={handleNavigateToSkill}
+              externalProjectId={externalProjectId}
+              onClearExternalProject={() => setExternalProjectId(null)}
+            />
+            <Experience onInspectProject={handleInspectProject} />
+            <Cybersecurity
+              onSelectSkill={handleNavigateToSkill}
+              onInspectAuditProject={() =>
+                handleInspectProject('security-audit')
+              }
+            />
           </main>
 
           <ScrollIndicator />

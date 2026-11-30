@@ -12,12 +12,24 @@ import type { Project, ProjectCategoryId } from '../types'
 
 interface ProjectsProps {
   onNavigateToSkill?: (skillId: string) => void
+  externalProjectId?: string | null
+  onClearExternalProject?: () => void
 }
 
-export function Projects({ onNavigateToSkill }: ProjectsProps) {
+export function Projects({
+  onNavigateToSkill,
+  externalProjectId = null,
+  onClearExternalProject,
+}: ProjectsProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategoryId>('all')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const reduce = useReducedMotion()
+
+  const activeModalProject =
+    selectedProject ??
+    (externalProjectId
+      ? (projectsData.find((p) => p.id === externalProjectId) ?? null)
+      : null)
 
   const filteredProjects =
     activeCategory === 'all'
@@ -120,7 +132,7 @@ export function Projects({ onNavigateToSkill }: ProjectsProps) {
                         duration: reduce ? 0 : 0.28,
                         ease: 'easeOut',
                       }}
-                      className="project-card-slot"
+                      className={`project-card-slot ${project.secondaryFeatured ? 'is-secondary-featured' : ''}`}
                     >
                       <ProjectCard
                         project={project}
@@ -180,8 +192,11 @@ export function Projects({ onNavigateToSkill }: ProjectsProps) {
 
       {/* Modal accesible de estudio de caso */}
       <ProjectDetails
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        project={activeModalProject}
+        onClose={() => {
+          setSelectedProject(null)
+          onClearExternalProject?.()
+        }}
         onSelectSkill={onNavigateToSkill}
       />
     </section>
