@@ -45,3 +45,9 @@
 8. **Experiencia, Trayectoria y Ciberseguridad (Sprint 4)**:
    - `src/sections/Experience.tsx` y `src/components/experience/`: Línea de tiempo interactiva filtrable (`ExperienceTimeline.tsx`, `ExperienceCard.tsx`), separación explícita de experiencia laboral no tecnológica (*Estilo Alfa*) y roles objetivo remotos en `src/data/experience.ts`.
    - `src/sections/Cybersecurity.tsx` y `src/components/cybersecurity/`: 4 dominios interactivos con inspector de herramientas (`SecurityDomainCard.tsx`), diagrama educativo de 7 etapas (`SecurityWorkflow.tsx`) y visualización Canvas de capas defensivas (`SecurityVisualization.tsx`) con pausa automática fuera del viewport.
+
+9. **Escena 3D Diferida, Microinteracciones y Constelación (Sprint 5)**:
+   - `src/components/three/`: `OrbitalScene.tsx`, `ParticleSphere.tsx`, `OrbitalRings.tsx` y `ThreeErrorBoundary.tsx` cargados de forma diferida (`React.lazy` + `Suspense`) y aislados en el chunk `three-vendor` mediante `vite.config.ts`.
+   - `src/components/orbit/OrbitalExplorer.tsx`: Selección automática 3D/2D según `useWebGLSupport`, `useReducedMotion`, `useInViewport`, `usePageVisibility` y manejo de pérdida de contexto WebGL.
+   - `src/components/skills/TechnologyConstellation.tsx`: Mapa SVG accesible complementario de relaciones del stack tecnológico.
+   - `src/components/animations/`: `TiltCard.tsx`, `MagneticButton.tsx` y `ScrollReveal.tsx` para microinteracciones progresivas sin bloquear la lectura ni dispositivos táctiles.

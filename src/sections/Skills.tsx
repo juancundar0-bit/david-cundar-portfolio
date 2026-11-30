@@ -4,6 +4,7 @@ import { Reveal } from '../components/animations/Reveal'
 import { SkillCard } from '../components/skills/SkillCard'
 import { SkillDetails } from '../components/skills/SkillDetails'
 import { SkillFilter } from '../components/skills/SkillFilter'
+import { TechnologyConstellation } from '../components/skills/TechnologyConstellation'
 import { skillsData } from '../data/skills'
 import type { Skill, SkillCategoryId } from '../types'
 
@@ -94,6 +95,16 @@ export function Skills({
           ))}
         </AnimatePresence>
       </div>
+
+      {/* Constelación interactiva de relaciones tecnológicas */}
+      <Reveal delay={0.18}>
+        <TechnologyConstellation
+          onSelectSkillId={(id) => {
+            const found = skillsData.find((s) => s.id === id)
+            if (found) setSelectedSkill(found)
+          }}
+        />
+      </Reveal>
 
       {/* Modal / Drawer de Detalles de la Tecnología */}
       <SkillDetails

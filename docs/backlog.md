@@ -34,9 +34,9 @@
 
 ---
 
-### ⏳ Sprint 5: Animaciones Avanzadas y Elementos 3D
-- **HU-10**: Integración de Three.js y React Three Fiber con Drei para elementos 3D interactivos optimizados.
-- **HU-11**: Shaders personalizados y efectos de iluminación que no comprometan el rendimiento.
+### ✅ Sprint 5: Animaciones Avanzadas y Elementos 3D
+- **HU-10**: Integración diferida de Three.js y React Three Fiber v9 para `OrbitalScene` 3D procedural con fallback automático a Canvas 2D, `ThreeErrorBoundary` y control de calidad adaptativa.
+- **HU-11**: Microinteracciones globales (`TiltCard`, `MagneticButton`, `ScrollReveal`), barra de progreso de lectura en Header y `TechnologyConstellation` interactiva en SVG.
 
 ---
 

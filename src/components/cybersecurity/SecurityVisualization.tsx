@@ -90,10 +90,20 @@ export function SecurityVisualization() {
         ctx.stroke()
         ctx.setLineDash([])
 
-        // Nodo orbital en cada anillo
+        // Nodo orbital y conexión digital al núcleo en cada anillo
         const angle = phase * (0.4 + idx * 0.15) + idx * 2.1
         const nx = cx + Math.cos(angle) * r
         const ny = cy + Math.sin(angle) * r
+
+        ctx.beginPath()
+        ctx.moveTo(cx, cy)
+        ctx.lineTo(nx, ny)
+        ctx.strokeStyle = isSelected
+          ? 'rgba(56, 189, 248, 0.35)'
+          : 'rgba(139, 92, 246, 0.16)'
+        ctx.lineWidth = isSelected ? 1.4 : 0.8
+        ctx.stroke()
+
         ctx.beginPath()
         ctx.arc(nx, ny, isSelected ? 4.5 : 3, 0, Math.PI * 2)
         ctx.fillStyle = isSelected ? '#38bdf8' : '#8b5cf6'

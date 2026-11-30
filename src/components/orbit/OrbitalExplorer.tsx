@@ -1,7 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Orbit, Pause, Play } from 'lucide-react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Orbit,
+  Pause,
+  Play,
+  RotateCcw,
+} from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
+import { useInViewport } from '../../hooks/useInViewport'
+import { usePageVisibility } from '../../hooks/usePageVisibility'
+import { useWebGLSupport } from '../../hooks/useWebGLSupport'
+import { ThreeErrorBoundary } from '../three/ThreeErrorBoundary'
 import { drawOrbit, type OrbitView } from './drawOrbit'
+
+const LazyOrbitalScene = lazy(() => import('../three/OrbitalScene'))
 
 const views: { id: OrbitView; title: string }[] = [
   { id: 'mesh', title: 'Malla de partículas' },
@@ -9,47 +22,63 @@ const views: { id: OrbitView; title: string }[] = [
   { id: 'stars', title: 'Campo estelar' },
 ]
 
-export function OrbitalExplorer() {
-  const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const [isVisible, setIsVisible] = useState(true)
-  const reduce = useReducedMotion()
-  const figureRef = useRef<HTMLElement>(null)
+function SceneFallback2D({
+  view,
+  isVisible,
+}: {
+  view: OrbitView
+  isVisible: boolean
+}) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const view = views[index] ?? views[0]!
-
-  // Observador de visibilidad en el viewport
-  useEffect(() => {
-    const fig = figureRef.current
-    if (!fig) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0]
-        if (entry) setIsVisible(entry.isIntersecting)
-      },
-      { threshold: 0.1 },
-    )
-
-    observer.observe(fig)
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     const element = canvas.current
     if (!element || !isVisible) return
-    const draw = () => drawOrbit(element, view.id, element.clientWidth)
+    const draw = () => drawOrbit(element, view, element.clientWidth)
     draw()
     const observer = new ResizeObserver(draw)
     observer.observe(element)
     return () => observer.disconnect()
-  }, [view.id, isVisible])
+  }, [view, isVisible])
+
+  return <canvas ref={canvas} width={620} height={486} />
+}
+
+export function OrbitalExplorer() {
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [resetVersion, setResetVersion] = useState(0)
+  const [threeReadyToMount, setThreeReadyToMount] = useState(false)
+  const [contextLost, setContextLost] = useState(false)
+
+  const reduce = useReducedMotion()
+  const figureRef = useRef<HTMLElement>(null)
+  const isVisible = useInViewport(figureRef, 0.08)
+  const pageVisible = usePageVisibility()
+  const webglSupported = useWebGLSupport()
+
+  const view = views[index] ?? views[0]!
+  const shouldUse3D =
+    threeReadyToMount && webglSupported && !reduce && !contextLost
+  const effectivePaused = paused || Boolean(reduce) || !isVisible || !pageVisible
+
+  // Diferir la carga de Three.js hasta después del primer pintado del Hero
+  useEffect(() => {
+    if (!webglSupported || reduce) return
+    const timer = window.setTimeout(() => {
+      setThreeReadyToMount(true)
+    }, 90)
+    return () => window.clearTimeout(timer)
+  }, [webglSupported, reduce])
+
+  const fallbackElement = <SceneFallback2D view={view.id} isVisible={isVisible} />
 
   return (
     <figure
       ref={figureRef}
       className="orbit-panel"
-      data-paused={paused || Boolean(reduce) || !isVisible}
+      data-paused={effectivePaused}
+      data-mode={shouldUse3D ? '3d' : '2d'}
       aria-label="Explorador de órbita digital"
     >
       <i className="corner tl" aria-hidden="true" />
@@ -60,23 +89,55 @@ export function OrbitalExplorer() {
         <span>
           <Orbit size={15} aria-hidden="true" />
           Órbita digital
+          <em className="orbit-mode-badge">
+            {shouldUse3D ? '3D' : '2D'}
+          </em>
         </span>
         {!reduce && (
-          <button
-            className="pause icon-button"
-            type="button"
-            aria-label={
-              paused ? 'Reanudar animación orbital' : 'Pausar animación orbital'
-            }
-            title={paused ? 'Reanudar animación' : 'Pausar animación'}
-            onClick={() => setPaused(!paused)}
-          >
-            {paused ? <Play size={13} /> : <Pause size={13} />}
-          </button>
+          <div className="orbit-heading-actions">
+            {shouldUse3D && (
+              <button
+                className="pause icon-button"
+                type="button"
+                aria-label="Restablecer orientación orbital"
+                title="Restablecer orientación"
+                onClick={() => setResetVersion((v) => v + 1)}
+              >
+                <RotateCcw size={13} />
+              </button>
+            )}
+            <button
+              className="pause icon-button"
+              type="button"
+              aria-label={
+                paused ? 'Reanudar animación orbital' : 'Pausar animación orbital'
+              }
+              title={paused ? 'Reanudar animación' : 'Pausar animación'}
+              onClick={() => setPaused(!paused)}
+            >
+              {paused ? <Play size={13} /> : <Pause size={13} />}
+            </button>
+          </div>
         )}
       </div>
       <div className="orbit-space" aria-hidden="true">
-        <canvas ref={canvas} width={620} height={486} />
+        {shouldUse3D ? (
+          <ThreeErrorBoundary
+            fallback={fallbackElement}
+            onError={() => setContextLost(true)}
+          >
+            <Suspense fallback={fallbackElement}>
+              <LazyOrbitalScene
+                view={view.id}
+                paused={effectivePaused}
+                resetVersion={resetVersion}
+                onContextLost={() => setContextLost(true)}
+              />
+            </Suspense>
+          </ThreeErrorBoundary>
+        ) : (
+          fallbackElement
+        )}
         <div className="starlight" />
       </div>
       <figcaption>

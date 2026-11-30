@@ -6,6 +6,7 @@ import {
   Smartphone,
 } from 'lucide-react'
 import { Reveal } from '../components/animations/Reveal'
+import { MagneticButton } from '../components/animations/MagneticButton'
 import { TextReveal } from '../components/animations/TextReveal'
 import { OrbitalExplorer } from '../components/orbit/OrbitalExplorer'
 import { ResourceAction } from '../components/ui/ResourceAction'
@@ -67,12 +68,14 @@ export function Hero() {
 
         <Reveal delay={0.3}>
           <div className="actions">
-            <ResourceAction
-              primary
-              label="Explorar proyectos"
-              href={projectsLink}
-              icon={ArrowUpRight}
-            />
+            <MagneticButton>
+              <ResourceAction
+                primary
+                label="Explorar proyectos"
+                href={projectsLink}
+                icon={ArrowUpRight}
+              />
+            </MagneticButton>
             <ResourceAction
               download
               label="Descargar CV"

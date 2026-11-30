@@ -46,3 +46,8 @@ Integradas mediante paquetes variables `@fontsource-variable`:
 - Contraste superior a 4.5:1 para texto normal y 3:1 para texto grande (WCAG AA).
 - Soporte `prefers-reduced-motion` completo en CSS y componentes React.
 - Foco visible accesible `:focus-visible` con anillo resaltado (`#bfd9ff`).
+
+## 6. Motion, Microinteracciones y Escena 3D (Sprint 5)
+
+- **Escena 3D (`OrbitalScene`)**: Geometrías procedurales en tonos azul (`#3b82f6`), violeta (`#8b5cf6`) y cian (`#38bdf8`), respuesta moderada al cursor y `touch-action: pan-y` en móviles, con fallback inmediato a Canvas 2D.
+- **Microinteracciones**: Inclinación 3D sutil (`maxTilt <= 4deg`) e iluminación radial reactiva únicamente en puntero fino (`pointer: fine`), barra de progreso superior (`2px`) e indicador animado de sección activa en Header.

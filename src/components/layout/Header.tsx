@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { m, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { navigation, profile } from '../../data/profile'
 import { useScrolled } from '../../hooks/useScrolled'
 import { useActiveSection } from '../../hooks/useActiveSection'
@@ -20,6 +21,13 @@ export function Header() {
   const activeSection = useActiveSection(observedSections)
   const toggle = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  })
 
   // Cerrar menú móvil al redimensionar a escritorio
   useEffect(() => {
@@ -78,6 +86,13 @@ export function Header() {
       ref={header}
       className={'header' + (scrolled || open ? ' solid' : '')}
     >
+      {!reduce && (
+        <m.div
+          className="reading-progress-bar"
+          style={{ scaleX }}
+          aria-hidden="true"
+        />
+      )}
       <div className="shell header-content">
         <a
           className="brand inline-flex items-center"
@@ -110,6 +125,14 @@ export function Header() {
                       onClick={() => setOpen(false)}
                     >
                       {item.label}
+                      {isActive && !reduce && (
+                        <m.span
+                          layoutId="navActiveUnderline"
+                          className="nav-active-underline"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                          aria-hidden="true"
+                        />
+                      )}
                     </a>
                   ) : (
                     <span

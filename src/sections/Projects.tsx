@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, FolderGit2, GitBranch, SearchX } from 'lucide-react'
 import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { Reveal } from '../components/animations/Reveal'
+import { TiltCard } from '../components/animations/TiltCard'
 import { FeaturedProject } from '../components/projects/FeaturedProject'
 import { ProjectCard } from '../components/projects/ProjectCard'
 import { ProjectDetails } from '../components/projects/ProjectDetails'
@@ -107,10 +108,12 @@ export function Projects({
         ) : (
           <>
             {featuredProject && (
-              <FeaturedProject
-                project={featuredProject}
-                onOpenCaseStudy={setSelectedProject}
-              />
+              <TiltCard maxTilt={2.5}>
+                <FeaturedProject
+                  project={featuredProject}
+                  onOpenCaseStudy={setSelectedProject}
+                />
+              </TiltCard>
             )}
 
             {secondaryProjects.length > 0 && (
@@ -134,10 +137,12 @@ export function Projects({
                       }}
                       className={`project-card-slot ${project.secondaryFeatured ? 'is-secondary-featured' : ''}`}
                     >
-                      <ProjectCard
-                        project={project}
-                        onOpenCaseStudy={setSelectedProject}
-                      />
+                      <TiltCard className="project-tilt-fill" maxTilt={3.5}>
+                        <ProjectCard
+                          project={project}
+                          onOpenCaseStudy={setSelectedProject}
+                        />
+                      </TiltCard>
                     </m.div>
                   ))}
                 </AnimatePresence>
