@@ -1,0 +1,140 @@
+import { useEffect, useRef, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { navigation, profile } from '../../data/profile'
+import { useScrolled } from '../../hooks/useScrolled'
+import { useActiveSection } from '../../hooks/useActiveSection'
+
+/** Extrae los IDs disponibles de las secciones para el observer. */
+const sectionIds = navigation
+  .filter((item) => item.destination !== null)
+  .map((item) => item.destination!.replace('#', ''))
+
+export function Header() {
+  const [open, setOpen] = useState(false)
+  const scrolled = useScrolled(12)
+  const activeSection = useActiveSection(sectionIds)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const header = useRef<HTMLElement>(null)
+
+  // Cerrar menú móvil al redimensionar a escritorio
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1100px)')
+    const onResize = () => {
+      if (desktop.matches) setOpen(false)
+    }
+    desktop.addEventListener('change', onResize)
+    return () => desktop.removeEventListener('change', onResize)
+  }, [])
+
+  // Cerrar menú móvil con Escape y click fuera
+  useEffect(() => {
+    if (!open) return
+
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggle.current?.focus()
+      }
+    }
+
+    function closeOutside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !header.current?.contains(event.target)
+      ) {
+        setOpen(false)
+      }
+    }
+
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('focusin', closeOutside)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', closeOutside)
+      document.removeEventListener('focusin', closeOutside)
+    }
+  }, [open])
+
+  // Bloquear scroll del body cuando el menú móvil está abierto
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  return (
+    <header
+      ref={header}
+      className={'header' + (scrolled || open ? ' solid' : '')}
+    >
+      <div className="shell header-content">
+        <a
+          className="brand inline-flex items-center"
+          href="#inicio"
+          onClick={() => setOpen(false)}
+        >
+          <img src="/dc.svg" width="40" height="40" alt="" />
+          <span>{profile.name}</span>
+        </a>
+
+        <nav
+          id="navigation"
+          className={'navigation' + (open ? ' is-open' : '')}
+          aria-label="Navegación principal"
+        >
+          <ul>
+            {navigation.map((item) => {
+              const sectionId = item.destination?.replace('#', '') ?? null
+              const isActive = sectionId === activeSection
+
+              return (
+                <li key={item.label}>
+                  {item.destination ? (
+                    <a
+                      href={item.destination}
+                      aria-current={isActive ? 'true' : undefined}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      title={'Pendiente para el Sprint ' + item.sprint}
+                    >
+                      {item.label}
+                      <small>Próximamente</small>
+                    </span>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+
+        <div className="availability">
+          <i aria-hidden="true" />
+          Disponible en remoto
+        </div>
+
+        <button
+          ref={toggle}
+          type="button"
+          className="menu-button icon-button"
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-controls="navigation"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+    </header>
+  )
+}
