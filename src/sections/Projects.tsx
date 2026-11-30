@@ -9,6 +9,7 @@ import { ProjectDetails } from '../components/projects/ProjectDetails'
 import { ProjectFilter } from '../components/projects/ProjectFilter'
 import { profile } from '../data/profile'
 import { projectsData } from '../data/projects'
+import { useTranslation } from '../i18n'
 import type { Project, ProjectCategoryId } from '../types'
 
 interface ProjectsProps {
@@ -22,6 +23,7 @@ export function Projects({
   externalProjectId = null,
   onClearExternalProject,
 }: ProjectsProps) {
+  const { t } = useTranslation()
   const [activeCategory, setActiveCategory] = useState<ProjectCategoryId>('all')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const reduce = useReducedMotion()
@@ -56,22 +58,19 @@ export function Projects({
         <Reveal>
           <div className="section-eyebrow">
             <i aria-hidden="true" />
-            04 // PORTAFOLIO DE PROYECTOS
+            {t.projects.eyebrow}
           </div>
         </Reveal>
 
         <Reveal delay={0.06}>
           <h2 id="projects-title" className="section-main-title">
-            Proyectos & <span>casos de estudio</span>
+            {t.projects.titleStart}
+            <span>{t.projects.titleAccent}</span>
           </h2>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="section-lead">
-            Evidencias reales de desarrollo web, aplicaciones móviles, bases de
-            datos y seguridad informática construidas en proyectos personales y
-            académicos.
-          </p>
+          <p className="section-lead">{t.projects.lead}</p>
         </Reveal>
       </div>
 

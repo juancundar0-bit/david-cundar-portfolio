@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Globe, Menu, X } from 'lucide-react'
 import { m, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { navigation, profile } from '../../data/profile'
 import { useScrolled } from '../../hooks/useScrolled'
 import { useActiveSection } from '../../hooks/useActiveSection'
+import { useTranslation } from '../../i18n'
 
 const observedSections = [
   'inicio',
@@ -13,7 +14,33 @@ const observedSections = [
   'projects',
   'experience',
   'cybersecurity',
+  'contact',
 ] as const
+
+type NavKey =
+  | 'inicio'
+  | 'about'
+  | 'skills'
+  | 'projects'
+  | 'experience'
+  | 'cybersecurity'
+  | 'contact'
+
+function resolveNavKey(destination: string | null): NavKey {
+  const id = destination?.replace('#', '') ?? ''
+  if (
+    id === 'inicio' ||
+    id === 'about' ||
+    id === 'skills' ||
+    id === 'projects' ||
+    id === 'experience' ||
+    id === 'cybersecurity' ||
+    id === 'contact'
+  ) {
+    return id
+  }
+  return 'inicio'
+}
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -22,6 +49,7 @@ export function Header() {
   const toggle = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
+  const { language, setLanguage, t } = useTranslation()
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -106,7 +134,7 @@ export function Header() {
         <nav
           id="navigation"
           className={'navigation' + (open ? ' is-open' : '')}
-          aria-label="Navegación principal"
+          aria-label={t.header.navLabel}
         >
           <ul>
             {navigation.map((item) => {
@@ -115,6 +143,8 @@ export function Header() {
               const isActive =
                 targetId === activeSection ||
                 (targetId === 'about' && activeSection === 'education')
+              const localizedLabel =
+                t.header.navItems[resolveNavKey(item.destination)]
 
               return (
                 <li key={item.label}>
@@ -124,7 +154,7 @@ export function Header() {
                       aria-current={isActive ? 'true' : undefined}
                       onClick={() => setOpen(false)}
                     >
-                      {item.label}
+                      {localizedLabel}
                       {isActive && !reduce && (
                         <m.span
                           layoutId="navActiveUnderline"
@@ -138,10 +168,10 @@ export function Header() {
                     <span
                       role="link"
                       aria-disabled="true"
-                      title={`${item.label} — Próximamente disponible`}
+                      title={`${localizedLabel} — ${t.header.comingSoon}`}
                     >
-                      {item.label}
-                      <small>Próximamente</small>
+                      {localizedLabel}
+                      <small>{t.header.comingSoon}</small>
                     </span>
                   )}
                 </li>
@@ -150,22 +180,51 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="availability">
-          <i aria-hidden="true" />
-          Disponible en remoto
-        </div>
+        <div className="header-actions">
+          <div
+            className="lang-switcher"
+            role="group"
+            aria-label={t.header.languageGroupLabel}
+          >
+            <Globe size={14} aria-hidden="true" className="lang-globe" />
+            <button
+              type="button"
+              className={'lang-btn' + (language === 'es' ? ' is-active' : '')}
+              aria-pressed={language === 'es'}
+              onClick={() => setLanguage('es')}
+            >
+              ES
+            </button>
+            <span className="lang-sep" aria-hidden="true">
+              /
+            </span>
+            <button
+              type="button"
+              className={'lang-btn' + (language === 'en' ? ' is-active' : '')}
+              aria-pressed={language === 'en'}
+              onClick={() => setLanguage('en')}
+            >
+              EN
+            </button>
+          </div>
 
-        <button
-          ref={toggle}
-          type="button"
-          className="menu-button icon-button"
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          aria-controls="navigation"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+          <div className="availability">
+            <i aria-hidden="true" />
+            {t.header.availability}
+          </div>
+
+          <button
+            ref={toggle}
+            type="button"
+            className="menu-button icon-button"
+            aria-label={open ? t.header.closeMenu : t.header.openMenu}
+            aria-controls="navigation"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
     </header>
   )

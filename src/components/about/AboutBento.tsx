@@ -8,8 +8,12 @@ import {
 } from 'lucide-react'
 import { Reveal } from '../animations/Reveal'
 import { profile } from '../../data/profile'
+import { useTranslation } from '../../i18n'
 
 export function AboutBento() {
+  const { language, t } = useTranslation()
+  const isEn = language === 'en'
+
   return (
     <div className="about-bento-grid">
       {/* 1. Tarjeta principal: Narrativa profesional */}
@@ -17,17 +21,21 @@ export function AboutBento() {
         <div className="bento-card-header">
           <span className="bento-tag">
             <Sparkles size={13} aria-hidden="true" />
-            Perfil Profesional
+            {isEn ? 'Professional Profile' : 'Perfil Profesional'}
           </span>
-          <span className="bento-serial">01 // TRAYECTORIA</span>
+          <span className="bento-serial">
+            {isEn ? '01 // BACKGROUND' : '01 // TRAYECTORIA'}
+          </span>
         </div>
         <h3 className="bento-title">
-          Construyendo software funcional, seguro y enfocado en aportar valor real.
+          {isEn
+            ? 'Building functional, secure software focused on delivering real value.'
+            : 'Construyendo software funcional, seguro y enfocado en aportar valor real.'}
         </h3>
         <div className="bento-bio-content">
-          <p>{profile.bio.paragraph1}</p>
-          <p>{profile.bio.paragraph2}</p>
-          <p>{profile.bio.paragraph3}</p>
+          <p>{t.about.bio.paragraph1}</p>
+          <p>{t.about.bio.paragraph2}</p>
+          <p>{t.about.bio.paragraph3}</p>
         </div>
       </Reveal>
 
@@ -36,9 +44,9 @@ export function AboutBento() {
         <div className="bento-card-header">
           <span className="bento-tag">
             <Camera size={13} aria-hidden="true" />
-            Fotografía Profesional
+            {t.about.photoPendingTitle}
           </span>
-          <span className="bento-serial">PERFIL</span>
+          <span className="bento-serial">{isEn ? 'PROFILE' : 'PERFIL'}</span>
         </div>
         <div className="identity-photo-frame">
           {profile.photo ? (
@@ -48,17 +56,28 @@ export function AboutBento() {
               className="identity-real-photo"
             />
           ) : (
-            <div className="identity-monogram" aria-label="Espacio para fotografía profesional — Monograma David Cundar">
+            <div
+              className="identity-monogram"
+              aria-label={
+                isEn
+                  ? 'Space for professional portrait — David Cundar Monogram'
+                  : 'Espacio para fotografía profesional — Monograma David Cundar'
+              }
+            >
               <span className="monogram-text">DC</span>
               <div className="monogram-glow" aria-hidden="true" />
               <div className="monogram-scanline" aria-hidden="true" />
-              <span className="photo-placeholder-hint">Fotografía en preparación</span>
+              <span className="photo-placeholder-hint">
+                {t.about.photoPendingSubtitle}
+              </span>
             </div>
           )}
         </div>
         <div className="identity-info">
           <h3 className="identity-name">{profile.fullName}</h3>
-          <p className="identity-role">{profile.role}</p>
+          <p className="identity-role">
+            {t.hero.roleMain} | {t.hero.roleSub}
+          </p>
           <div className="identity-badge">
             <span className="identity-badge-dot" />
             {profile.university}
@@ -71,16 +90,19 @@ export function AboutBento() {
         <div className="bento-card-header">
           <span className="bento-tag">
             <GraduationCap size={13} aria-hidden="true" />
-            Universidad
+            {isEn ? 'University' : 'Universidad'}
           </span>
-          <span className="bento-serial">02 // ACADEMIA</span>
+          <span className="bento-serial">
+            {isEn ? '02 // ACADEMICS' : '02 // ACADEMIA'}
+          </span>
         </div>
-        <h3 className="bento-card-heading">{profile.degree}</h3>
-        <p className="bento-institution">{profile.university}</p>
-        <p className="bento-semester-badge">{profile.semester} en curso</p>
+        <h3 className="bento-card-heading">{t.about.academicProgram}</h3>
+        <p className="bento-institution">{t.about.academicInstitution}</p>
+        <p className="bento-semester-badge">{t.education.semesterValue}</p>
         <p className="bento-card-desc">
-          Formación rigurosa orientada a la ingeniería de software, arquitectura
-          de sistemas, estructuras de datos y seguridad informática.
+          {isEn
+            ? 'Rigorous training focused on software engineering, systems architecture, data structures, and cybersecurity.'
+            : 'Formación rigurosa orientada a la ingeniería de software, arquitectura de sistemas, estructuras de datos y seguridad informática.'}
         </p>
       </Reveal>
 
@@ -89,17 +111,23 @@ export function AboutBento() {
         <div className="bento-card-header">
           <span className="bento-tag">
             <Compass size={13} aria-hidden="true" />
-            Objetivo Profesional
+            {t.about.targetCardTitle}
           </span>
-          <span className="bento-serial">03 // METAS</span>
+          <span className="bento-serial">
+            {isEn ? '03 // GOALS' : '03 // METAS'}
+          </span>
         </div>
-        <h3 className="bento-card-heading">Oportunidades Remotas</h3>
-        <p className="bento-card-desc">{profile.bio.paragraph4}</p>
+        <h3 className="bento-card-heading">
+          {isEn ? 'Remote Opportunities' : 'Oportunidades Remotas'}
+        </h3>
+        <p className="bento-card-desc">{t.about.bio.paragraph4}</p>
         <div className="bento-tags-list">
-          <span className="bento-chip">Cargos Junior</span>
+          <span className="bento-chip">{isEn ? 'Junior Roles' : 'Cargos Junior'}</span>
           <span className="bento-chip">Trainee</span>
-          <span className="bento-chip">Freelance Internacional</span>
-          <span className="bento-chip">España & LatAm</span>
+          <span className="bento-chip">
+            {isEn ? 'International Freelance' : 'Freelance Internacional'}
+          </span>
+          <span className="bento-chip">{isEn ? 'Spain & LatAm' : 'España & LatAm'}</span>
         </div>
       </Reveal>
 
@@ -108,16 +136,19 @@ export function AboutBento() {
         <div className="bento-card-header">
           <span className="bento-tag">
             <MapPin size={13} aria-hidden="true" />
-            Ubicación
+            {t.profileStrip.locationLabel}
           </span>
-          <span className="bento-serial">04 // BASE</span>
+          <span className="bento-serial">{isEn ? '04 // BASE' : '04 // BASE'}</span>
         </div>
         <div className="location-content">
-          <h3 className="location-city">Nariño, Colombia</h3>
-          <span className="location-tz">Zona horaria: UTC-5 (COT)</span>
+          <h3 className="location-city">{profile.location}</h3>
+          <span className="location-tz">
+            {t.contact.timezoneLabel}: UTC-5 (COT)
+          </span>
           <p className="location-desc">
-            Disponibilidad horaria sincronizada para equipos de América y adaptable
-            para jornadas de trabajo con empresas de España y Europa.
+            {isEn
+              ? 'Time zone aligned with teams across the Americas and adaptable for collaboration with companies in Spain and Europe.'
+              : 'Disponibilidad horaria sincronizada para equipos de América y adaptable para jornadas de trabajo con empresas de España y Europa.'}
           </p>
         </div>
       </Reveal>
@@ -127,9 +158,11 @@ export function AboutBento() {
         <div className="bento-card-header">
           <span className="bento-tag">
             <Terminal size={13} aria-hidden="true" />
-            Filosofía de Código
+            {isEn ? 'Code Philosophy' : 'Filosofía de Código'}
           </span>
-          <span className="bento-serial">05 // MANIFIESTO</span>
+          <span className="bento-serial">
+            {isEn ? '05 // MANIFESTO' : '05 // MANIFIESTO'}
+          </span>
         </div>
         <div className="code-snippet-box">
           <div className="code-snippet-top">

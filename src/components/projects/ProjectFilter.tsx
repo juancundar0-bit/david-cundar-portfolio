@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { m, useReducedMotion } from 'motion/react'
 import { projectCategories } from '../../data/projects'
+import { useTranslation } from '../../i18n'
 import type { ProjectCategoryId } from '../../types'
 
 interface ProjectFilterProps {
@@ -12,6 +13,7 @@ export function ProjectFilter({
   activeCategory,
   onSelectCategory,
 }: ProjectFilterProps) {
+  const { t } = useTranslation()
   const reduce = useReducedMotion()
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([])
 
@@ -45,11 +47,12 @@ export function ProjectFilter({
   return (
     <nav
       className="skills-filter-nav projects-filter-nav"
-      aria-label="Filtro de proyectos por categoría"
+      aria-label={t.projects.filterLabel}
     >
       <div className="skills-filter-track">
         {projectCategories.map((cat, index) => {
           const isActive = activeCategory === cat.id
+          const label = t.projects.categories[cat.id]
 
           return (
             <button
@@ -71,10 +74,10 @@ export function ProjectFilter({
                   aria-hidden="true"
                 />
               )}
-              <span className="filter-label">{cat.label}</span>
+              <span className="filter-label">{label}</span>
               <span
                 className="filter-count"
-                aria-label={`${cat.count} proyectos`}
+                aria-label={`${cat.count}`}
               >
                 {cat.count}
               </span>

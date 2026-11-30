@@ -1,28 +1,29 @@
 import { Reveal } from '../components/animations/Reveal'
 import { AboutBento } from '../components/about/AboutBento'
+import { useTranslation } from '../i18n'
 
 export function About() {
+  const { t } = useTranslation()
+
   return (
     <section id="about" className="section-container shell" aria-labelledby="about-title">
       <div className="section-header">
         <Reveal>
           <div className="section-eyebrow">
             <i aria-hidden="true" />
-            01 // IDENTIDAD & TRAYECTORIA
+            {t.about.eyebrow}
           </div>
         </Reveal>
 
         <Reveal delay={0.06}>
           <h2 id="about-title" className="section-main-title">
-            Sobre <span>mí</span>
+            {t.about.titleStart}
+            <span>{t.about.titleAccent}</span>
           </h2>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="section-lead">
-            Estudiante de Ingeniería de Sistemas con enfoque analítico en el desarrollo
-            de software moderno, arquitecturas limpias y ciberseguridad.
-          </p>
+          <p className="section-lead">{t.about.lead}</p>
         </Reveal>
       </div>
 

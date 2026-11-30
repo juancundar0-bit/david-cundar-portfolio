@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { ArrowDown } from 'lucide-react'
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { AmbientBackground } from './components/animations/AmbientBackground'
+import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { ScrollIndicator } from './components/ui/ScrollIndicator'
+import { LanguageProvider, useTranslation } from './i18n'
 import { Hero } from './sections/Hero'
 import { ProfileStrip } from './sections/ProfileStrip'
 import { About } from './sections/About'
@@ -12,8 +14,10 @@ import { Skills } from './sections/Skills'
 import { Projects } from './sections/Projects'
 import { Experience } from './sections/Experience'
 import { Cybersecurity } from './sections/Cybersecurity'
+import { Contact } from './sections/Contact'
 
-export default function App() {
+function PortfolioContent() {
+  const { t } = useTranslation()
   const [externalSkillId, setExternalSkillId] = useState<string | null>(null)
   const [externalProjectId, setExternalProjectId] = useState<string | null>(null)
 
@@ -33,7 +37,7 @@ export default function App() {
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <a href="#contenido" className="skip-link">
-          Saltar al contenido
+          {t.header.skipLink}
         </a>
 
         <AmbientBackground />
@@ -47,7 +51,7 @@ export default function App() {
             <div className="hero-baseline shell">
               <a href="#datos" className="scroll-link">
                 <ArrowDown aria-hidden="true" size={14} />
-                Desplázate
+                {t.hero.scrollDown}
               </a>
               <span className="baseline-rule" aria-hidden="true" />
               <span className="folio-mark" aria-hidden="true">
@@ -75,11 +79,21 @@ export default function App() {
                 handleInspectProject('security-audit')
               }
             />
+            <Contact />
           </main>
 
+          <Footer />
           <ScrollIndicator />
         </div>
       </MotionConfig>
     </LazyMotion>
+  )
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <PortfolioContent />
+    </LanguageProvider>
   )
 }

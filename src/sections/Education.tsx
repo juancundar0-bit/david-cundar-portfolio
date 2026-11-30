@@ -1,7 +1,10 @@
 import { Reveal } from '../components/animations/Reveal'
 import { EducationTimeline } from '../components/education/EducationTimeline'
+import { useTranslation } from '../i18n'
 
 export function Education() {
+  const { t } = useTranslation()
+
   return (
     <section
       id="education"
@@ -12,21 +15,19 @@ export function Education() {
         <Reveal>
           <div className="section-eyebrow">
             <i aria-hidden="true" />
-            02 // FORMACIÓN UNIVERSITARIA
+            {t.education.eyebrow}
           </div>
         </Reveal>
 
         <Reveal delay={0.06}>
           <h2 id="education-title" className="section-main-title">
-            Formación <span>académica</span>
+            {t.education.titleStart}
+            <span>{t.education.titleAccent}</span>
           </h2>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="section-lead">
-            Bases formales de la Universidad de Nariño en ingeniería de software,
-            sistemas distribuidos y ciberseguridad, articuladas con la práctica profesional.
-          </p>
+          <p className="section-lead">{t.education.lead}</p>
         </Reveal>
       </div>
 

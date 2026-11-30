@@ -4,6 +4,7 @@ import { SecurityDomainCard } from '../components/cybersecurity/SecurityDomainCa
 import { SecurityVisualization } from '../components/cybersecurity/SecurityVisualization'
 import { SecurityWorkflow } from '../components/cybersecurity/SecurityWorkflow'
 import { cybersecurityNarrative } from '../data/cybersecurity'
+import { useTranslation } from '../i18n'
 
 interface CybersecurityProps {
   onSelectSkill?: ((skillId: string) => void) | undefined
@@ -14,6 +15,8 @@ export function Cybersecurity({
   onSelectSkill,
   onInspectAuditProject,
 }: CybersecurityProps) {
+  const { t } = useTranslation()
+
   return (
     <section
       id="cybersecurity"
@@ -24,19 +27,19 @@ export function Cybersecurity({
         <Reveal>
           <div className="section-eyebrow">
             <i aria-hidden="true" />
-            {cybersecurityNarrative.eyebrow}
+            {t.cybersecurity.eyebrow}
           </div>
         </Reveal>
 
         <Reveal delay={0.06}>
           <h2 id="cybersecurity-title" className="section-main-title">
-            {cybersecurityNarrative.titleStart}
-            <span>{cybersecurityNarrative.titleAccent}</span>
+            {t.cybersecurity.titleStart}
+            <span>{t.cybersecurity.titleAccent}</span>
           </h2>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="section-lead">{cybersecurityNarrative.lead}</p>
+          <p className="section-lead">{t.cybersecurity.lead}</p>
         </Reveal>
 
         <Reveal delay={0.12}>
@@ -52,7 +55,7 @@ export function Cybersecurity({
                 className="sec-project-bridge"
                 onClick={onInspectAuditProject}
               >
-                Ver proyecto: Auditoría de Ciberseguridad Web
+                {t.cybersecurity.inspectAuditProject}
                 <ArrowUpRight size={14} aria-hidden="true" />
               </button>
             )}

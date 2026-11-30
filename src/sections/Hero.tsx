@@ -12,12 +12,14 @@ import { OrbitalExplorer } from '../components/orbit/OrbitalExplorer'
 import { ResourceAction } from '../components/ui/ResourceAction'
 import { SocialLinks } from '../components/ui/SocialLinks'
 import { interests, navigation, profile } from '../data/profile'
+import { useTranslation } from '../i18n'
 
 const interestIcons = [CodeXml, Smartphone, ShieldCheck] as const
 
 export function Hero() {
+  const { t } = useTranslation()
   const projectsLink =
-    navigation.find((item) => item.label === 'Proyectos')?.destination ?? null
+    navigation.find((item) => item.destination === '#projects')?.destination ?? null
 
   return (
     <section className="hero shell" aria-labelledby="hero-name">
@@ -25,12 +27,12 @@ export function Hero() {
         <Reveal>
           <div className="eyebrow">
             <i aria-hidden="true" />
-            Portafolio personal
+            {t.hero.eyebrow}
           </div>
         </Reveal>
 
         <Reveal delay={0.06}>
-          <p className="greeting">Hola, soy</p>
+          <p className="greeting">{t.hero.greeting}</p>
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -45,21 +47,22 @@ export function Hero() {
 
         <Reveal delay={0.18}>
           <p className="role">
-            <span className="role-main">Desarrollador de Software</span>
+            <span className="role-main">{t.hero.roleMain}</span>
             <span className="role-divider" aria-hidden="true"> | </span>
-            <span className="role-sub">Estudiante de Ingeniería de Sistemas</span>
+            <span className="role-sub">{t.hero.roleSub}</span>
           </p>
-          <p className="intro">{profile.introduction}</p>
+          <p className="intro">{t.hero.introduction}</p>
         </Reveal>
 
         <Reveal delay={0.24}>
-          <ul className="specialties" aria-label="Áreas de interés">
+          <ul className="specialties" aria-label={t.hero.interestsLabel}>
             {interests.map((item, index) => {
               const Icon = interestIcons[index] ?? CodeXml
+              const localizedInterest = t.hero.interests[index]
               return (
                 <li key={item.code}>
                   <Icon size={15} aria-hidden="true" />
-                  {item.label}
+                  {localizedInterest ? localizedInterest.label : item.label}
                 </li>
               )
             })}
@@ -71,14 +74,14 @@ export function Hero() {
             <MagneticButton>
               <ResourceAction
                 primary
-                label="Explorar proyectos"
+                label={t.hero.exploreProjects}
                 href={projectsLink}
                 icon={ArrowUpRight}
               />
             </MagneticButton>
             <ResourceAction
               download
-              label="Descargar CV"
+              label={t.hero.downloadCv}
               href={profile.cv}
               icon={ArrowDownToLine}
             />
@@ -86,10 +89,10 @@ export function Hero() {
           {(!projectsLink || !profile.cv) && (
             <p id="resource-status" className="resource-status">
               {!projectsLink && !profile.cv
-                ? 'Proyectos y CV en preparación'
+                ? t.hero.resourceStatusBoth
                 : !projectsLink
-                  ? 'Proyectos en preparación'
-                  : 'CV en preparación'}
+                  ? t.hero.resourceStatusProjects
+                  : t.hero.resourceStatusCv}
             </p>
           )}
         </Reveal>

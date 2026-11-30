@@ -20,13 +20,23 @@ export const profile: ProfileData = {
       'Actualmente busco oportunidades laborales remotas (Junior / Trainee / Proyectos Freelance) en Colombia, España y el mercado internacional, donde pueda integrarme a equipos dinámicos, aportar valor tangible desde el primer día y acelerar mi crecimiento profesional.',
   },
   location: 'Nariño, Colombia',
+  timezone: 'UTC-5 (America/Bogota)',
   degree: 'Ingeniería de Sistemas',
   university: 'Universidad de Nariño',
   semester: 'Sexto semestre',
   opportunities: 'Junior · Trainee · Freelance',
+  targetModalities: [
+    'Trabajo remoto',
+    'Cargos Junior',
+    'Cargos Trainee',
+    'Prácticas profesionales',
+    'Proyectos Freelance',
+    'Colaboraciones internacionales',
+  ],
   // Activar únicamente con materiales y destinos confirmados por David.
   photo: null,
   cv: null,
+  cvEn: null,
   github: 'https://github.com/juancundar0-bit',
   secondaryGithub: 'https://github.com/ccdavid2004',
   linkedin: null,
@@ -41,7 +51,7 @@ export const navigation: SectionLink[] = [
   { label: 'Proyectos', destination: '#projects', sprint: 3 },
   { label: 'Experiencia', destination: '#experience', sprint: 4 },
   { label: 'Ciberseguridad', destination: '#cybersecurity', sprint: 4 },
-  { label: 'Contacto', destination: null, sprint: 6 },
+  { label: 'Contacto', destination: '#contact', sprint: 6 },
 ]
 
 export const interests: readonly Interest[] = [

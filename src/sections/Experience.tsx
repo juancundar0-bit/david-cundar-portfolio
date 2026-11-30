@@ -5,12 +5,15 @@ import {
   targetRoles,
   transferableWorkExperience,
 } from '../data/experience'
+import { useTranslation } from '../i18n'
 
 interface ExperienceProps {
   onInspectProject?: ((projectId: string) => void) | undefined
 }
 
 export function Experience({ onInspectProject }: ExperienceProps) {
+  const { t } = useTranslation()
+
   return (
     <section
       id="experience"
@@ -21,22 +24,19 @@ export function Experience({ onInspectProject }: ExperienceProps) {
         <Reveal>
           <div className="section-eyebrow">
             <i aria-hidden="true" />
-            05 // EXPERIENCIA Y TRAYECTORIA
+            {t.experience.eyebrow}
           </div>
         </Reveal>
 
         <Reveal delay={0.06}>
           <h2 id="experience-title" className="section-main-title">
-            Aprendizaje constante. <span>Experiencia aplicada.</span>
+            {t.experience.titleStart}
+            <span>{t.experience.titleAccent}</span>
           </h2>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="section-lead">
-            Recorrido académico, proyectos prácticos de desarrollo, trabajo
-            colaborativo y habilidades profesionales construidas con disciplina y
-            enfoque en soluciones reales.
-          </p>
+          <p className="section-lead">{t.experience.lead}</p>
         </Reveal>
       </div>
 

@@ -109,7 +109,7 @@ david-cundar-portfolio/
 - **Sprint 3**: Portafolio interactivo de proyectos y estudios de caso (✅ Completado)
 - **Sprint 4**: Experiencia, trayectoria profesional y ciberseguridad (✅ Completado)
 - **Sprint 5**: Experiencia visual premium, animaciones avanzadas y 3D (Three.js / R3F) (✅ Completado)
-- **Sprint 6**: Contacto, CV e internacionalización (⏳ Pendiente)
+- **Sprint 6**: Contacto, CV e internacionalización (✅ Completado)
 - **Sprint 7**: Pruebas, rendimiento, accesibilidad y SEO (⏳ Pendiente)
 - **Sprint 8**: Publicación en producción (GitHub / Vercel) (⏳ Pendiente)
 

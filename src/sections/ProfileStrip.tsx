@@ -1,6 +1,7 @@
 import { BriefcaseBusiness, GraduationCap, MapPin } from 'lucide-react'
 import { Reveal } from '../components/animations/Reveal'
 import { profile } from '../data/profile'
+import { useTranslation } from '../i18n'
 
 interface Fact {
   icon: typeof MapPin
@@ -9,27 +10,33 @@ interface Fact {
   detail?: string
 }
 
-const facts: Fact[] = [
-  { icon: MapPin, label: 'Ubicación', value: profile.location },
-  {
-    icon: GraduationCap,
-    label: 'Formación',
-    value: profile.degree,
-    detail: profile.semester,
-  },
-  {
-    icon: BriefcaseBusiness,
-    label: 'Oportunidades',
-    value: profile.opportunities,
-  },
-]
-
 export function ProfileStrip() {
+  const { t } = useTranslation()
+
+  const facts: Fact[] = [
+    {
+      icon: MapPin,
+      label: t.profileStrip.locationLabel,
+      value: profile.location,
+    },
+    {
+      icon: GraduationCap,
+      label: t.profileStrip.educationLabel,
+      value: t.education.programValue,
+      detail: t.profileStrip.semester,
+    },
+    {
+      icon: BriefcaseBusiness,
+      label: t.profileStrip.opportunitiesLabel,
+      value: t.profileStrip.opportunitiesValue,
+    },
+  ]
+
   return (
     <section
       id="datos"
       tabIndex={-1}
-      aria-label="Datos de perfil"
+      aria-label={t.profileStrip.ariaLabel}
       className="profile-strip"
     >
       <Reveal delay={0.05}>

@@ -6,6 +6,7 @@ import { SkillDetails } from '../components/skills/SkillDetails'
 import { SkillFilter } from '../components/skills/SkillFilter'
 import { TechnologyConstellation } from '../components/skills/TechnologyConstellation'
 import { skillsData } from '../data/skills'
+import { useTranslation } from '../i18n'
 import type { Skill, SkillCategoryId } from '../types'
 
 interface SkillsProps {
@@ -17,6 +18,7 @@ export function Skills({
   selectedSkillId = null,
   onClearExternalSkill,
 }: SkillsProps) {
+  const { t } = useTranslation()
   const [activeCategory, setActiveCategory] = useState<SkillCategoryId>('all')
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null)
   const reduce = useReducedMotion()
@@ -42,21 +44,19 @@ export function Skills({
         <Reveal>
           <div className="section-eyebrow">
             <i aria-hidden="true" />
-            03 // COMPETENCIAS TÉCNICAS
+            {t.skills.eyebrow}
           </div>
         </Reveal>
 
         <Reveal delay={0.06}>
           <h2 id="skills-title" className="section-main-title">
-            Habilidades & <span>tecnologías</span>
+            {t.skills.titleStart}
+            <span>{t.skills.titleAccent}</span>
           </h2>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="section-lead">
-            Tecnologías y herramientas aplicadas en proyectos de desarrollo web,
-            aplicaciones móviles, bases de datos y laboratorios de ciberseguridad.
-          </p>
+          <p className="section-lead">{t.skills.lead}</p>
         </Reveal>
       </div>
 

@@ -1,5 +1,6 @@
 import { m, useReducedMotion } from 'motion/react'
 import { skillCategories } from '../../data/skills'
+import { useTranslation } from '../../i18n'
 import type { SkillCategoryId } from '../../types'
 
 interface SkillFilterProps {
@@ -11,16 +12,18 @@ export function SkillFilter({
   activeCategory,
   onSelectCategory,
 }: SkillFilterProps) {
+  const { t } = useTranslation()
   const reduce = useReducedMotion()
 
   return (
     <nav
       className="skills-filter-nav"
-      aria-label="Filtro de habilidades por categoría"
+      aria-label={t.skills.filterLabel}
     >
       <div className="skills-filter-track">
         {skillCategories.map((cat) => {
           const isActive = activeCategory === cat.id
+          const label = t.skills.categories[cat.id]
 
           return (
             <button
@@ -38,8 +41,8 @@ export function SkillFilter({
                   aria-hidden="true"
                 />
               )}
-              <span className="filter-label">{cat.label}</span>
-              <span className="filter-count" aria-label={`${cat.count} tecnologías`}>
+              <span className="filter-label">{label}</span>
+              <span className="filter-count" aria-label={`${cat.count}`}>
                 {cat.count}
               </span>
             </button>

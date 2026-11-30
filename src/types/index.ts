@@ -34,16 +34,40 @@ export interface ProfileData {
     readonly paragraph4: string
   }
   readonly location: string
+  readonly timezone: string
   readonly degree: string
   readonly university: string
   readonly semester: string
   readonly opportunities: string
+  readonly targetModalities: readonly string[]
   readonly photo: ProfilePhoto | null
   readonly cv: string | null
+  readonly cvEn: string | null
   readonly github: string | null
   readonly secondaryGithub: string | null
   readonly linkedin: string | null
   readonly email: string | null
+}
+
+/** Motivos estructurados del formulario de contacto. */
+export type ContactReasonId =
+  | 'job-opportunity'
+  | 'internship'
+  | 'freelance'
+  | 'collaboration'
+  | 'inquiry'
+
+export interface ContactFormValues {
+  name: string
+  email: string
+  company: string
+  reason: ContactReasonId
+  message: string
+}
+
+export interface ContactEndpointConfig {
+  readonly endpoint: string | null
+  readonly directEmail: string | null
 }
 
 /** Pilar formativo académico de la carrera. */
