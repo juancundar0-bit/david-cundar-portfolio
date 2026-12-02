@@ -9,9 +9,9 @@ import { useTranslation } from '../../i18n'
 const observedSections = [
   'inicio',
   'about',
-  'education',
-  'skills',
   'projects',
+  'skills',
+  'education',
   'experience',
   'cybersecurity',
   'contact',
@@ -139,10 +139,10 @@ export function Header() {
           <ul>
             {navigation.map((item) => {
               const targetId = item.destination?.replace('#', '') ?? null
-              // 'about' cubre tanto #about como #education
+              // 'skills' cubre también #education que sigue inmediatamente en el flujo
               const isActive =
                 targetId === activeSection ||
-                (targetId === 'about' && activeSection === 'education')
+                (targetId === 'skills' && activeSection === 'education')
               const localizedLabel =
                 t.header.navItems[resolveNavKey(item.destination)]
 

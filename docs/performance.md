@@ -62,3 +62,31 @@
 - **Resultados Lighthouse en laboratorio (`docs/audits/lighthouse/`):**
   - Desktop: `Performance 66` (`FCP 0.3s`, `LCP 1.1s`, `CLS 0.051`, `TBT 1,070ms`), `Accessibility 100`, `Best Practices 100`, `SEO 100`.
   - Móvil: `Performance 54` (`FCP 1.8s`, `LCP 4.4s`, `CLS 0`, `TBT 2,590ms`), `Accessibility 97`, `Best Practices 100`, `SEO 100`.
+
+---
+
+## 6. Resultados Sprint 8 (Optimización Final — Antes vs. Después)
+
+### Hallazgo raíz del Sprint 7
+Al analizar `bootup-time` y `dist/index.html`, se detectó que `three-vendor` (`929 kB`, `246.6 kB` gzip) se estaba cargando en el arranque inicial por dos motivos:
+1. Vite inyectaba `<link rel="modulepreload">` para `three-vendor`.
+2. `react` y `react-dom` compartidos entre `index.js` y `@react-three/fiber` terminaban empaquetados dentro de `three-vendor`, forzando una importación estática desde `index.js`.
+
+### Cambios aplicados en Sprint 8
+1. **Chunking limpio (`vite.config.ts`):** separación explícita de `react-vendor` (`68.15 kB` gzip) y exclusión de `three-vendor` (`242.21 kB` gzip) de `modulePreload`. El chunk inicial `index.js` bajó a **`55.01 kB` gzip** (`123.16 kB` gzip sumando `index.js` + `react-vendor.js`).
+2. **Carga diferida de secciones (`App.tsx`):** `About`, `Projects`, `Skills`, `Education`, `Experience`, `Cybersecurity`, `Contact` y `Footer` con `React.lazy` + `Suspense`.
+3. **3D bajo demanda (`OrbitalExplorer.tsx`):** inicio en Canvas 2D ligero con botón para activar la vista 3D interactiva.
+4. **Animaciones y pintado (`TextReveal.tsx`, `AmbientBackground.tsx`, `index.css`):** eliminación de `filter: blur(6px)` por carácter en `h1`, inicio diferido y menor densidad móvil en `AmbientBackground`, y `content-visibility: auto; contain-intrinsic-size: auto 650px` en `.section-container`.
+
+### Comparativa Lighthouse (Sprint 7 vs. Sprint 8)
+| Entorno | Métrica | Sprint 7 | Sprint 8 | Cambio |
+|---|---|---|---|---|
+| **Desktop** | Performance | `66` | `82–97` | **+16 a +31 pts** |
+| **Desktop** | Accessibility / BP / SEO | `100 / 100 / 100` | `100 / 100 / 100` | Mantenido al 100 |
+| **Desktop** | LCP / TBT / CLS | `1.1 s / 1,070 ms / 0.051` | `0.9 s / 130–380 ms / 0.001` | Mejora sustancial |
+| **Mobile** | Performance | `54` | `68` | **+14 pts** |
+| **Mobile** | Accessibility / BP / SEO | `97 / 100 / 100` | `100 / 100 / 100` | **A11y al 100** |
+| **Mobile** | FCP / LCP / TBT / CLS | `1.8 s / 4.4 s / 2,590 ms / 0` | `1.5 s / 3.7 s / 940 ms / 0` | **TBT -63.7%** |
+
+> **Nota transparente sobre Mobile Performance (`68`):** Bajo simulación 4x CPU de Lighthouse en entorno local, `scriptEvaluation` y `styleLayout` de las secciones diferidas y animaciones iniciales mantienen el TBT móvil en `940 ms` y LCP en `3.7 s` (por debajo de la meta ideal de `85+`). Todas las secciones permanecen en el DOM para no afectar SEO ni enlaces internos `#hash`.
+

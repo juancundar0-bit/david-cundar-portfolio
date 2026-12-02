@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
+  Box,
   ChevronLeft,
   ChevronRight,
   Orbit,
@@ -62,37 +63,9 @@ export function OrbitalExplorer() {
     threeReadyToMount && webglSupported && !reduce && !contextLost
   const effectivePaused = paused || Boolean(reduce) || !isVisible || !pageVisible
 
-  // Diferir la carga de Three.js hasta tiempo ocioso tras el contenido principal;
-  // en pantallas móviles (< 768px) priorizar el fallback ligero Canvas 2D.
-  useEffect(() => {
-    if (!webglSupported || reduce) return
-    if (window.innerWidth < 768) return
-
-    let cancelled = false
-    const mount3D = () => {
-      if (!cancelled) setThreeReadyToMount(true)
-    }
-
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
-      cancelIdleCallback?: (id: number) => void
-    }
-
-    let idleId: number | undefined
-    const timer = window.setTimeout(() => {
-      if (typeof win.requestIdleCallback === 'function') {
-        idleId = win.requestIdleCallback(mount3D, { timeout: 1500 })
-      } else {
-        mount3D()
-      }
-    }, 1800)
-
-    return () => {
-      cancelled = true
-      window.clearTimeout(timer)
-      if (idleId !== undefined) win.cancelIdleCallback?.(idleId)
-    }
-  }, [webglSupported, reduce])
+  // Carga bajo demanda de Three.js: mostramos Canvas 2D ligero inicialmente
+  // para obtener carga instantánea y permitir activar la experiencia 3D con un clic.
+  const canUse3D = webglSupported && !reduce && !contextLost
 
   const fallbackElement = <SceneFallback2D view={view.id} isVisible={isVisible} />
 
@@ -118,6 +91,22 @@ export function OrbitalExplorer() {
         </span>
         {!reduce && (
           <div className="orbit-heading-actions">
+            {canUse3D && (
+              <button
+                className="pause icon-button"
+                type="button"
+                aria-pressed={threeReadyToMount}
+                aria-label={
+                  threeReadyToMount
+                    ? 'Volver a vista 2D ligera'
+                    : 'Activar experiencia 3D interactiva'
+                }
+                title={threeReadyToMount ? 'Vista 2D' : 'Activar 3D'}
+                onClick={() => setThreeReadyToMount((v) => !v)}
+              >
+                <Box size={13} />
+              </button>
+            )}
             {shouldUse3D && (
               <button
                 className="pause icon-button"

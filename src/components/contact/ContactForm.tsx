@@ -6,8 +6,11 @@ import {
   Copy,
   Info,
   Loader2,
+  Mail,
+  MessageCircle,
   Send,
 } from 'lucide-react'
+import { profile } from '../../data/profile'
 import { useTranslation } from '../../i18n'
 import type {
   ContactEndpointConfig,
@@ -131,18 +134,18 @@ export function ContactForm({ config, onSubmitCustom }: ContactFormProps) {
     }
   }
 
-  async function handleCopyDraft() {
+  function buildPreparedMessage(): { subject: string; body: string } | null {
     const validationErrors = validate(values)
     setErrors(validationErrors)
     if (Object.keys(validationErrors).length > 0) {
-      return
+      return null
     }
 
     const reasonText = t.contact.form.reasons[values.reason]
     const companyLine = values.company.trim()
       ? `\n${t.contact.form.companyLabel}: ${values.company.trim()}`
       : ''
-    const draft = [
+    const body = [
       `${t.contact.form.nameLabel}: ${values.name.trim()}`,
       `${t.contact.form.emailLabel}: ${values.email.trim()}${companyLine}`,
       `${t.contact.form.reasonLabel}: ${reasonText}`,
@@ -150,8 +153,31 @@ export function ContactForm({ config, onSubmitCustom }: ContactFormProps) {
       values.message.trim(),
     ].join('\n')
 
+    const subject = `${reasonText} — ${values.name.trim()}`
+    return { subject, body }
+  }
+
+  function handleOpenEmail() {
+    const prepared = buildPreparedMessage()
+    if (!prepared || !profile.email) return
+    const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(prepared.subject)}&body=${encodeURIComponent(prepared.body)}`
+    window.location.href = mailtoUrl
+  }
+
+  function handleOpenWhatsapp() {
+    const prepared = buildPreparedMessage()
+    if (!prepared || !profile.whatsapp) return
+    const digits = profile.whatsapp.replace(/\D/g, '')
+    const whatsappUrl = `https://wa.me/${digits}?text=${encodeURIComponent(prepared.body)}`
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+  }
+
+  async function handleCopyDraft() {
+    const prepared = buildPreparedMessage()
+    if (!prepared) return
+
     try {
-      await navigator.clipboard.writeText(draft)
+      await navigator.clipboard.writeText(prepared.body)
       setCopiedDraft(true)
       window.setTimeout(() => setCopiedDraft(false), 2600)
     } catch {
@@ -324,61 +350,82 @@ export function ContactForm({ config, onSubmitCustom }: ContactFormProps) {
 
       <div className="contact-form-actions">
         {hasDeliveryChannel ? (
-          <button
-            type="submit"
-            className="resource-action primary"
-            disabled={status === 'submitting'}
-          >
-            {status === 'submitting' ? (
-              <>
-                <Loader2 size={16} className="spin" aria-hidden="true" />
-                {t.contact.form.submittingLabel}
-              </>
-            ) : (
-              <>
-                {t.contact.form.submitLabel}
-                <Send size={16} aria-hidden="true" />
-              </>
-            )}
-          </button>
+          <>
+            <button
+              type="submit"
+              className="resource-action primary"
+              disabled={status === 'submitting'}
+            >
+              {status === 'submitting' ? (
+                <>
+                  <Loader2 size={16} className="spin" aria-hidden="true" />
+                  {t.contact.form.submittingLabel}
+                </>
+              ) : (
+                <>
+                  {t.contact.form.submitLabel}
+                  <Send size={16} aria-hidden="true" />
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              className="resource-action secondary"
+              onClick={handleCopyDraft}
+            >
+              {copiedDraft ? (
+                <>
+                  <Check size={16} aria-hidden="true" />
+                  {t.contact.form.draftCopiedLabel}
+                </>
+              ) : (
+                <>
+                  <Copy size={16} aria-hidden="true" />
+                  {t.contact.form.copyDraftLabel}
+                </>
+              )}
+            </button>
+          </>
         ) : (
-          <button
-            type="button"
-            className="resource-action primary"
-            onClick={handleCopyDraft}
-          >
-            {copiedDraft ? (
-              <>
-                <Check size={16} aria-hidden="true" />
-                {t.contact.form.draftCopiedLabel}
-              </>
-            ) : (
-              <>
-                <Copy size={16} aria-hidden="true" />
-                {t.contact.form.copyDraftLabel}
-              </>
+          <>
+            {profile.email && (
+              <button
+                type="button"
+                className="resource-action primary"
+                onClick={handleOpenEmail}
+              >
+                <Mail size={16} aria-hidden="true" />
+                {t.contact.form.sendEmailLabel}
+              </button>
             )}
-          </button>
-        )}
-
-        {hasDeliveryChannel && (
-          <button
-            type="button"
-            className="resource-action secondary"
-            onClick={handleCopyDraft}
-          >
-            {copiedDraft ? (
-              <>
-                <Check size={16} aria-hidden="true" />
-                {t.contact.form.draftCopiedLabel}
-              </>
-            ) : (
-              <>
-                <Copy size={16} aria-hidden="true" />
-                {t.contact.form.copyDraftLabel}
-              </>
+            {profile.whatsapp && (
+              <button
+                type="button"
+                className="resource-action secondary"
+                onClick={handleOpenWhatsapp}
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                {t.contact.form.sendWhatsappLabel}
+              </button>
             )}
-          </button>
+            <button
+              type="button"
+              className="resource-action secondary"
+              onClick={handleCopyDraft}
+            >
+              {copiedDraft ? (
+                <>
+                  <Check size={16} aria-hidden="true" />
+                  {t.contact.form.draftCopiedLabel}
+                </>
+              ) : (
+                <>
+                  <Copy size={16} aria-hidden="true" />
+                  {t.contact.form.copyDraftLabel}
+                </>
+              )}
+            </button>
+          </>
         )}
       </div>
     </form>

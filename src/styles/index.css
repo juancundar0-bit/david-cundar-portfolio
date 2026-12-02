@@ -402,6 +402,8 @@ a.resource-action.secondary:hover {
 .section-container {
   padding-block: clamp(70px, 9vh, 120px);
   position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
 }
 .section-alt {
   background: radial-gradient(ellipse at 50% 0%, #15182e44 0%, transparent 60%);

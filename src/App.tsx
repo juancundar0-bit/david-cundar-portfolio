@@ -1,20 +1,37 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { ArrowDown } from 'lucide-react'
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { AmbientBackground } from './components/animations/AmbientBackground'
-import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { ScrollIndicator } from './components/ui/ScrollIndicator'
 import { LanguageProvider, useTranslation } from './i18n'
 import { Hero } from './sections/Hero'
 import { ProfileStrip } from './sections/ProfileStrip'
-import { About } from './sections/About'
-import { Education } from './sections/Education'
-import { Skills } from './sections/Skills'
-import { Projects } from './sections/Projects'
-import { Experience } from './sections/Experience'
-import { Cybersecurity } from './sections/Cybersecurity'
-import { Contact } from './sections/Contact'
+
+const About = lazy(() =>
+  import('./sections/About').then((m) => ({ default: m.About })),
+)
+const Projects = lazy(() =>
+  import('./sections/Projects').then((m) => ({ default: m.Projects })),
+)
+const Skills = lazy(() =>
+  import('./sections/Skills').then((m) => ({ default: m.Skills })),
+)
+const Education = lazy(() =>
+  import('./sections/Education').then((m) => ({ default: m.Education })),
+)
+const Experience = lazy(() =>
+  import('./sections/Experience').then((m) => ({ default: m.Experience })),
+)
+const Cybersecurity = lazy(() =>
+  import('./sections/Cybersecurity').then((m) => ({ default: m.Cybersecurity })),
+)
+const Contact = lazy(() =>
+  import('./sections/Contact').then((m) => ({ default: m.Contact })),
+)
+const Footer = lazy(() =>
+  import('./components/layout/Footer').then((m) => ({ default: m.Footer })),
+)
 
 function PortfolioContent() {
   const { t } = useTranslation()
@@ -61,28 +78,32 @@ function PortfolioContent() {
 
             <ProfileStrip />
 
-            <About />
-            <Education />
-            <Skills
-              selectedSkillId={externalSkillId}
-              onClearExternalSkill={() => setExternalSkillId(null)}
-            />
-            <Projects
-              onNavigateToSkill={handleNavigateToSkill}
-              externalProjectId={externalProjectId}
-              onClearExternalProject={() => setExternalProjectId(null)}
-            />
-            <Experience onInspectProject={handleInspectProject} />
-            <Cybersecurity
-              onSelectSkill={handleNavigateToSkill}
-              onInspectAuditProject={() =>
-                handleInspectProject('security-audit')
-              }
-            />
-            <Contact />
+            <Suspense fallback={<div className="section-container shell" aria-hidden="true" />}>
+              <About />
+              <Projects
+                onNavigateToSkill={handleNavigateToSkill}
+                externalProjectId={externalProjectId}
+                onClearExternalProject={() => setExternalProjectId(null)}
+              />
+              <Skills
+                selectedSkillId={externalSkillId}
+                onClearExternalSkill={() => setExternalSkillId(null)}
+              />
+              <Education />
+              <Experience onInspectProject={handleInspectProject} />
+              <Cybersecurity
+                onSelectSkill={handleNavigateToSkill}
+                onInspectAuditProject={() =>
+                  handleInspectProject('security-audit')
+                }
+              />
+              <Contact />
+            </Suspense>
           </main>
 
-          <Footer />
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
           <ScrollIndicator />
         </div>
       </MotionConfig>

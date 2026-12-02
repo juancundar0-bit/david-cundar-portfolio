@@ -30,13 +30,14 @@ export function AmbientBackground() {
 
     let animationId: number | null = null
     let isRunning = true
-    const particleCount = 45
-    const connectionDistance = 150
+    const isMobile = window.innerWidth < 768
+    const particleCount = isMobile ? 16 : 36
+    const connectionDistance = isMobile ? 110 : 145
     const particles: Particle[] = []
 
     function resize() {
       if (!canvas) return
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = window.innerWidth * dpr
       canvas.height = window.innerHeight * dpr
       ctx!.scale(dpr, dpr)
@@ -59,8 +60,14 @@ export function AmbientBackground() {
       }
     }
 
+    let frame = 0
     function animate() {
       if (!ctx || !canvas || !isRunning) return
+      frame += 1
+      if (isMobile && frame % 2 !== 0) {
+        animationId = requestAnimationFrame(animate)
+        return
+      }
       const w = window.innerWidth
       const h = window.innerHeight
 
@@ -80,23 +87,25 @@ export function AmbientBackground() {
         ctx.fill()
       }
 
-      // Dibujar conexiones
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const pi = particles[i]!
-          const pj = particles[j]!
-          const dx = pi.x - pj.x
-          const dy = pi.y - pj.y
-          const dist = Math.sqrt(dx * dx + dy * dy)
+      // Dibujar conexiones (solo escritorio para reducir carga en móvil)
+      if (!isMobile) {
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const pi = particles[i]!
+            const pj = particles[j]!
+            const dx = pi.x - pj.x
+            const dy = pi.y - pj.y
+            const dist = Math.sqrt(dx * dx + dy * dy)
 
-          if (dist < connectionDistance) {
-            const alpha = (1 - dist / connectionDistance) * 0.08
-            ctx.beginPath()
-            ctx.moveTo(pi.x, pi.y)
-            ctx.lineTo(pj.x, pj.y)
-            ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`
-            ctx.lineWidth = 0.5
-            ctx.stroke()
+            if (dist < connectionDistance) {
+              const alpha = (1 - dist / connectionDistance) * 0.08
+              ctx.beginPath()
+              ctx.moveTo(pi.x, pi.y)
+              ctx.lineTo(pj.x, pj.y)
+              ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`
+              ctx.lineWidth = 0.5
+              ctx.stroke()
+            }
           }
         }
       }
@@ -121,13 +130,18 @@ export function AmbientBackground() {
 
     resize()
     initParticles()
-    animationId = requestAnimationFrame(animate)
+    const startTimer = window.setTimeout(() => {
+      if (isRunning) {
+        animationId = requestAnimationFrame(animate)
+      }
+    }, 600)
 
     window.addEventListener('resize', resize, { passive: true })
     document.addEventListener('visibilitychange', handleVisibilityChange)
 
     return () => {
       isRunning = false
+      window.clearTimeout(startTimer)
       if (animationId !== null) {
         cancelAnimationFrame(animationId)
       }

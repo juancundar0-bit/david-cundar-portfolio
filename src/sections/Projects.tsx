@@ -7,7 +7,7 @@ import { FeaturedProject } from '../components/projects/FeaturedProject'
 import { ProjectCard } from '../components/projects/ProjectCard'
 import { ProjectFilter } from '../components/projects/ProjectFilter'
 import { profile } from '../data/profile'
-import { projectsData } from '../data/projects'
+import { visibleProjectsData } from '../data/projects'
 import { useTranslation } from '../i18n'
 import type { Project, ProjectCategoryId } from '../types'
 
@@ -36,13 +36,13 @@ export function Projects({
   const activeModalProject =
     selectedProject ??
     (externalProjectId
-      ? (projectsData.find((p) => p.id === externalProjectId) ?? null)
+      ? (visibleProjectsData.find((p) => p.id === externalProjectId) ?? null)
       : null)
 
   const filteredProjects =
     activeCategory === 'all'
-      ? projectsData
-      : projectsData.filter((project) =>
+      ? visibleProjectsData
+      : visibleProjectsData.filter((project) =>
           project.categories.includes(activeCategory),
         )
 

@@ -32,10 +32,10 @@ export function TextReveal({
           <m.span
             key={`${char}-${i}`}
             style={{ display: 'inline-block' }}
-            initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 0.45,
+              duration: 0.32,
               delay: delay + i * stagger,
               ease: [0.25, 0.46, 0.45, 0.94],
             }}

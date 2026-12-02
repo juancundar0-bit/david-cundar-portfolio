@@ -30,7 +30,7 @@ export const es: TranslationDictionary = {
     roleMain: 'Desarrollador de Software',
     roleSub: 'Estudiante de Ingeniería de Sistemas',
     introduction:
-      'Estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño, enfocado en el desarrollo de aplicaciones web, móviles y ciberseguridad. Construyo soluciones digitales funcionales, eficientes y seguras utilizando tecnologías modernas. Disponible para proyectos freelance y trabajo remoto.',
+      'Soy estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño. Me enfoco en el desarrollo de aplicaciones web y móviles, bases de datos y ciberseguridad. Disfruto crear soluciones tecnológicas que respondan a necesidades reales. Actualmente estoy disponible para proyectos freelance y colaboraciones remotas.',
     interestsLabel: 'Áreas de interés',
     interests: [
       { code: 'WEB', label: 'Desarrollo Web' },
@@ -59,18 +59,18 @@ export const es: TranslationDictionary = {
     eyebrow: '01 // IDENTIDAD & TRAYECTORIA',
     titleStart: 'Sobre ',
     titleAccent: 'mí',
-    lead: 'Estudiante de Ingeniería de Sistemas con enfoque analítico en el desarrollo de software moderno, arquitecturas limpias y ciberseguridad.',
+    lead: 'Desarrollador de software y estudiante de Ingeniería de Sistemas en formación continua.',
     photoPendingTitle: 'Fotografía profesional',
     photoPendingSubtitle: 'Pendiente de publicación',
     bio: {
       paragraph1:
-        'Soy David Cundar, estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño, apasionado por la ingeniería de software y el diseño de soluciones tecnológicas enfocadas en resolver necesidades operativas reales.',
+        'Soy David Cundar, desarrollador de software y estudiante de Ingeniería de Sistemas en la Universidad de Nariño, Colombia. Durante mi formación he trabajado en diferentes proyectos tecnológicos, desde aplicaciones móviles educativas hasta sistemas administrativos empresariales.',
       paragraph2:
-        'A lo largo de mi formación académica y proyectos prácticos he explorado el ecosistema web moderno, aplicaciones móviles, bases de datos relacionales y análisis de ciberseguridad, consolidando bases analíticas sólidas en programación estructurada, algoritmia y trabajo colaborativo.',
+        'Me gusta comprender las necesidades de cada proyecto antes de comenzar a programar, buscando soluciones que sean funcionales, intuitivas y fáciles de mantener.',
       paragraph3:
-        'Me distingo por mi curiosidad técnica, rigor metodológico y compromiso con la mejora continua del código. Concibo cada desafío técnico como una oportunidad para profundizar en la arquitectura de software y adoptar estándares de calidad vigentes en la industria.',
+        'Trabajo con tecnologías como React, React Native, Expo, JavaScript, TypeScript, PostgreSQL y Supabase. También tengo interés en la ciberseguridad y el aprendizaje continuo.',
       paragraph4:
-        'Estoy disponible para proyectos freelance y trabajo remoto en Colombia y el mercado internacional, donde pueda integrarme a equipos dinámicos, aportar valor tangible desde el primer día y acelerar mi crecimiento profesional.',
+        'Actualmente estoy disponible para proyectos freelance y colaboraciones remotas con clientes y equipos en España, Colombia y Latinoamérica.',
     },
     focusCardTitle: 'Intereses técnicos',
     focusCardItems: [
@@ -90,10 +90,10 @@ export const es: TranslationDictionary = {
       'Código claro, arquitectura mantenible y seguridad desde el diseño.',
   },
   education: {
-    eyebrow: '02 // FORMACIÓN UNIVERSITARIA',
+    eyebrow: '04 // FORMACIÓN UNIVERSITARIA',
     titleStart: 'Formación ',
     titleAccent: 'académica',
-    lead: 'Bases formales de la Universidad de Nariño en ingeniería de software, sistemas distribuidos y ciberseguridad, articuladas con la práctica profesional.',
+    lead: 'Bases universitarias de la Universidad de Nariño en ingeniería de software, bases de datos y seguridad informática.',
     institutionLabel: 'Institución',
     programValue: 'Ingeniería de Sistemas',
     statusValue: 'En curso',
@@ -104,7 +104,7 @@ export const es: TranslationDictionary = {
     eyebrow: '03 // COMPETENCIAS TÉCNICAS',
     titleStart: 'Stack y ',
     titleAccent: 'habilidades',
-    lead: 'Tecnologías aplicadas en proyectos reales, formación universitaria y laboratorios técnicos, sin porcentajes ficticios.',
+    lead: 'Tecnologías que utilizo en mis proyectos, estudios universitarios y prácticas técnicas.',
     filterLabel: 'Filtrar habilidades por categoría',
     categories: {
       all: 'Todas',
@@ -122,10 +122,10 @@ export const es: TranslationDictionary = {
     closeDetails: 'Cerrar detalles',
   },
   projects: {
-    eyebrow: '04 // PORTAFOLIO',
-    titleStart: 'Proyectos y ',
-    titleAccent: 'estudios de caso',
-    lead: 'Soluciones web, móviles, de bases de datos y seguridad documentadas con arquitectura real y evidencia verificable.',
+    eyebrow: '02 // PORTAFOLIO',
+    titleStart: 'Proyectos ',
+    titleAccent: 'destacados',
+    lead: 'Aplicaciones móviles, sistemas web y prácticas técnicas desarrolladas para resolver necesidades reales.',
     filterLabel: 'Filtrar proyectos por categoría',
     categories: {
       all: 'Todos',
@@ -172,9 +172,9 @@ export const es: TranslationDictionary = {
   },
   contact: {
     eyebrow: '07 // CONTACTO',
-    titleStart: 'Construyamos algo ',
-    titleAccent: 'extraordinario.',
-    lead: 'Estoy abierto a oportunidades profesionales remotas, proyectos de desarrollo de software y colaboraciones internacionales. Si buscas una persona comprometida con el aprendizaje, la calidad y la resolución de problemas, me gustaría conocer tu propuesta.',
+    titleStart: 'Conversemos sobre tu ',
+    titleAccent: 'próximo proyecto.',
+    lead: 'Estoy disponible para proyectos freelance, oportunidades remotas y colaboraciones en equipos de desarrollo. Puedes escribirme directamente por correo, WhatsApp o preparar tu mensaje aquí.',
     availabilityBadge: 'Disponible para oportunidades remotas',
     availabilityDetail:
       'Abierto a entrevistas técnicas, procesos de selección Junior / Trainee y colaboraciones.',
@@ -233,11 +233,13 @@ export const es: TranslationDictionary = {
       charactersSuffix: 'caracteres',
       submitLabel: 'Enviar mensaje',
       submittingLabel: 'Enviando...',
-      copyDraftLabel: 'Copiar mensaje estructurado',
-      draftCopiedLabel: 'Mensaje copiado al portapapeles',
-      pendingTitle: 'Compositor de mensaje (sin envío automático)',
+      sendEmailLabel: 'Abrir en correo',
+      sendWhatsappLabel: 'Enviar por WhatsApp',
+      copyDraftLabel: 'Copiar mensaje',
+      draftCopiedLabel: 'Mensaje copiado',
+      pendingTitle: 'Elige cómo enviarme tu mensaje',
       pendingDescription:
-        'Este formulario valida y estructura tu mensaje para copiarlo al portapapeles sin almacenarlo en servidores externos. Puedes enviarlo directamente a davidcundar294@gmail.com o por WhatsApp.',
+        'Completa los campos y elige abrir tu correo, enviar por WhatsApp o copiar el texto listo. No se almacenan datos en este sitio.',
       successTitle: 'Mensaje enviado correctamente',
       successBody:
         'Gracias por tu mensaje. Responderé lo antes posible en horario UTC-5.',

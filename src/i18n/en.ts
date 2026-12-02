@@ -30,7 +30,7 @@ export const en: TranslationDictionary = {
     roleMain: 'Software Developer',
     roleSub: 'Seventh-semester Systems Engineering Student',
     introduction:
-      'Seventh-semester Systems Engineering student at Universidad de Nariño, focused on web applications, mobile development, and cybersecurity. I build functional, efficient, and secure digital solutions using modern technologies. Available for freelance projects and remote work.',
+      'I am a seventh-semester Systems Engineering student at Universidad de Nariño. I focus on web and mobile app development, databases, and cybersecurity. I enjoy building practical software solutions for real needs and am currently available for freelance projects and remote collaborations.',
     interestsLabel: 'Areas of interest',
     interests: [
       { code: 'WEB', label: 'Web Development' },
@@ -59,18 +59,18 @@ export const en: TranslationDictionary = {
     eyebrow: '01 // IDENTITY & BACKGROUND',
     titleStart: 'About ',
     titleAccent: 'me',
-    lead: 'Systems Engineering student with an analytical focus on modern software development, clean architectures, and cybersecurity.',
+    lead: 'Software developer and Systems Engineering student focused on clear, practical solutions.',
     photoPendingTitle: 'Professional portrait',
     photoPendingSubtitle: 'Pending publication',
     bio: {
       paragraph1:
-        'I am David Cundar, a seventh-semester Systems Engineering student at Universidad de Nariño, passionate about software engineering and designing technological solutions aimed at solving real operational needs.',
+        'I am David Cundar, a software developer and Systems Engineering student at Universidad de Nariño, Colombia. During my studies, I have built projects ranging from educational mobile apps to business management platforms.',
       paragraph2:
-        'Throughout my academic training and hands-on projects, I have explored the modern web ecosystem, mobile applications, relational databases, and cybersecurity analysis, building strong analytical foundations in structured programming, algorithms, and teamwork.',
+        'I like understanding the real needs behind each project before writing code, aiming for solutions that are intuitive, reliable, and easy to maintain.',
       paragraph3:
-        'I stand out for my technical curiosity, methodological rigor, and commitment to continuous code improvement. I view every technical challenge as an opportunity to deepen my understanding of software architecture and adopt current industry quality standards.',
+        'I work with technologies such as React, React Native, Expo, JavaScript, TypeScript, PostgreSQL, and Supabase, and I am continuously learning about cybersecurity.',
       paragraph4:
-        'I am available for freelance projects and remote work in Colombia and international markets, where I can join dynamic teams, deliver tangible value from day one, and accelerate my professional growth.',
+        'I am currently available for freelance projects and remote collaborations with clients and teams in Spain, Colombia, and Latin America.',
     },
     focusCardTitle: 'Technical interests',
     focusCardItems: [
@@ -90,10 +90,10 @@ export const en: TranslationDictionary = {
       'Clear code, maintainable architecture, and security by design.',
   },
   education: {
-    eyebrow: '02 // UNIVERSITY EDUCATION',
+    eyebrow: '04 // UNIVERSITY EDUCATION',
     titleStart: 'Academic ',
     titleAccent: 'background',
-    lead: 'Formal foundations from Universidad de Nariño in software engineering, distributed systems, and cybersecurity, bridged with real-world practice.',
+    lead: 'University foundations at Universidad de Nariño in software engineering, databases, and information security.',
     institutionLabel: 'Institution',
     programValue: 'Systems Engineering',
     statusValue: 'In progress',
@@ -104,7 +104,7 @@ export const en: TranslationDictionary = {
     eyebrow: '03 // TECHNICAL COMPETENCIES',
     titleStart: 'Stack & ',
     titleAccent: 'skills',
-    lead: 'Technologies applied across real projects, university coursework, and technical labs—without fabricated percentages.',
+    lead: 'Technologies I use across my projects, university coursework, and technical practice.',
     filterLabel: 'Filter skills by category',
     categories: {
       all: 'All',
@@ -122,10 +122,10 @@ export const en: TranslationDictionary = {
     closeDetails: 'Close details',
   },
   projects: {
-    eyebrow: '04 // PORTFOLIO',
-    titleStart: 'Projects & ',
-    titleAccent: 'case studies',
-    lead: 'Web, mobile, database, and security solutions documented with real architecture and verifiable repository evidence.',
+    eyebrow: '02 // PORTFOLIO',
+    titleStart: 'Featured ',
+    titleAccent: 'projects',
+    lead: 'Mobile apps, web platforms, and technical practice projects built to solve real problems.',
     filterLabel: 'Filter projects by category',
     categories: {
       all: 'All',
@@ -172,9 +172,9 @@ export const en: TranslationDictionary = {
   },
   contact: {
     eyebrow: '07 // CONTACT',
-    titleStart: "Let's build something ",
-    titleAccent: 'extraordinary.',
-    lead: 'I am open to remote professional opportunities, software development projects, and international collaborations. If you are looking for someone committed to continuous learning, code quality, and problem-solving, I would love to hear about your proposal.',
+    titleStart: "Let's talk about your ",
+    titleAccent: 'next project.',
+    lead: 'I am available for freelance projects, remote opportunities, and development collaborations. Feel free to reach out via email, WhatsApp, or prepare your message here.',
     availabilityBadge: 'Available for remote opportunities',
     availabilityDetail:
       'Open to technical interviews, Junior / Trainee hiring processes, and international collaborations.',
@@ -233,11 +233,13 @@ export const en: TranslationDictionary = {
       charactersSuffix: 'characters',
       submitLabel: 'Send message',
       submittingLabel: 'Sending...',
-      copyDraftLabel: 'Copy structured message',
-      draftCopiedLabel: 'Message copied to clipboard',
-      pendingTitle: 'Message composer (no automatic submission)',
+      sendEmailLabel: 'Open in email',
+      sendWhatsappLabel: 'Send via WhatsApp',
+      copyDraftLabel: 'Copy message',
+      draftCopiedLabel: 'Message copied',
+      pendingTitle: 'Choose how to send your message',
       pendingDescription:
-        'This form validates and formats your message so you can copy it to your clipboard without sending data to third-party servers. You can send it directly to davidcundar294@gmail.com or via WhatsApp.',
+        'Fill in the fields and choose to open your email app, send via WhatsApp, or copy the ready-to-send text. No personal data is stored on this site.',
       successTitle: 'Message sent successfully',
       successBody:
         'Thank you for reaching out. I will respond as soon as possible during UTC-5 hours.',

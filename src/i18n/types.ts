@@ -202,6 +202,8 @@ export interface TranslationDictionary {
       readonly charactersSuffix: string
       readonly submitLabel: string
       readonly submittingLabel: string
+      readonly sendEmailLabel: string
+      readonly sendWhatsappLabel: string
       readonly copyDraftLabel: string
       readonly draftCopiedLabel: string
       readonly pendingTitle: string

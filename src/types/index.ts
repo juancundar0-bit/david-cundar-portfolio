@@ -17,6 +17,8 @@ export interface Interest {
 export interface ProfilePhoto {
   readonly src: string
   readonly alt: string
+  readonly width?: number
+  readonly height?: number
 }
 
 /** Datos centralizados del perfil profesional. */
@@ -216,6 +218,7 @@ export interface ProjectCaseStudy {
 export interface Project {
   readonly id: string
   readonly number: string
+  readonly visible?: boolean
   readonly title: string
   readonly subtitle: string
   readonly classification: string

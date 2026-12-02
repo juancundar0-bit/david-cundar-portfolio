@@ -44,7 +44,11 @@ export function AboutBento() {
         <div className="bento-card-header">
           <span className="bento-tag">
             <Camera size={13} aria-hidden="true" />
-            {t.about.photoPendingTitle}
+            {profile.photo
+              ? isEn
+                ? 'David Cundar'
+                : 'David Cundar'
+              : t.about.photoPendingTitle}
           </span>
           <span className="bento-serial">{isEn ? 'PROFILE' : 'PERFIL'}</span>
         </div>
@@ -52,7 +56,15 @@ export function AboutBento() {
           {profile.photo ? (
             <img
               src={profile.photo.src}
-              alt={profile.photo.alt}
+              alt={
+                isEn
+                  ? 'Portrait of Juan David Cundar Cundar (David Cundar)'
+                  : profile.photo.alt
+              }
+              width={profile.photo.width}
+              height={profile.photo.height}
+              loading="lazy"
+              decoding="async"
               className="identity-real-photo"
             />
           ) : (
@@ -101,8 +113,8 @@ export function AboutBento() {
         <p className="bento-semester-badge">{t.education.semesterValue}</p>
         <p className="bento-card-desc">
           {isEn
-            ? 'Rigorous training focused on software engineering, systems architecture, data structures, and cybersecurity.'
-            : 'Formación rigurosa orientada a la ingeniería de software, arquitectura de sistemas, estructuras de datos y seguridad informática.'}
+            ? 'University training focused on software engineering, data structures, databases, and cybersecurity.'
+            : 'Formación enfocada en ingeniería de software, estructuras de datos, bases de datos y seguridad informática.'}
         </p>
       </Reveal>
 
@@ -174,11 +186,11 @@ export function AboutBento() {
           <pre className="code-snippet-content">
             <code>
               <span className="kwd">const</span> <span className="var">developer</span>: <span className="type">DeveloperProfile</span> = &#123;{'\n'}
-              {'  '}<span className="prop">mindset</span>: <span className="str">'Curiosidad técnica & mejora continua'</span>,{'\n'}
+              {'  '}<span className="prop">focus</span>: <span className="str">'Resolver problemas reales con código claro'</span>,{'\n'}
               {'  '}<span className="prop">principles</span>: [{'\n'}
-              {'    '}<span className="str">'Clean Code & SOLID'</span>,{'\n'}
-              {'    '}<span className="str">'Security by Design'</span>,{'\n'}
-              {'    '}<span className="str">'Mantenibilidad rigurosa'</span>,{'\n'}
+              {'    '}<span className="str">'Código limpio y legible'</span>,{'\n'}
+              {'    '}<span className="str">'Seguridad desde el diseño'</span>,{'\n'}
+              {'    '}<span className="str">'Aprendizaje continuo'</span>,{'\n'}
               {'  '}],{'\n'}
               {'  '}<span className="prop">remoteReady</span>: <span className="bool">true</span>,{'\n'}
               &#125;

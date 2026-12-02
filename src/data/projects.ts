@@ -209,7 +209,109 @@ export const projectsData: readonly Project[] = [
     accentColor: '#22d3ee',
   },
   {
+    id: 'portfolio-david-cundar',
+    number: '03',
+    title: 'Portafolio Profesional Interactivo 3D',
+    subtitle: 'Sitio web personal bilingüe con escena 3D y pruebas automatizadas',
+    classification: 'Desarrollo web frontend',
+    categories: ['web'],
+    visible: true,
+    status: 'completed',
+    statusLabel: 'Proyecto actual · Listo para producción',
+    summary:
+      'Sitio web personal desarrollado para presentar proyectos, habilidades y trayectoria profesional mediante una experiencia interactiva, bilingüe (ES/EN) y accesible.',
+    technologies: [
+      { name: 'React 19', role: 'Interfaz modular basada en componentes', skillId: 'react' },
+      { name: 'TypeScript', role: 'Tipado estricto en datos, componentes y hooks', skillId: 'typescript' },
+      { name: 'Vite 8', role: 'Bundler con code splitting y carga diferida', skillId: 'vite' },
+      { name: 'Tailwind CSS 4', role: 'Sistema de diseño Deep Space y tokens CSS', skillId: 'tailwind' },
+      { name: 'Motion', role: 'Animaciones fluidas respetando prefers-reduced-motion' },
+      { name: 'Three.js / R3F', role: 'Esfera digital 3D con fallback en Canvas 2D' },
+      { name: 'Vitest', role: 'Pruebas unitarias y de componentes' },
+      { name: 'Playwright', role: 'Pruebas E2E, responsive y auditoría Axe-core' },
+    ],
+    repository: {
+      url: 'https://github.com/juancundar0-bit/david-cundar-portfolio',
+      label: 'juancundar0-bit/david-cundar-portfolio',
+      branch: 'main',
+      account: 'personal',
+      note: 'Desarrollado mediante un proceso incremental por sprints con asistencia de herramientas de IA y supervisión, revisión y decisiones de producto del propietario.',
+    },
+    demo: {
+      url: null,
+      label: 'Despliegue en Vercel pendiente de aprobación',
+    },
+    contribution: {
+      scope: 'individual',
+      personalRole: 'Dirección de producto, contenido, arquitectura y validación',
+      items: [
+        'Definición de identidad visual, contenido profesional real y selección de proyectos públicos.',
+        'Construcción incremental por sprints (1 al 8) con asistencia de herramientas de IA bajo supervisión del propietario.',
+        'Integración de internacionalización ES/EN, escena 3D interactiva con fallback Canvas 2D, filtros, estudios de caso y contacto multicanal.',
+        'Validación mediante pruebas unitarias (Vitest), E2E (Playwright), accesibilidad (Axe-core) y rendimiento (Lighthouse).',
+      ],
+    },
+    evidence: {
+      verifiedSource: true,
+      sourceSummary:
+        'Código fuente del proyecto actual verificado en el repositorio local y validado con TypeScript estricto, ESLint, Vitest y Playwright.',
+      screenshots: [],
+      conceptualNote:
+        'Proyecto activo en el workspace actual; capturas reales disponibles en docs/screenshots/sprint-8/.',
+    },
+    caseStudy: {
+      problem:
+        'Contar con una carta de presentación profesional clara y verificable para reclutadores y clientes freelance internacionales sin exagerar capacidades ni usar plantillas genéricas.',
+      objective:
+        'Crear un portafolio bilingüe (ES/EN), accesible, rápido y visualmente cuidado que centralice proyectos reales, habilidades, formación y canales de contacto directos.',
+      solution:
+        'Aplicación SPA en React 19 y TypeScript estricto con carga diferida de Three.js, fallback automático en Canvas 2D, diseño responsive y formulario de contacto sin backend que prepara correo, WhatsApp o copia al portapapeles.',
+      architecture: {
+        verifiedFromCode: true,
+        summary:
+          'Arquitectura modular por capas: datos tipados (`src/data`), traducciones (`src/i18n`), hooks (`src/hooks`), componentes reutilizables (`src/components`) y secciones (`src/sections`).',
+        layers: [
+          {
+            layer: 'Interfaz y Animación',
+            detail: 'React 19, Tailwind CSS 4 y Motion con soporte para prefers-reduced-motion',
+            modules: ['App.tsx', 'Header.tsx', 'AboutBento.tsx', 'Reveal.tsx'],
+          },
+          {
+            layer: 'Experiencia 3D y Visualización',
+            detail: 'Esfera interactiva en Three.js / R3F con fallback Canvas 2D',
+            modules: ['OrbitalHero.tsx', 'TechConstellation.tsx', 'LayeredDefenseVisual.tsx'],
+          },
+          {
+            layer: 'Calidad y Verificación',
+            detail: 'Suite automatizada de pruebas unitarias, E2E y accesibilidad',
+            modules: ['src/test/*.test.tsx', 'e2e/portfolio.spec.ts'],
+          },
+        ],
+      },
+      implementedFeatures: [
+        'Internacionalización completa ES/EN con persistencia y cambio en vivo.',
+        'Escena 3D interactiva con fallback automático a Canvas 2D para dispositivos sin WebGL.',
+        'Filtros dinámicos de proyectos, habilidades y experiencia con modales accesibles.',
+        'Formulario de contacto sin servidores externos (correo, WhatsApp y portapapeles).',
+        'SEO técnico (Open Graph, Twitter Cards, JSON-LD, sitemap y robots.txt) y cabeceras de seguridad.',
+      ],
+      technicalChallenges: [
+        {
+          challenge: 'Equilibrar una escena 3D interactiva con tiempos de carga rápidos en dispositivos móviles.',
+          resolution:
+            'Code splitting, carga diferida de Three.js bajo demanda y fallback ligero en Canvas 2D.',
+        },
+      ],
+      learnings: [
+        'Importancia de medir rendimiento real con Lighthouse y accesibilidad con Axe-core desde el desarrollo.',
+        'Estructuración limpia de datos desacoplados de la interfaz para facilitar mantenimiento futuro.',
+      ],
+    },
+    accentColor: '#3b82f6',
+  },
+  {
     id: 'medicare',
+    visible: false,
     number: '03',
     title: 'MediCare',
     subtitle: 'Gestión de usuarios y accesos en entorno hospitalario',
@@ -301,6 +403,7 @@ export const projectsData: readonly Project[] = [
   },
   {
     id: 'gamimind',
+    visible: false,
     number: '04',
     title: 'Gamimind',
     subtitle: 'Módulo de gráficas y visualización de datos en proyecto colaborativo',
@@ -389,15 +492,16 @@ export const projectsData: readonly Project[] = [
   },
   {
     id: 'security-audit',
-    number: '05',
-    title: 'Auditoría de Ciberseguridad Web',
-    subtitle: 'Evaluación de seguridad en entorno académico autorizado',
+    visible: true,
+    number: '04',
+    title: 'Prácticas de Ciberseguridad Web',
+    subtitle: 'Análisis de seguridad web en entornos académicos controlados',
     classification: 'Seguridad informática',
     categories: ['security'],
     status: 'documented',
-    statusLabel: 'Laboratorio académico documentado',
+    statusLabel: 'Práctica académica formativa',
     summary:
-      'Proyecto académico de evaluación de seguridad sobre aplicaciones web en entorno autorizado, aplicando análisis de cabeceras HTTP, inspección de tráfico y detección básica de vulnerabilidades.',
+      'Prácticas académicas de análisis de seguridad sobre aplicaciones web en entornos controlados de laboratorio, aplicando revisión de cabeceras HTTP, inspección de tráfico y detección básica de vulnerabilidades.',
     technologies: [
       { name: 'Burp Suite', role: 'Intercepción HTTP/S y análisis de peticiones', skillId: 'burp-suite' },
       { name: 'Nikto', role: 'Escaneo automatizado de configuraciones y rutas', skillId: 'nikto' },
@@ -481,6 +585,7 @@ export const projectsData: readonly Project[] = [
   },
   {
     id: 'efootball-tournaments',
+    visible: false,
     number: '06',
     title: 'Gestor de Torneos eFootball',
     subtitle: 'Organización de grupos y llaves eliminatorias en tiempo real',
@@ -567,6 +672,7 @@ export const projectsData: readonly Project[] = [
   },
   {
     id: 'transit-db',
+    visible: false,
     number: '07',
     title: 'Sistema de Información de Tránsito',
     subtitle: 'Diseño relacional, consultas SQL y gestión en PostgreSQL',
@@ -656,31 +762,37 @@ export const projectsData: readonly Project[] = [
   },
 ]
 
-export const projectCategories: readonly ProjectCategory[] = [
-  { id: 'all', label: 'Todos', count: projectsData.length },
-  {
-    id: 'web',
-    label: 'Desarrollo web',
-    count: projectsData.filter((p) => p.categories.includes('web')).length,
-  },
-  {
-    id: 'mobile',
-    label: 'Aplicaciones móviles',
-    count: projectsData.filter((p) => p.categories.includes('mobile')).length,
-  },
-  {
-    id: 'database',
-    label: 'Bases de datos',
-    count: projectsData.filter((p) => p.categories.includes('database')).length,
-  },
-  {
-    id: 'security',
-    label: 'Ciberseguridad',
-    count: projectsData.filter((p) => p.categories.includes('security')).length,
-  },
-  {
-    id: 'collaborative',
-    label: 'Proyectos colaborativos',
-    count: projectsData.filter((p) => p.categories.includes('collaborative')).length,
-  },
-]
+export const visibleProjectsData: readonly Project[] = projectsData.filter(
+  (project) => project.visible !== false,
+)
+
+export const projectCategories: readonly ProjectCategory[] = (
+  [
+    { id: 'all', label: 'Todos', count: visibleProjectsData.length },
+    {
+      id: 'web',
+      label: 'Desarrollo web',
+      count: visibleProjectsData.filter((p) => p.categories.includes('web')).length,
+    },
+    {
+      id: 'mobile',
+      label: 'Aplicaciones móviles',
+      count: visibleProjectsData.filter((p) => p.categories.includes('mobile')).length,
+    },
+    {
+      id: 'database',
+      label: 'Bases de datos',
+      count: visibleProjectsData.filter((p) => p.categories.includes('database')).length,
+    },
+    {
+      id: 'security',
+      label: 'Ciberseguridad',
+      count: visibleProjectsData.filter((p) => p.categories.includes('security')).length,
+    },
+    {
+      id: 'collaborative',
+      label: 'Proyectos colaborativos',
+      count: visibleProjectsData.filter((p) => p.categories.includes('collaborative')).length,
+    },
+  ] satisfies readonly ProjectCategory[]
+).filter((cat) => cat.id === 'all' || cat.count > 0)

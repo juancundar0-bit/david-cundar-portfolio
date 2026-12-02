@@ -31,10 +31,14 @@
 - [x] `npm audit` ejecutado: 0 vulnerabilidades encontradas
 - [x] `.gitignore` limpio sin `.env`, secretos ni artefactos temporales en `public/`
 
-## 4. Pendientes para Sprint 8 (Post-despliegue)
+## 4. Estado Sprint 8 (Listo para revisión y aprobación final)
 
-- [ ] Aprobación final del propietario sobre los CV PDF y la fotografía profesional (`public/images/foto_profesional.jpg`, actualmente inactiva en `profile.photo: null`)
-- [ ] Publicar repositorio en GitHub y desplegar en Vercel
-- [ ] Completar URL canónica, `og:url`, `robots.txt` (`Sitemap:`) y `sitemap.xml` con el dominio definitivo
-- [ ] Exportar `public/og-image.png` desde `og-image.svg` para máxima compatibilidad con LinkedIn/WhatsApp
-- [ ] Ejecutar pruebas adicionales en Firefox y WebKit si se requiere matriz multi-motor
+- [x] Fotografía profesional optimizada a WebP (`public/images/david-cundar-profile.webp`, 900×900, EXIF limpio) e integrada en `AboutBento`
+- [x] Imagen Open Graph exportada a PNG (`public/og-image.png`, 1200×630) y enlazada en `index.html`
+- [x] Formulario de contacto mejorado con 3 acciones: correo (`mailto:`), WhatsApp (`wa.me`) y copiar al portapapeles
+- [x] Reordenamiento de secciones (`Inicio → Sobre mí → Proyectos → Habilidades → Formación → Experiencia → Ciberseguridad → Contacto`)
+- [x] Visibilidad de proyectos tipada (`visible?: boolean`): 4 visibles, 4 ocultos temporalmente
+- [x] Workflow GitHub Actions configurado en `.github/workflows/ci.yml`
+- [ ] Aprobación final del propietario sobre diseño, fotografía, CV PDFs y proyectos seleccionados
+- [ ] Ejecutar `git push` a `https://github.com/juancundar0-bit/david-cundar-portfolio` y desplegar en Vercel (`davidcundar.vercel.app`)
+- [ ] Completar URL canónica, `og:url`, `robots.txt` (`Sitemap:`) y `sitemap.xml` con el dominio definitivo tras el despliegue

@@ -21,8 +21,15 @@ describe('ContactForm', () => {
       </LanguageProvider>,
     )
 
+    expect(
+      screen.getByRole('button', { name: /Abrir en correo/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /Enviar por WhatsApp/i }),
+    ).toBeInTheDocument()
+
     const copyBtn = screen.getByRole('button', {
-      name: /Copiar mensaje estructurado/i,
+      name: /Copiar mensaje/i,
     })
     await user.click(copyBtn)
 
@@ -47,7 +54,7 @@ describe('ContactForm', () => {
     expect(copiedContent).toContain('Laura Martínez')
     expect(copiedContent).toContain('laura@empresa.com')
     expect(
-      screen.getByRole('button', { name: /Mensaje copiado al portapapeles/i }),
+      screen.getByRole('button', { name: /Mensaje copiado/i }),
     ).toBeInTheDocument()
   })
 })

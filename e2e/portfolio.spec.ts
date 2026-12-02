@@ -7,9 +7,15 @@ const screenshotsDir = path.resolve(
   process.cwd(),
   'docs',
   'screenshots',
-  'sprint-7',
+  'sprint-8',
+)
+const marketingDir = path.resolve(
+  process.cwd(),
+  'docs',
+  'marketing-assets',
 )
 mkdirSync(screenshotsDir, { recursive: true })
+mkdirSync(marketingDir, { recursive: true })
 
 test.describe('Portfolio E2E, Accessibility & Responsive Verification', () => {
   test('renders verified profile data, seventh semester, email, WhatsApp and hides LinkedIn', async ({
@@ -50,12 +56,79 @@ test.describe('Portfolio E2E, Accessibility & Responsive Verification', () => {
     await page.screenshot({
       path: path.join(screenshotsDir, '01-hero-desktop-es.png'),
     })
+    await page.screenshot({
+      path: path.join(marketingDir, 'portfolio-hero.png'),
+    })
 
-    // Screenshot 02: Contact section ES
-    await page.locator('#contact').scrollIntoViewIfNeeded()
+    // About section with profile photo
+    await page.locator('#about').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(450)
+    const profileImg = page.locator('#about img[src="/images/david-cundar-profile.webp"]')
+    await expect(profileImg).toBeVisible()
+    const naturalWidth = await profileImg.evaluate((img: HTMLImageElement) => img.naturalWidth)
+    expect(naturalWidth).toBeGreaterThan(0)
+    await page.screenshot({
+      path: path.join(screenshotsDir, '02-about-photo-es.png'),
+    })
+    await page.screenshot({
+      path: path.join(marketingDir, 'portfolio-about.png'),
+    })
+
+    // Projects section: verify 4 visible projects & no excluded projects
+    const projectsLocator = page.locator('#projects')
+    await projectsLocator.scrollIntoViewIfNeeded()
+    await page.waitForTimeout(450)
+    const projectsText = await projectsLocator.innerText()
+    expect(projectsText).toContain('ICFES Prep')
+    expect(projectsText).toContain('Portafolio Profesional Interactivo 3D')
+    expect(projectsText).not.toMatch(/MediCare|Gamimind|eFootball|Tránsito/i)
+    await page.screenshot({
+      path: path.join(screenshotsDir, '03-projects-es.png'),
+    })
+    await page.screenshot({
+      path: path.join(marketingDir, 'portfolio-projects.png'),
+    })
+
+    // Skills & Constellation
+    await page.locator('#skills').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(450)
+    await page.screenshot({
+      path: path.join(screenshotsDir, '05-skills-es.png'),
+    })
+    const constellation = page.locator('.constellation-panel')
+    if (await constellation.count()) {
+      await constellation.scrollIntoViewIfNeeded()
+      await page.waitForTimeout(350)
+      await page.screenshot({
+        path: path.join(screenshotsDir, '06-constellation-es.png'),
+      })
+    }
+
+    // Experience & Cybersecurity
+    await page.locator('#experience').scrollIntoViewIfNeeded()
     await page.waitForTimeout(400)
     await page.screenshot({
-      path: path.join(screenshotsDir, '02-contact-es.png'),
+      path: path.join(screenshotsDir, '07-experience-es.png'),
+    })
+    await page.locator('#cybersecurity').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(400)
+    await page.screenshot({
+      path: path.join(screenshotsDir, '08-cybersecurity-es.png'),
+    })
+
+    // Contact section ES
+    await page.locator('#contact').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(450)
+    await page.screenshot({
+      path: path.join(screenshotsDir, '09-contact-es.png'),
+    })
+
+    // Full page ES
+    await page.locator('#inicio').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(300)
+    await page.screenshot({
+      path: path.join(screenshotsDir, '12-full-page-es.png'),
+      fullPage: true,
     })
 
     // Switch to English and verify persistence + WhatsApp EN URL
@@ -64,7 +137,7 @@ test.describe('Portfolio E2E, Accessibility & Responsive Verification', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 
     const bodyTextEn = await page.locator('body').innerText()
-    expect(bodyTextEn).toContain('Seventh-semester Systems Engineering')
+    expect(bodyTextEn).toMatch(/seventh-semester Systems Engineering/i)
 
     const whatsappEn = page
       .locator('#contact a[href^="https://wa.me/573187829660"]')
@@ -72,16 +145,9 @@ test.describe('Portfolio E2E, Accessibility & Responsive Verification', () => {
     const hrefEn = await whatsappEn.getAttribute('href')
     expect(hrefEn).toContain('Hi%20David')
 
-    // Screenshot 03: Hero Desktop EN
+    // Screenshot 10: Hero Desktop EN
     await page.screenshot({
-      path: path.join(screenshotsDir, '03-hero-en.png'),
-    })
-
-    // Screenshot 04: Footer EN
-    await page.locator('footer').scrollIntoViewIfNeeded()
-    await page.waitForTimeout(300)
-    await page.screenshot({
-      path: path.join(screenshotsDir, '04-footer-en.png'),
+      path: path.join(screenshotsDir, '10-hero-en.png'),
     })
 
     // Reload and verify language persisted in localStorage
@@ -120,7 +186,10 @@ test.describe('Portfolio E2E, Accessibility & Responsive Verification', () => {
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
     await page.screenshot({
-      path: path.join(screenshotsDir, '07-case-study-modal.png'),
+      path: path.join(screenshotsDir, '04-case-study-modal.png'),
+    })
+    await page.screenshot({
+      path: path.join(marketingDir, 'portfolio-case-study.png'),
     })
 
     await page.keyboard.press('Escape')
@@ -172,9 +241,9 @@ test.describe('Portfolio E2E, Accessibility & Responsive Verification', () => {
         })
         expect(overflow, `Overflow at ${width}px (${lang})`).toBe(false)
 
-        if (width === 375) {
+        if (width === 375 && lang === 'es') {
           await page.screenshot({
-            path: path.join(screenshotsDir, `05-mobile-375-${lang}.png`),
+            path: path.join(screenshotsDir, '11-hero-mobile-375.png'),
           })
         }
       }
