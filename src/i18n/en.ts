@@ -157,7 +157,6 @@ export const en: TranslationDictionary = {
       learning: 'Learning',
     },
     inspectProject: 'Inspect project',
-    transferableTitle: 'Prior work experience (non-tech)',
     targetRolesTitle: 'Target roles (remote)',
   },
   cybersecurity: {

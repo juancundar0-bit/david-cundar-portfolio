@@ -1,10 +1,7 @@
-import { Briefcase, Compass, Sparkles } from 'lucide-react'
+import { Compass } from 'lucide-react'
 import { Reveal } from '../components/animations/Reveal'
 import { ExperienceTimeline } from '../components/experience/ExperienceTimeline'
-import {
-  targetRoles,
-  transferableWorkExperience,
-} from '../data/experience'
+import { targetRoles } from '../data/experience'
 import { useTranslation } from '../i18n'
 
 interface ExperienceProps {
@@ -44,51 +41,9 @@ export function Experience({ onInspectProject }: ExperienceProps) {
         <ExperienceTimeline onInspectProject={onInspectProject} />
       </Reveal>
 
-      {/* Bloque separado: Experiencia laboral no tecnológica y habilidades transferibles */}
+      {/* Roles objetivo remotos (claramente identificados como metas profesionales) */}
       <Reveal delay={0.18}>
         <div className="exp-secondary-grid">
-          <aside
-            className="transferable-work-card"
-            aria-labelledby="transferable-work-title"
-          >
-            <div className="transferable-header">
-              <div className="transferable-icon" aria-hidden="true">
-                <Briefcase size={18} />
-              </div>
-              <div>
-                <span className="transferable-disclaimer">
-                  {transferableWorkExperience.disclaimer}
-                </span>
-                <h3
-                  id="transferable-work-title"
-                  className="transferable-title"
-                >
-                  {transferableWorkExperience.role} ·{' '}
-                  <span>{transferableWorkExperience.workplace}</span>
-                </h3>
-              </div>
-            </div>
-
-            <p className="transferable-summary">
-              {transferableWorkExperience.summary}
-            </p>
-
-            <ul
-              className="transferable-skills-list"
-              aria-label="Habilidades transferibles"
-            >
-              {transferableWorkExperience.transferableSkills.map((skill) => (
-                <li key={skill}>{skill}</li>
-              ))}
-            </ul>
-
-            <p className="transferable-connection">
-              <Sparkles size={14} aria-hidden="true" />
-              <span>{transferableWorkExperience.techConnection}</span>
-            </p>
-          </aside>
-
-          {/* Roles objetivo remotos (claramente identificados como metas profesionales) */}
           <aside
             className="target-roles-card"
             aria-labelledby="target-roles-title"

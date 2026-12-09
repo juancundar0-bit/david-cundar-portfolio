@@ -266,15 +266,6 @@ export interface ExperienceItem {
   readonly iconName: string
 }
 
-export interface TransferableWorkExperience {
-  readonly role: string
-  readonly workplace: string
-  readonly disclaimer: string
-  readonly summary: string
-  readonly transferableSkills: readonly string[]
-  readonly techConnection: string
-}
-
 export interface TargetRole {
   readonly title: string
   readonly focus: string

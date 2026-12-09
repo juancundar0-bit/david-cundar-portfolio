@@ -2,7 +2,6 @@ import type {
   ExperienceCategory,
   ExperienceItem,
   TargetRole,
-  TransferableWorkExperience,
 } from '../types'
 
 export const experienceItems: readonly ExperienceItem[] = [
@@ -134,26 +133,6 @@ export const experienceCategories: readonly ExperienceCategory[] = [
     count: experienceItems.filter((i) => i.category === 'learning').length,
   },
 ]
-
-export const transferableWorkExperience: TransferableWorkExperience = {
-  role: 'Barbero',
-  workplace: 'Estilo Alfa',
-  disclaimer: 'Experiencia laboral no tecnológica · Habilidades transferibles',
-  summary:
-    'Desempeño laboral paralelo a mis estudios universitarios, enfocado en el servicio directo al cliente, el cumplimiento de horarios y la precisión en el trabajo diario.',
-  transferableSkills: [
-    'Atención al cliente',
-    'Comunicación interpersonal',
-    'Responsabilidad',
-    'Gestión del tiempo',
-    'Adaptación a diferentes necesidades',
-    'Resolución de problemas',
-    'Autonomía',
-    'Atención al detalle',
-  ],
-  techConnection:
-    'El trato cotidiano con personas y la observación directa de la operación diaria en un negocio de servicios fortalecen mi interés por diseñar software claro, útil y adaptado a las necesidades reales de pequeños negocios.',
-}
 
 export const targetRoles: readonly TargetRole[] = [
   { title: 'Desarrollador de Software Junior', focus: 'Construcción de aplicaciones limpias y mantenibles' },

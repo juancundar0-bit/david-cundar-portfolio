@@ -143,7 +143,6 @@ export interface TranslationDictionary {
       readonly learning: string
     }
     readonly inspectProject: string
-    readonly transferableTitle: string
     readonly targetRolesTitle: string
   }
   readonly cybersecurity: {
