@@ -5,107 +5,132 @@ export const projectsData: readonly Project[] = [
     id: 'icfes-prep',
     number: '01',
     title: 'ICFES Prep',
-    subtitle: 'Aplicación móvil de preparación para pruebas Saber 11',
-    classification: 'Aplicaciones móviles y educación',
-    categories: ['mobile', 'database'],
+    subtitle: 'Plataforma multiplataforma (Web, Android e iOS) de preparación para pruebas Saber 11',
+    classification: 'Aplicaciones web y móviles · Educación',
+    categories: ['mobile', 'web', 'database', 'security'],
     featured: true,
     status: 'completed',
-    statusLabel: 'Repositorio público verificado',
+    statusLabel: 'Demo web en vivo · Repo verificado',
     summary:
-      'Aplicación móvil multiplataforma desarrollada con React Native, Expo y Supabase para la preparación académica de las pruebas ICFES, integrando autenticación, simulacros completos, práctica por materia, caché local de preguntas y seguimiento de progreso.',
+      'Plataforma multiplataforma (Web, Android e iOS) desarrollada con React Native, Expo SDK 54, React Native Web y Supabase para la preparación académica de las pruebas Saber 11, con calificación ejecutada en servidor mediante funciones RPC de PostgreSQL, migraciones SQL versionadas (001–005) y despliegue web en Cloudflare Pages.',
     technologies: [
-      { name: 'React Native', role: 'Interfaz móvil nativa (0.81)', skillId: 'react-native' },
-      { name: 'Expo', role: 'SDK ~54, notificaciones y build EAS', skillId: 'expo' },
-      { name: 'JavaScript', role: 'Lógica de aplicación y pantallas (ES6+)', skillId: 'javascript' },
-      { name: 'Supabase', role: 'Autenticación y persistencia en la nube', skillId: 'supabase' },
-      { name: 'AsyncStorage', role: 'Caché local y persistencia offline' },
-      { name: 'React Navigation', role: 'Navegación por pestañas y stack' },
+      { name: 'React Native & Expo 54', role: 'Base multiplataforma Web, Android e iOS', skillId: 'react-native' },
+      { name: 'React Native Web', role: 'Despliegue web en Cloudflare Pages', skillId: 'react' },
+      { name: 'JavaScript', role: 'Lógica de aplicación y motores de evaluación (ES6+)', skillId: 'javascript' },
+      { name: 'Supabase', role: 'Autenticación, Storage y PostgreSQL', skillId: 'supabase' },
+      { name: 'PostgreSQL RPC', role: 'Calificación en servidor (SECURITY DEFINER, FOR UPDATE)', skillId: 'postgresql' },
+      { name: 'Playwright & Python', role: '18 pruebas de seguridad y E2E en Chrome/Edge' },
     ],
     repository: {
       url: 'https://github.com/ccdavid2004/icfes-',
       label: 'ccdavid2004/icfes-',
       branch: 'main',
       account: 'academic',
-      note: 'Versión principal consolidada. El repositorio pre-icfes en la misma cuenta corresponde a una iteración previa descartada.',
+      note: 'Versión principal consolidada con migraciones 001–005, corrección de fuentes web y pruebas automatizadas. Video demo: /media/icfes/icfes-demo-horizontal-1080p.mp4.',
     },
     demo: {
-      url: null,
-      label: 'Sin demo pública desplegada',
+      url: 'https://icfes-6id.pages.dev/',
+      label: 'Demo web en vivo (Cloudflare Pages)',
     },
     contribution: {
       scope: 'individual',
-      personalRole: 'Desarrollo móvil completo e integración con Supabase',
+      personalRole: 'Desarrollo full-stack multiplataforma, migraciones SQL e integración RPC segura',
       items: [
-        'Implementación de flujos de autenticación (registro, inicio de sesión, recuperación y restablecimiento de contraseña).',
-        'Construcción del motor de simulacros completos y motor de práctica por materia.',
-        'Desarrollo de caché instantáneo de preguntas con AsyncStorage para agilizar la carga.',
-        'Creación de pantalla de resultados en escala 0–500, vista de progreso, rachas y tema visual.',
+        'Implementación de flujos de autenticación (registro, inicio de sesión, recuperación y restablecimiento de contraseña) y persistencia de sesión en Web y móvil.',
+        'Construcción de los motores de simulacro (Fácil 30, Medio 60 e ICFES 11 de 254 preguntas) y práctica por las 5 materias.',
+        'Migración de la calificación al servidor mediante funciones RPC de PostgreSQL (iniciar_intento_evaluacion, verificar_respuesta_practica y finalizar_intento_evaluacion) sin exponer respuestas correctas al cliente.',
+        'Habilitación de versión web con Cloudflare Pages, ajuste de fuentes vector-icons y 18 pruebas de seguridad más E2E en Chrome y Edge.',
       ],
     },
     evidence: {
       verifiedSource: true,
       sourceSummary:
-        'Código fuente verificado directamente en ccdavid2004/icfes- (ramas main, app_completada, inicio-sesion, pantallas).',
-      screenshots: [],
+        'Código fuente, migraciones SQL (001–005), pruebas automatizadas y capturas reales verificados en ccdavid2004/icfes-.',
+      screenshots: [
+        {
+          src: '/media/icfes/portada-icfes-1600x900.png',
+          alt: 'Portada de ICFES Prep',
+          caption: 'Presentación general de la plataforma ICFES Prep',
+        },
+        {
+          src: '/media/icfes/arquitectura-icfes.png',
+          alt: 'Diagrama de arquitectura de ICFES Prep',
+          caption: 'Arquitectura cliente multiplataforma y calificación server-side en PostgreSQL',
+        },
+        {
+          src: '/media/icfes/04-pantalla-principal.png',
+          alt: 'Dashboard principal de ICFES Prep',
+          caption: 'Dashboard del estudiante con puntaje meta y áreas de estudio',
+        },
+        {
+          src: '/media/icfes/07-pregunta-simulacro.png',
+          alt: 'Motor de evaluación de ICFES Prep',
+          caption: 'Vista de evaluación cronometrada con opciones y navegación',
+        },
+      ],
       conceptualNote:
-        'Representación conceptual de la arquitectura móvil basada en las pantallas verificadas del repositorio (sin capturas de dispositivo aún).',
+        'Capturas reales del entorno de demostración y diagrama de arquitectura verificados en ccdavid2004/icfes-.',
     },
     caseStudy: {
       problem:
-        'Estudiantes que se preparan para las pruebas Saber 11 (ICFES) requieren una herramienta móvil accesible para practicar simulacros cronometrados, repasar por área y consultar resultados sin depender exclusivamente de plataformas de escritorio.',
+        'Estudiantes que se preparan para las pruebas Saber 11 (ICFES) requieren una herramienta accesible en web y móvil para practicar simulacros cronometrados, repasar por área y consultar resultados sin depender de calificación manipulable en el cliente.',
       objective:
-        'Construir una aplicación móvil funcional con autenticación segura, motores de evaluación por materia y simulacro completo, persistencia local de preguntas y seguimiento visual de avance.',
+        'Construir una plataforma multiplataforma funcional con autenticación segura, motores de evaluación por materia y simulacro completo, calificación en servidor con PostgreSQL y seguimiento visual de avance.',
       solution:
-        'Se estructuró una aplicación en React Native con Expo y React Navigation, conectada a Supabase para autenticación y datos remotos, complementada con un servicio de caché local (`cachePreguntas.js` sobre AsyncStorage) y notificaciones locales.',
+        'Se consolidó una aplicación en React Native, Expo SDK 54 y React Native Web desplegada en Cloudflare Pages, respaldada por Supabase Auth y funciones RPC SECURITY DEFINER en PostgreSQL para asignar intentos y calificar en servidor.',
       architecture: {
         verifiedFromCode: true,
         summary:
-          'Arquitectura modular verificada en `src/` separada en navegación, pantallas, componentes reutilizables, contextos de tema y servicios de datos.',
+          'Arquitectura modular verificada en `src/` y `supabase/migrations/` (001–005) con calificación server-side y pruebas automatizadas.',
         layers: [
           {
-            layer: 'Navegación y Contexto',
-            detail: 'Gestión de rutas Stack/Bottom-Tabs y estado global de apariencia',
-            modules: ['NavegacionPrincipal.js', 'ThemeContext.js'],
+            layer: 'Navegación, Tema y Auth',
+            detail: 'Rutas Stack/Bottom-Tabs, persistencia de sesión y enlace profundo de recuperación',
+            modules: ['App.js', 'NavegacionPrincipal.js', 'ThemeContext.js'],
           },
           {
-            layer: 'Pantallas y Motores',
-            detail: 'Flujos de auth, onboarding, simulacros, práctica por materia y resultados',
+            layer: 'Motores de Evaluación',
+            detail: 'Simulacros (30, 60 y 254 ítems), prácticas por 5 materias, zoom web/nativo y resultados',
             modules: [
-              'InicioSesion.js / Registro.js',
               'MotorSimulacro.js / MotorMateria.js',
-              'PantallaResultados.js / PantallaProgreso.js / PantallaRacha.js',
+              'ImagenZoom.js / BotonesOpciones.js',
+              'PantallaResultados.js / PantallaProgreso.js',
             ],
           },
           {
-            layer: 'Servicios y Persistencia',
-            detail: 'Cliente Supabase, caché instantáneo en dispositivo y notificaciones locales',
-            modules: ['supabase.js', 'cachePreguntas.js', 'ServicioNotificaciones.js'],
+            layer: 'RPCs PostgreSQL y Seguridad',
+            detail: 'Asignación y calificación en servidor con bloqueo FOR UPDATE, migraciones 001–005 y suites QA',
+            modules: ['cachePreguntas.js', 'supabase/migrations/001..005', 'tests/security-suite.py'],
           },
         ],
       },
       implementedFeatures: [
-        'Registro, inicio de sesión, recuperación y restablecimiento de contraseña con Supabase.',
-        'Onboarding inicial y navegación móvil con pestañas inferiores y pila de pantallas.',
-        'Motor de simulacros completos (`MotorSimulacro.js`) y motor por materia (`MotorMateria.js`).',
-        'Sistema de caché local de preguntas (`cachePreguntas.js`) con AsyncStorage.',
-        'Pantalla de resultados en escala 0–500, progreso académico, rachas y notificaciones locales.',
+        'Demo web publicada en Cloudflare Pages (https://icfes-6id.pages.dev/) con soporte responsive.',
+        'Calificación en servidor mediante RPCs (iniciar_intento_evaluacion, verificar_respuesta_practica, finalizar_intento_evaluacion).',
+        'Simulacros cronometrados (Fácil 30, Medio 60 e ICFES 11 de 254 preguntas) y prácticas en las 5 materias.',
+        'Suite de 18 pruebas de seguridad PostgreSQL/PostgREST y pruebas E2E automatizadas en Chrome y Edge.',
+        'Video demostrativo disponible en /media/icfes/icfes-demo-horizontal-1080p.mp4.',
+      ],
+      pendingOrUnverified: [
+        'La migración final 002 (revocación definitiva de lectura directa en preguntas e inserción directa en resultados) fue validada en entorno aislado y permanece pendiente de autorización/aplicación final en producción.',
+        'La validación física en dispositivos Android/iOS nativos permanece pendiente tras priorizar la estabilización web.',
       ],
       technicalChallenges: [
         {
-          challenge: 'Latencia al consultar bancos de preguntas repetidamente desde red.',
+          challenge: 'Evitar la exposición de respuestas correctas y manipulación de puntajes desde el cliente.',
           resolution:
-            'Implementación de una capa de caché instantáneo (`cachePreguntas.js`) apoyada en AsyncStorage para acelerar la apertura de simulacros.',
+            'Implementación de arquitectura de intentos en PostgreSQL (migraciones 003–005) con RPCs SECURITY DEFINER, bloqueo FOR UPDATE y validación de usuario autenticado.',
         },
         {
-          challenge: 'Consolidación de prototipos previos y separación de flujos móviles.',
+          challenge: 'Compatibilidad de fuentes vectoriales, imágenes zoom y persistencia de sesión en React Native Web.',
           resolution:
-            'Migración desde la iteración inicial (`pre-icfes`) hacia una estructura unificada por pantallas, componentes y servicios en `icfes-`.',
+            'Script de exportación web (`fix-web-fonts.mjs`), renderizado web seguro en `ImagenZoom.js` y corrección de condición de carrera en `onAuthStateChange` y `ThemeContext.js`.',
         },
       ],
       learnings: [
-        'Estructuración de aplicaciones móviles reales con Expo SDK 54 y React Navigation 7.',
-        'Integración de autenticación y persistencia en la nube con Supabase en entornos móviles.',
-        'Separación de responsabilidades entre vistas, componentes visuales y servicios de caché.',
+        'Diseño de evaluación segura en PostgreSQL con funciones RPC e integridad transaccional.',
+        'Unificación de código React Native / Expo para despliegue web en Cloudflare Pages con pruebas Playwright.',
+        'Gestión controlada de migraciones aditivas y respaldos cifrados antes de endurecer producción.',
       ],
     },
     accentColor: '#3b82f6',
@@ -113,21 +138,21 @@ export const projectsData: readonly Project[] = [
   {
     id: 'aplicacion-web-estetica',
     number: '02',
-    title: 'Plataforma Administrativa — Centro de Estética',
-    subtitle: 'Sistema web de gestión operativa, agenda, caja y facturación',
-    classification: 'Desarrollo web · Solución empresarial',
-    categories: ['web', 'database'],
+    title: 'Vanessa Spa Admin — Centro de Estética',
+    subtitle: 'Sistema web de gestión operativa, agenda, caja, facturación y seguridad RLS',
+    classification: 'Desarrollo web · Solución empresarial y seguridad',
+    categories: ['web', 'database', 'security'],
     secondaryFeatured: true,
     status: 'completed',
-    statusLabel: 'Repositorio público verificado',
+    statusLabel: 'RLS en producción · Repo verificado',
     summary:
-      'Aplicación web administrativa desarrollada con React 19, Vite, Tailwind CSS y Supabase, estructurada por módulos de dominio para gestionar agenda, clientes, servicios, caja, facturación, trabajadores y reportes.',
+      'Aplicación web administrativa desarrollada con React 19, Vite, Tailwind CSS y Supabase, estructurada por módulos de dominio para gestionar agenda, clientes, servicios, caja, facturación y talento humano, con Row Level Security (10 tablas y 32 políticas) aplicado en producción.',
     technologies: [
       { name: 'React 19', role: 'Interfaz SPA modular con Router v7', skillId: 'react' },
       { name: 'Vite 8', role: 'Empaquetado y entorno de desarrollo rápido', skillId: 'vite' },
       { name: 'Tailwind CSS 4', role: 'Estilizado utilitario y diseño responsivo', skillId: 'tailwind' },
-      { name: 'Supabase', role: 'Autenticación, base de datos y servicios', skillId: 'supabase' },
-      { name: 'JavaScript', role: 'Lógica modular por dominios', skillId: 'javascript' },
+      { name: 'Supabase & RLS', role: '10 tablas protegidas y 32 políticas de seguridad', skillId: 'supabase' },
+      { name: 'PostgreSQL RPC', role: 'Caja transaccional y resumen financiero protegido', skillId: 'postgresql' },
       { name: 'FullCalendar & Recharts', role: 'Agenda interactiva y gráficos analíticos' },
     ],
     repository: {
@@ -135,7 +160,7 @@ export const projectsData: readonly Project[] = [
       label: 'juancundar0-bit/aplicacion-web-estetica',
       branch: 'main',
       account: 'personal',
-      note: 'Incluye rama feature/modulo-trabajadores y arquitectura modular en src/modulos/.',
+      note: 'Incluye migración 009_habilitar_rls_y_politicas.sql (10 tablas, 32 políticas) y video demo en /media/estetica/estetica-demo-1080p.mp4.',
     },
     demo: {
       url: null,
@@ -154,27 +179,48 @@ export const projectsData: readonly Project[] = [
     evidence: {
       verifiedSource: true,
       sourceSummary:
-        'Código y estructura modular verificados en juancundar0-bit/aplicacion-web-estetica (src/modulos/ y package.json).',
-      screenshots: [],
+        'Código, migración SQL 009 (10 tablas, 32 políticas) y capturas reales verificados en juancundar0-bit/aplicacion-web-estetica.',
+      screenshots: [
+        {
+          src: '/media/estetica/portada-estetica-1600x900.png',
+          alt: 'Portada de Vanessa Spa Admin',
+          caption: 'Presentación de la plataforma administrativa Vanessa Spa',
+        },
+        {
+          src: '/media/estetica/02-dashboard-desktop.png',
+          alt: 'Dashboard operativo de Vanessa Spa Admin',
+          caption: 'Dashboard con indicadores diarios y citas próximas',
+        },
+        {
+          src: '/media/estetica/03-agenda-desktop.png',
+          alt: 'Agenda interactiva de citas',
+          caption: 'Calendario de citas con múltiples servicios y trabajadores',
+        },
+        {
+          src: '/media/estetica/08-facturacion-desktop.png',
+          alt: 'Módulo de facturación y comprobantes',
+          caption: 'Facturación y generación de comprobantes PDF/PNG',
+        },
+      ],
       conceptualNote:
-        'Representación conceptual de plataforma administrativa web basada en los módulos verificados del repositorio.',
+        'Capturas reales tomadas en entorno aislado con datos ficticios de demostración.',
     },
     caseStudy: {
       problem:
-        'La gestión manual de citas, caja diaria, clientes, personal y comprobantes en un centro de estética genera desorden operativo y dificulta el seguimiento administrativo.',
+        'La gestión manual de citas, caja diaria, clientes, personal y comprobantes en un centro de estética genera desorden operativo y riesgos de acceso indebido si la base de datos no aplica privilegios mínimos.',
       objective:
-        'Desarrollar una aplicación web modular que centralice agendamiento, control de caja, facturación, historial de clientes y gestión de trabajadores.',
+        'Desarrollar una aplicación web modular que centralice agendamiento, control de caja, facturación, historial de clientes y gestión de trabajadores bajo políticas estrictas de Row Level Security.',
       solution:
-        'Se construyó una SPA con React 19, Vite 8 y Tailwind CSS 4 respaldada por Supabase, organizada en 8 módulos de dominio bajo src/modulos/ con rutas protegidas, calendario FullCalendar y exportación documental.',
+        'Se construyó una SPA con React 19, Vite 8 y Tailwind CSS 4 respaldada por Supabase, organizada en 8 módulos bajo src/modulos/ y endurecida en PostgreSQL mediante 009_habilitar_rls_y_politicas.sql (10 tablas protegidas, 32 políticas y RPCs administrativas).',
       architecture: {
         verifiedFromCode: true,
         summary:
-          'Arquitectura modular por dominios verificada en `src/modulos/`, `src/supabase/` y `src/rutas/`.',
+          'Arquitectura modular por dominios verificada en `src/modulos/`, `src/supabase/` y `documentacion/sql/009_habilitar_rls_y_politicas.sql`.',
         layers: [
           {
-            layer: 'Seguridad y Rutas',
-            detail: 'Contexto de autenticación, rutas protegidas y manejo de errores',
-            modules: ['ContextoAutenticacion.jsx', 'RutaProtegida.jsx', 'ErrorBoundary.jsx'],
+            layer: 'Seguridad, RLS y Rutas',
+            detail: '10 tablas con RLS habilitado, 32 políticas y validación administrativa en RPC/vista financiera',
+            modules: ['009_habilitar_rls_y_politicas.sql', 'ContextoAutenticacion.jsx', 'RutaProtegida.jsx'],
           },
           {
             layer: 'Módulos Operativos',
@@ -189,21 +235,26 @@ export const projectsData: readonly Project[] = [
         ],
       },
       implementedFeatures: [
-        'Módulos de autenticación, recuperación de contraseña y protección de rutas.',
-        'Agendamiento con CalendarioPrincipal, ModalCita y gestión de servicios.',
-        'Módulo de caja (VistaAbrirCaja, VistaCajaAbierta, ModalCobrarCita) y facturación (ComprobanteProfesional).',
-        'Gestión de clientes con exportación Excel (`excelServicio.js`) y módulo de trabajadores.',
+        'Endurecimiento PostgreSQL en producción con RLS en 10 de 10 tablas, 32 políticas y bloqueo anónimo.',
+        'Agendamiento con FullCalendar, programa de fidelización y gestión de servicios/trabajadores.',
+        'Módulo de caja transaccional vía RPC y facturación con comprobantes PDF/PNG e impresión.',
+        'Gestión de clientes con exportación Excel (`excelServicio.js`) y video demo en /media/estetica/estetica-demo-1080p.mp4.',
       ],
       technicalChallenges: [
         {
+          challenge: 'Asegurar tablas públicas, funciones RPC y vistas financieras sin interrumpir la operación del panel administrativo.',
+          resolution:
+            'Respaldo cifrado previo, prueba en PostgreSQL aislado y aplicación transaccional de 009_habilitar_rls_y_politicas.sql con verificación de administrador único.',
+        },
+        {
           challenge: 'Integrar múltiples librerías de calendario, gráficas y exportación manteniendo orden en el código.',
           resolution:
-            'Configuración de linting estricto con oxlint y organización modular por vistas y documentación técnica (`plan.md`, `documentacion/`).',
+            'Configuración de linting estricto con oxlint y organización modular por vistas y documentación técnica.',
         },
       ],
       learnings: [
-        'Integración práctica de React 19 con Vite 8 y Tailwind CSS 4 en proyectos reales.',
-        'Manejo de librerías complejas de calendario y generación de documentos en navegador.',
+        'Implementación y validación real de Row Level Security (10 tablas, 32 políticas) en Supabase/PostgreSQL.',
+        'Integración práctica de React 19 con Vite 8, Tailwind CSS 4, FullCalendar y generación documental.',
       ],
     },
     accentColor: '#22d3ee',

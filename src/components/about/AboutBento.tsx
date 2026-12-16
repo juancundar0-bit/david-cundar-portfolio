@@ -63,7 +63,7 @@ export function AboutBento() {
               }
               width={profile.photo.width}
               height={profile.photo.height}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               className="identity-real-photo"
             />

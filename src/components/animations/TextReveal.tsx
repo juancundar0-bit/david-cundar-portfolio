@@ -25,25 +25,22 @@ export function TextReveal({
   }
 
   return (
-    <span className={className}>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">
-        {text.split('').map((char, i) => (
-          <m.span
-            key={`${char}-${i}`}
-            style={{ display: 'inline-block' }}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.32,
-              delay: delay + i * stagger,
-              ease: [0.25, 0.46, 0.45, 0.94],
-            }}
-          >
-            {char === ' ' ? '\u00A0' : char}
-          </m.span>
-        ))}
-      </span>
+    <span className={className} aria-hidden="true">
+      {text.split('').map((char, i) => (
+        <m.span
+          key={`${char}-${i}`}
+          style={{ display: 'inline-block' }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.32,
+            delay: delay + i * stagger,
+            ease: [0.25, 0.46, 0.45, 0.94],
+          }}
+        >
+          {char === ' ' ? '\u00A0' : char}
+        </m.span>
+      ))}
     </span>
   )
 }

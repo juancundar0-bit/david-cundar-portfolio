@@ -37,7 +37,7 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <h1 id="hero-name">
+          <h1 id="hero-name" aria-label={`${profile.givenName} ${profile.surname}`}>
             <TextReveal text={profile.givenName} delay={0.15} />{' '}
             <span>
               <TextReveal text={profile.surname} delay={0.35} />
