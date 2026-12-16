@@ -7,7 +7,7 @@
     <style>
       @page {
         size: letter;
-        margin: 12mm 14mm;
+        margin: 10mm 13mm;
       }
       * {
         box-sizing: border-box;
@@ -16,37 +16,37 @@
       }
       body {
         font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-        font-size: 9.5pt;
-        line-height: 1.42;
+        font-size: 9pt;
+        line-height: 1.36;
         color: #111827;
         background: #ffffff;
-        max-width: 800px;
+        max-width: 780px;
         margin: 0 auto;
-        padding: 18px 22px;
+        padding: 14px 18px;
       }
       header {
         border-bottom: 2px solid #1e293b;
-        padding-bottom: 10px;
-        margin-bottom: 12px;
+        padding-bottom: 8px;
+        margin-bottom: 9px;
       }
       h1 {
-        font-size: 18pt;
+        font-size: 16.5pt;
         font-weight: 700;
         color: #0f172a;
         letter-spacing: -0.3px;
       }
       .subtitle {
-        font-size: 10.5pt;
+        font-size: 10pt;
         font-weight: 600;
-        color: #3b82f6;
+        color: #1d4ed8;
         margin-top: 2px;
       }
       .contact-line {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px 14px;
-        margin-top: 6px;
-        font-size: 8.8pt;
+        gap: 4px 10px;
+        margin-top: 5px;
+        font-size: 8.4pt;
         color: #334155;
       }
       .contact-line a {
@@ -54,23 +54,23 @@
         text-decoration: none;
       }
       section {
-        margin-bottom: 11px;
+        margin-bottom: 8px;
       }
       h2 {
-        font-size: 10pt;
+        font-size: 9.4pt;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.6px;
         color: #0f172a;
         border-bottom: 1px solid #cbd5e1;
         padding-bottom: 2px;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
       }
       p {
         color: #1f2937;
       }
       .item {
-        margin-bottom: 7px;
+        margin-bottom: 6px;
       }
       .item-head {
         display: flex;
@@ -80,58 +80,46 @@
       }
       .item-title {
         font-weight: 700;
-        font-size: 9.5pt;
+        font-size: 9pt;
         color: #0f172a;
       }
       .item-meta {
-        font-size: 8.5pt;
+        font-size: 8.2pt;
         color: #475569;
         white-space: nowrap;
       }
+      .item-meta a {
+        color: #1e40af;
+        text-decoration: none;
+      }
       .item-sub {
-        font-size: 8.7pt;
+        font-size: 8.3pt;
         color: #334155;
         font-style: italic;
         margin-bottom: 2px;
       }
       ul {
-        margin-left: 16px;
+        margin-left: 15px;
         margin-top: 2px;
       }
       li {
-        margin-bottom: 2px;
+        margin-bottom: 1.5px;
         color: #1f2937;
       }
       .skills-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 3px;
+        gap: 2px;
       }
       .skill-row {
-        font-size: 9pt;
+        font-size: 8.7pt;
       }
       .skill-row strong {
         color: #0f172a;
       }
-      .two-col {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-      }
-      .draft-note {
-        margin-top: 10px;
-        padding-top: 6px;
-        border-top: 1px dashed #cbd5e1;
-        font-size: 7.8pt;
-        color: #64748b;
-        text-align: center;
-      }
       @media print {
         body {
           padding: 0;
-        }
-        .draft-note {
-          display: none;
         }
       }
     </style>
@@ -140,7 +128,7 @@
     <header>
       <h1>Juan David Cundar Cundar (David Cundar)</h1>
       <div class="subtitle">
-        Desarrollador de Software · Estudiante de Ingeniería de Sistemas (7.º semestre)
+        Desarrollador de Software Junior · Estudiante de Ingeniería de Sistemas (7.º semestre)
       </div>
       <div class="contact-line">
         <span>Nariño, Colombia (UTC-5)</span>
@@ -148,6 +136,8 @@
         <a href="mailto:davidcundar294@gmail.com">davidcundar294@gmail.com</a>
         <span>·</span>
         <a href="https://wa.me/573187829660">+57 318 782 9660</a>
+        <span>·</span>
+        <a href="https://david-cundar-portfolio.pages.dev/">david-cundar-portfolio.pages.dev</a>
         <span>·</span>
         <a href="https://github.com/juancundar0-bit">github.com/juancundar0-bit</a>
         <span>·</span>
@@ -159,10 +149,10 @@
       <h2>Perfil Profesional</h2>
       <p>
         Estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad de Nariño,
-        enfocado en el desarrollo de aplicaciones web, móviles, bases de datos y fundamentos de
-        ciberseguridad. Experiencia práctica construyendo proyectos funcionales con React,
-        TypeScript, React Native, Python, Java, MySQL y Supabase. Disponible para proyectos
-        freelance, trabajo remoto, prácticas profesionales y posiciones Junior o Trainee.
+        orientado al desarrollo web Full Stack, aplicaciones multiplataforma, bases de datos PostgreSQL
+        y seguridad aplicada. Experiencia práctica en proyectos propios y académicos con React, TypeScript,
+        React Native, Supabase (RLS y RPC), Cloudflare Pages, Vitest y Playwright. Disponible para
+        posiciones Junior, prácticas profesionales, proyectos freelance y trabajo remoto.
       </p>
     </section>
 
@@ -170,16 +160,13 @@
       <h2>Habilidades Técnicas</h2>
       <div class="skills-grid">
         <div class="skill-row">
-          <strong>Lenguajes:</strong> TypeScript, JavaScript, Python, Java, SQL, HTML5, CSS3
+          <strong>Lenguajes y Frontend:</strong> TypeScript, JavaScript, React 19, React Native, Expo, Tailwind CSS, Vite, HTML5, CSS3
         </div>
         <div class="skill-row">
-          <strong>Frontend y Móvil:</strong> React, Tailwind CSS, Vite, React Native, Expo
+          <strong>Backend y Bases de Datos:</strong> PostgreSQL (funciones RPC, Row Level Security), Supabase (Auth, Storage), SQL, MySQL, Python, Java
         </div>
         <div class="skill-row">
-          <strong>Backend y Bases de Datos:</strong> Node.js, Supabase, MySQL, PostgreSQL (modelado relacional)
-        </div>
-        <div class="skill-row">
-          <strong>Herramientas y Seguridad:</strong> Git, GitHub, Linux, VS Code, análisis web OWASP, pruebas en entornos controlados (Nmap, Burp Suite, Wireshark)
+          <strong>Pruebas, Despliegue y Herramientas:</strong> Playwright, Vitest, Docker, Git, GitHub, Cloudflare Pages, Linux, Oxlint / ESLint
         </div>
       </div>
     </section>
@@ -189,36 +176,45 @@
 
       <div class="item">
         <div class="item-head">
-          <span class="item-title">ICFES Prep — Aplicación Móvil Educativa</span>
-          <span class="item-meta">github.com/ccdavid2004/icfes-</span>
+          <span class="item-title">ICFES Prep — Plataforma de Preparación Saber 11</span>
+          <span class="item-meta">
+            <a href="https://icfes-6id.pages.dev/">icfes-6id.pages.dev</a> ·
+            <a href="https://github.com/ccdavid2004/icfes-">github.com/ccdavid2004/icfes-</a>
+          </span>
         </div>
-        <div class="item-sub">React Native · Expo · JavaScript · Supabase · AsyncStorage</div>
+        <div class="item-sub">React Native · Expo SDK 54 · React Native Web · Supabase · PostgreSQL RPC · Cloudflare Pages · Playwright</div>
         <ul>
-          <li>Desarrollo de aplicación móvil multiplataforma orientada a la preparación de pruebas Saber 11.</li>
-          <li>Implementación de autenticación (registro, inicio de sesión, recuperación) con Supabase y persistencia local offline con AsyncStorage.</li>
-          <li>Motor de simulacros completos, práctica por áreas, seguimiento de rachas y escala de puntuación 0–500.</li>
+          <li>Aplicación multiplataforma desplegada en web con autenticación, práctica por 5 materias y simulacros de hasta 254 preguntas.</li>
+          <li>Migraciones SQL (001–005) y calificación en servidor mediante RPCs transaccionales (<code>SECURITY DEFINER</code>, <code>FOR UPDATE</code>).</li>
+          <li>Suite de 18 pruebas de seguridad PostgreSQL/PostgREST y pruebas E2E automatizadas en Chrome y Edge.</li>
         </ul>
       </div>
 
       <div class="item">
         <div class="item-head">
-          <span class="item-title">Plataforma Administrativa para Centro de Estética</span>
-          <span class="item-meta">github.com/juancundar0-bit/aplicacion-web-estetica</span>
+          <span class="item-title">Vanessa Spa Admin — Plataforma Administrativa Web</span>
+          <span class="item-meta">
+            <a href="https://github.com/juancundar0-bit/aplicacion-web-estetica">github.com/juancundar0-bit/aplicacion-web-estetica</a>
+          </span>
         </div>
-        <div class="item-sub">React 19 · Vite 8 · Tailwind CSS 4 · Supabase · FullCalendar · Recharts</div>
+        <div class="item-sub">React 19 · Vite 8 · Tailwind CSS 4 · Supabase · PostgreSQL RLS · FullCalendar · Recharts</div>
         <ul>
-          <li>Aplicación web modular para gestión de citas, clientes, caja, facturación y trabajadores.</li>
-          <li>Integración de calendario interactivo, métricas visuales y exportación documental en PDF y Excel.</li>
+          <li>Sistema SPA modular para gestión de agenda, clientes, fidelización, servicios, caja diaria, facturación PDF/PNG y personal.</li>
+          <li>Endurecimiento de base de datos en producción con Row Level Security (10 tablas protegidas y 32 políticas) y RPCs administrativas.</li>
         </ul>
       </div>
 
       <div class="item">
         <div class="item-head">
           <span class="item-title">Portafolio Profesional Interactivo 3D — David Cundar</span>
-          <span class="item-meta">React 19 · TypeScript · Tailwind CSS · Three.js</span>
+          <span class="item-meta">
+            <a href="https://david-cundar-portfolio.pages.dev/">david-cundar-portfolio.pages.dev</a> ·
+            <a href="https://github.com/juancundar0-bit/david-cundar-portfolio">github.com/juancundar0-bit/david-cundar-portfolio</a>
+          </span>
         </div>
+        <div class="item-sub">React 19 · TypeScript · Tailwind CSS 4 · Three.js · Vitest · Playwright · Axe-core · Cloudflare Pages</div>
         <ul>
-          <li>Sitio web bilingüe (ES/EN) accesible (WCAG AA), escena 3D bajo demanda con fallback Canvas 2D y pruebas con Vitest y Playwright.</li>
+          <li>Portafolio bilingüe (ES/EN) con escena 3D bajo demanda, estudios de caso, pruebas unitarias con Vitest y E2E/WCAG 2.2 AA con Playwright.</li>
         </ul>
       </div>
     </section>
@@ -231,36 +227,26 @@
           <span class="item-meta">Universidad de Nariño · Nariño, Colombia</span>
         </div>
         <p>
-          Énfasis en algoritmia y estructuras de datos, ingeniería de software, bases de datos
-          relacionales, redes de computadores, sistemas operativos y seguridad informática.
+          Algoritmia y estructuras de datos, ingeniería de software, bases de datos relacionales, redes de computadores y seguridad informática.
         </p>
       </div>
     </section>
 
-    <div class="two-col">
-      <section>
-        <h2>Experiencia Complementaria</h2>
-        <div class="item">
-          <div class="item-title">Trabajo operativo no tecnológico</div>
-          <p>
-            Experiencia previa en entornos presenciales de atención y operación, desarrollando
-            responsabilidad, puntualidad, comunicación efectiva y orientación al cliente.
-          </p>
-        </div>
-      </section>
+    <section>
+      <h2>Experiencia Complementaria</h2>
+      <div class="item">
+        <div class="item-title">Trabajo operativo presencial (no tecnológico)</div>
+        <p>
+          Experiencia previa en atención al cliente y operación diaria, fortaleciendo responsabilidad, puntualidad, comunicación y trabajo en equipo.
+        </p>
+      </div>
+    </section>
 
-      <section>
-        <h2>Idiomas y Disponibilidad</h2>
-        <ul>
-          <li><strong>Español:</strong> Nativo</li>
-          <li><strong>Inglés:</strong> Básico (A1-A2, autoevaluado)</li>
-          <li><strong>Modalidad:</strong> Remoto · Freelance · Junior / Trainee</li>
-        </ul>
-      </section>
-    </div>
-
-    <div class="draft-note">
-      Borrador final para revisión del propietario antes de publicación oficial.
-    </div>
+    <section>
+      <h2>Idiomas y Disponibilidad</h2>
+      <div class="skill-row">
+        <strong>Español:</strong> Nativo · <strong>Inglés:</strong> Básico (A1-A2, autoevaluado) · <strong>Modalidad:</strong> Remoto · Junior / Trainee · Freelance
+      </div>
+    </section>
   </body>
 </html>
