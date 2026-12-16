@@ -605,10 +605,10 @@ a.resource-action.secondary:hover {
   margin: 0; padding: 16px 20px; overflow-x: auto;
   font: 450 12px/1.7 var(--font-mono); color: #cdd4eb;
 }
-.code-snippet-content .kwd { color: #f43f5e; }
+.code-snippet-content .kwd { color: #fb7185; }
 .code-snippet-content .var { color: #60a5fa; }
 .code-snippet-content .type { color: #34d399; }
-.code-snippet-content .prop { color: #a78bfa; }
+.code-snippet-content .prop { color: #c4b5fd; }
 .code-snippet-content .str { color: #fde047; }
 .code-snippet-content .bool { color: #38bdf8; }
 

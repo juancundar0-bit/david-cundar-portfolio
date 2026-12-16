@@ -37,6 +37,10 @@ test.describe('Portfolio E2E, Accessibility & Responsive Verification', () => {
     expect(bodyText).not.toMatch(/sixth semester/i)
     expect(bodyText).toContain('Séptimo semestre')
 
+    // Sincronizar secciones lazy (Contact y Footer) antes de contar enlaces
+    await page.locator('#contact').scrollIntoViewIfNeeded()
+    await page.locator('footer a[href="mailto:davidcundar294@gmail.com"]').waitFor({ state: 'attached' })
+
     // Email links in Hero, Contact and Footer
     const emailLinks = page.locator('a[href="mailto:davidcundar294@gmail.com"]')
     expect(await emailLinks.count()).toBeGreaterThanOrEqual(3)
@@ -210,6 +214,17 @@ test.describe('Portfolio E2E, Accessibility & Responsive Verification', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
     await page.waitForLoadState('networkidle')
+    await page.locator('.code-snippet-box').scrollIntoViewIfNeeded()
+    await page.waitForFunction(() => {
+      const el = document.querySelector('.code-snippet-box')
+      if (!el) return true
+      let cur: Element | null = el
+      while (cur) {
+        if (parseFloat(getComputedStyle(cur).opacity) < 0.99) return false
+        cur = cur.parentElement
+      }
+      return true
+    })
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
